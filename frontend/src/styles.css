@@ -460,7 +460,7 @@ dialog .choice { display: flex; align-items: center; gap: 0.5rem; min-height: 2.
 .banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); }
 .legend { align-items: center; margin-top: 0.75rem; }
 .legend .fold, .legend a { margin-left: auto; }
-.network .legend { position: absolute; left: 50%; bottom: 0.5rem; translate: -50% 0; width: max-content; margin: 0; }
+.network .legend { position: absolute; left: 50%; bottom: 0.1rem; translate: -50% 0; width: max-content; margin: 0; }
 .legend .dot-red::before, .legend .dot-white::before { box-sizing: border-box; width: 0.9rem; height: 0.9rem; border: 3px solid var(--ink); border-radius: 50%; background: none; }
 .legend .dot-red::before { border-color: var(--thread); background: var(--thread); }
 .dates { margin-top: 0.75rem; }
