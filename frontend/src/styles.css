@@ -58,33 +58,24 @@ body::before { content: ""; position: fixed; z-index: -1; inset: -20%; backgroun
 .page { animation: rise 0.45s ease-out; }
 .page { max-width: 88rem; padding: 1.75rem 2rem 2rem; }
 .page-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.75rem; }
-.empty { padding: 8vh 0; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: center; }
-.empty > div:first-child { display: grid; gap: 1.25rem; }
-.empty h2 { font-size: clamp(2.2rem, 4.6vw, 3.9rem); text-wrap: balance; }
-.empty h2 em { font-style: normal; color: transparent; background: var(--warm); background-clip: text; }
-/* The idea in one loop: a promise looks fine, snaps, then is fixed. */
-.demo { --loop: 8s; display: grid; gap: 0.4rem; padding: 1.75rem; border: 1px solid #22303c; border-radius: 14px; box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.8); }
-.demo .pair { display: grid; grid-template-columns: auto minmax(3rem, 1fr) auto; gap: 1rem; }
-.demo .pair strong { display: block; font: 700 clamp(1.5rem, 3vw, 2.3rem)/1.2 "Bricolage Grotesque Variable", system-ui, sans-serif; }
-.demo small { color: var(--muted); font-size: 0.875rem; }
-.demo .pair > :last-child { text-align: right; }
-.demo .wire { position: relative; inset: auto; margin-top: 1.4rem; }
-.demo .wire path { animation: demo-snap var(--loop) ease-in-out infinite; }
-@keyframes demo-snap { 0%, 22% { scale: 1 0; stroke: var(--hold); } 25% { scale: 1 1.5; stroke: var(--thread); } 29%, 68% { scale: 1 1; stroke: var(--thread); } 76%, 100% { scale: 1 0; stroke: var(--hold); } }
-.demo .join { position: absolute; top: 1.25rem; left: 20%; right: 20%; height: 3px; translate: 0 -50%; background: var(--hold); animation: demo-join var(--loop) linear infinite; }
-@keyframes demo-join { 0%, 22% { opacity: 1; } 22.5%, 75% { opacity: 0; } 76%, 100% { opacity: 1; } }
-.demo .spark { animation: demo-spark var(--loop) ease-out infinite; }
-@keyframes demo-spark { 0%, 22% { opacity: 0; scale: 0.15; } 24% { opacity: 1; scale: 0.4; } 33%, 100% { opacity: 0; scale: 1.5; } }
-.demo .lines { display: grid; margin-top: 0.75rem; }
-.demo .lines p { grid-area: 1 / 1; animation: var(--loop) linear infinite backwards; }
-.demo .lines p:nth-child(1) { animation-name: line-one; }
-.demo .lines p:nth-child(2) { animation-name: line-two; }
-.demo .lines p:nth-child(3) { animation-name: line-three; }
-.demo .lines b { display: block; font-size: 1.5rem; color: var(--thread); }
-.demo .lines p:nth-child(3) b { color: var(--hold); }
-@keyframes line-one { 0%, 20% { opacity: 1; } 24%, 96% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes line-two { 0%, 24% { opacity: 0; } 29%, 66% { opacity: 1; } 70%, 100% { opacity: 0; } }
-@keyframes line-three { 0%, 72% { opacity: 0; } 77%, 92% { opacity: 1; } 96%, 100% { opacity: 0; } }
+.hero { display: grid; gap: 1.25rem; margin-top: -1.5rem; }
+.pitch { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1rem 3rem; align-items: end; }
+.pitch h1 { font-size: clamp(2.4rem, 5.2vw, 4.6rem); line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance; }
+.pitch h1 em { font-style: normal; color: transparent; background: var(--warm); background-clip: text; }
+.pitch > div { display: grid; gap: 1rem; }
+.hero .stage { height: clamp(22rem, calc(100dvh - 22rem), 34rem); }
+.hero > .muted { font-size: 0.9rem; }
+.hero-tally { position: absolute; inset: 1.4rem 0 auto; display: flex; justify-content: center; gap: 2.5rem; text-align: center; pointer-events: none; }
+.hero-tally p { color: var(--muted); font-size: 0.95rem; }
+.hero-tally strong { display: block; font: 700 clamp(1.7rem, 3.4vw, 3rem)/1.05 "Bricolage Grotesque Variable", system-ui, sans-serif; letter-spacing: -0.02em; color: var(--ink); animation: bump 0.4s var(--spring); }
+.hero-tally .hit strong { color: transparent; background: var(--warm); background-clip: text; }
+.node em.up { color: var(--hold); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; color: var(--muted); font-size: 0.875rem; }
+.legend span:not(.tip)::before { content: ""; display: inline-block; width: 1.4rem; height: 3px; margin-right: 0.5rem; vertical-align: middle; border-radius: 3px; background: #7f95a6; }
+.legend .holds::before { background: var(--hold) !important; }
+.legend .strained::before { background: var(--glow) !important; }
+.legend .broken::before { background: var(--thread) !important; }
+.legend .tip { margin-left: auto; }
 
 .desk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 1rem; }
 /* One thread runs through both groups: what vendors promise carries what you promise. */
@@ -182,7 +173,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .knot span { position: absolute; left: 50%; top: -0.5rem; translate: -50% 0; font-size: 0.8rem; white-space: nowrap; }
 .knot.notice span { color: var(--thread); font-weight: 600; }
 /* Panels catch the light under the pointer. App.tsx sets --x and --y. */
-.check, .demo { background: radial-gradient(22rem circle at var(--x, 50%) var(--y, -30%), rgb(255 190 130 / 0.1), transparent 70%), linear-gradient(160deg, #18232d, #121a22); border: 1px solid #22303c; }
+.check { background: radial-gradient(22rem circle at var(--x, 50%) var(--y, -30%), rgb(255 190 130 / 0.1), transparent 70%), linear-gradient(160deg, #18232d, #121a22); border: 1px solid #22303c; }
 .knot.notice::after { content: ""; position: absolute; inset: 0; margin: auto; width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 2px solid var(--thread); animation: ring 2s ease-out infinite; }
 @keyframes ring { to { scale: 2.6; opacity: 0; } }
 .knot { animation: pop 0.45s 0.35s var(--spring) backwards; }
@@ -251,7 +242,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .holds .wire svg { filter: drop-shadow(0 0 6px rgb(69 214 168 / 0.6)); }
 .unknown .wire path { stroke-dasharray: 3 8; animation: march 1s linear infinite; }
 @keyframes march { to { stroke-dashoffset: -11; } }
-.gap .wire path, .demo .wire path { stroke: var(--thread); transform-origin: 0 14px; }
+.gap .wire path { stroke: var(--thread); transform-origin: 0 14px; }
 .gap .wire svg { filter: drop-shadow(0 0 7px rgb(255 97 104 / 0.75)); }
 .gap .wire path { animation: snap 0.7s calc(var(--wait, 0s) + 0.5s) cubic-bezier(0.3, 2.2, 0.5, 1) backwards; }
 @keyframes snap { from { scale: 1 0; stroke: var(--hold); } }
@@ -277,6 +268,56 @@ a { color: inherit; text-underline-offset: 3px; }
 .steps li.person::before { background: var(--hold); border-color: var(--hold); }
 .steps .working::before { border-color: var(--thread); animation: pulse 0.8s ease-in-out infinite alternate; }
 @keyframes pulse { to { scale: 0.6; } }
+
+.network { display: grid; gap: 1rem; margin-top: 0.75rem; }
+.stage-wrap { position: relative; }
+.stage { position: relative; height: clamp(24rem, calc(100dvh - 23rem), 40rem); overflow: hidden; border: 1px solid #22303c; border-radius: 14px; background: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.055) 1px, transparent 1.5px) 0 0 / 26px 26px, linear-gradient(160deg, #131d27, #0d141b); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.node { position: absolute; left: 0; top: 0; display: grid; justify-items: start; width: 11.5rem; min-height: 0; padding: 0.7rem 0.9rem; text-align: left; border: 1px solid #33475a; border-radius: 10px; background: linear-gradient(160deg, #22303d, #182430); box-shadow: 0 14px 34px -14px rgb(0 0 0 / 0.9); transition: border-color 0.3s, box-shadow 0.3s, background 0.3s; will-change: transform; }
+.live .node { cursor: grab; touch-action: none; }
+.live .node:active { cursor: grabbing; translate: none; }
+.node small, .node span { color: var(--muted); font-size: 0.8rem; line-height: 1.35; }
+.node strong { font: 700 1.05rem/1.25 "Bricolage Grotesque Variable", system-ui, sans-serif; overflow-wrap: anywhere; }
+.node em { font-style: normal; font-weight: 650; font-size: 0.85rem; color: var(--thread); animation: rise 0.3s ease-out; }
+.node em.quiet { color: var(--glow); }
+.node.down { border-color: var(--thread); background: linear-gradient(160deg, #4a2228, #2b181d); box-shadow: 0 0 0 4px rgb(255 97 104 / 0.16), 0 0 50px -6px rgb(255 97 104 / 0.75); }
+.node.hit { border-color: var(--thread); box-shadow: 0 0 34px -8px rgb(255 97 104 / 0.8); animation: jolt 0.45s ease-out; }
+@keyframes jolt { 20% { translate: 7px 0; } 40% { translate: -5px 0; } 65% { translate: 3px 0; } }
+.stage-cta { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 1rem; text-align: center; pointer-events: none; }
+.stage-cta > * { pointer-events: auto; }
+.stage-cta h2 { max-width: 20rem; font-size: 1.6rem; text-wrap: balance; }
+.outage { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem 2.5rem; align-items: end; }
+.outage > .muted { grid-column: 1 / -1; font-size: 0.9rem; }
+.controls { display: grid; gap: 0.6rem; }
+.controls .picker { margin: 0; }
+.controls .picker button { min-height: 2.25rem; }
+.picker [aria-pressed="true"] { border-color: transparent; background: linear-gradient(var(--raised), var(--raised)) padding-box, var(--warm) border-box; font-weight: 600; }
+.controls label { font-size: 1.1rem; }
+.controls label strong { color: var(--glow); font-variant-numeric: tabular-nums; }
+.slide { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.slide button { min-width: 9.5rem; }
+input[type="range"] { appearance: none; display: block; width: 100%; height: 2.75rem; margin: 0; background: none; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--hold), var(--glow) 45%, var(--thread)) 0 / var(--done) 100% no-repeat, #2b3a47; }
+input[type="range"]::-moz-range-track { height: 8px; border-radius: 8px; background: linear-gradient(90deg, var(--hold), var(--glow) 45%, var(--thread)) 0 / var(--done) 100% no-repeat, #2b3a47; }
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 1.5rem; height: 1.5rem; margin-top: -0.5rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgb(255 178 94 / 0.28), 0 4px 14px rgb(0 0 0 / 0.5); }
+input[type="range"]::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgb(255 178 94 / 0.28); }
+input[type="range"]:focus-visible { outline: none; }
+input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--focus); outline-offset: 3px; }
+input[type="range"]:focus-visible::-moz-range-thumb { outline: 3px solid var(--focus); outline-offset: 3px; }
+.marks { position: relative; height: 1.2rem; margin-top: -0.35rem; }
+.marks i { position: absolute; translate: -50% 0; font-style: normal; font-size: 0.8rem; white-space: nowrap; color: var(--muted); }
+.marks i::before { content: ""; position: absolute; left: 50%; top: -0.55rem; width: 2px; height: 0.5rem; background: currentColor; }
+.marks .passed { color: var(--thread); font-weight: 600; }
+.tally { display: flex; gap: 2rem; }
+.tally p { color: var(--muted); font-size: 0.9rem; }
+.tally strong { display: block; min-width: 5rem; font: 700 clamp(1.7rem, 3vw, 2.6rem)/1.1 "Bricolage Grotesque Variable", system-ui, sans-serif; letter-spacing: -0.02em; color: var(--ink); animation: bump 0.4s var(--spring); }
+.tally .hit strong { color: transparent; background: var(--warm); background-clip: text; }
+@keyframes bump { from { scale: 1.25; } }
+.connections { display: grid; gap: 0.9rem; }
+.connections fieldset { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; }
+.connections legend { float: left; min-width: 15rem; margin: 0; }
+.connections label { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; cursor: pointer; }
+.connections input { width: 1.1rem; height: 1.1rem; accent-color: var(--glow); }
 
 .table-wrap { overflow-x: auto; margin-top: 1.25rem; }
 table { width: 100%; border-collapse: collapse; background: var(--sheet); }
@@ -304,7 +345,11 @@ dialog .choice { display: flex; align-items: center; gap: 0.5rem; min-height: 2.
   .rail nav a { padding: 0.6rem; white-space: nowrap; }
   .rail-note { display: none; }
   .page { padding: 1.25rem 1rem; }
-  .empty { grid-template-columns: minmax(0, 1fr); padding: 2rem 0; }
+  .pitch { grid-template-columns: minmax(0, 1fr); }
+  .hero { margin-top: -0.5rem; }
+  .hero .stage { height: 27rem; }
+  .hero-tally { inset: 42% 0 auto; }
+  .legend .tip { margin: 0; }
   .viewer header { flex-wrap: wrap; }
   .reader { grid-template-columns: minmax(0, 1fr); height: auto; }
   .terms { overflow: visible; }
@@ -324,11 +369,18 @@ dialog .choice { display: flex; align-items: center; gap: 0.5rem; min-height: 2.
   .proofs { grid-template-columns: 1fr 1fr; }
   .proofs .words:last-child { grid-column: 2; }
   .proofs .meaning { grid-column: 1 / -1; grid-row: 2; padding: 0.9rem 0.25rem 1.25rem; }
+  .stage { height: 30rem; }
+  .node { width: 6.9rem; padding: 0.5rem 0.55rem; }
+  .node strong { font-size: 0.95rem; }
+  .node small { display: none; }
+  .stage-cta h2 { font-size: 1.25rem; }
+  .outage { grid-template-columns: minmax(0, 1fr); }
+  .slide { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+  .tally { gap: 1.25rem; justify-content: space-between; }
+  .tally strong { min-width: 0; font-size: 1.5rem; }
   .jump { display: block; justify-self: start; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; }
-  .demo .join { display: none; }
-  .demo .lines p:not(:nth-child(2)) { display: none; }
 }

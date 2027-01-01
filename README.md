@@ -13,6 +13,8 @@ Agentic AI Hackathon 2027, Problem Statement 4.
 - Ask "Can I sign this?" and an agent compares uptime, breach notice, payment, exit notice and
   liability with the vendors behind the service, and shows each gap in rupees with a fix
 - Add vendor and customer contracts as PDF or Word files, or load five fictional samples
+- See every contract on a living map, play a vendor outage, and watch which customer promises snap,
+  when, and what you would owe and could claim back
 - Find 16 key terms, such as dates, fees, uptime, credits, notice periods and liability limits
 - Click a term to see the exact words behind it highlighted in the original contract
 - Send anything unproven to a person, with the reason
@@ -45,6 +47,12 @@ file's AI answer is saved, so the same contract is never sent twice.
 
 The agent cannot finish early: if it stops or cannot be reached, code runs the checks that are left.
 A missing or unproven term is shown as not settled, never as safe.
+
+## How the contract map works
+
+The AI suggests which vendors each service stops without, and a person confirms. Plain code then works
+out how many minutes of downtime each uptime promise allows in a 30-day month, and the credits due once
+an outage passes each limit. Amounts in different currencies are listed and never converted.
 
 ## Run it locally
 

@@ -18,7 +18,7 @@ from fastapi import (
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session, selectinload, sessionmaker
 
-from . import agent, review
+from . import agent, ai, network, review
 from .config import settings
 from .db import engine, get_db, prepare
 from .documents import DuplicateDocument, add_document, load_samples, record
@@ -31,11 +31,14 @@ from .schemas import (
     Decision,
     DocumentDetail,
     DocumentOut,
+    LinksIn,
+    MapOut,
     ObligationOut,
     ReviewItem,
     Role,
     SignCheckOut,
     SourceOut,
+    SuggestedLink,
     Summary,
     TermOut,
     TimelineOut,
@@ -216,6 +219,32 @@ def all_events(db: Session, workspace: UUID) -> TimelineOut:
     )
     events = [event for document in documents for event in events_for(document, today)]
     return TimelineOut(today=today, events=sorted(events, key=lambda event: event.date))
+
+
+@app.get(BASE + "/map")
+def contract_map(workspace: UUID, db: Db) -> MapOut:
+    return network.build(db, str(workspace))
+
+
+@app.post(BASE + "/map/suggest")
+def suggest_links(workspace: UUID, db: Db) -> list[SuggestedLink]:
+    try:
+        return network.suggest(db, str(workspace))
+    except ai.AiUnavailable as error:
+        raise HTTPException(
+            503, "The AI could not suggest connections right now. You can choose them yourself."
+        ) from error
+
+
+@app.put(BASE + "/map/links")
+def confirm_links(workspace: UUID, body: LinksIn, db: Db) -> MapOut:
+    try:
+        network.confirm(
+            db, str(workspace), {(link.customer_id, link.vendor_id) for link in body.links}
+        )
+    except network.BadLink as error:
+        raise HTTPException(422, str(error)) from error
+    return network.build(db, str(workspace))
 
 
 @app.get(BASE + "/timeline")

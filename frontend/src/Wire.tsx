@@ -1,5 +1,5 @@
 /** The thread between two promises. It snaps when one does not hold up the other. */
-export function Wire({ broken, live, joins }: { broken?: boolean; live?: boolean; joins?: boolean }) {
+export function Wire({ broken, live }: { broken?: boolean; live?: boolean }) {
   return (
     <span className="wire" aria-hidden="true">
       <svg viewBox="0 0 100 40" preserveAspectRatio="none">
@@ -12,7 +12,6 @@ export function Wire({ broken, live, joins }: { broken?: boolean; live?: boolean
           <path d="M0 14H100" />
         )}
       </svg>
-      {joins && <i className="join" />}
       {broken && <i className="spark" />}
       {live && <i className="pulse" />}
     </span>

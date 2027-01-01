@@ -159,6 +159,62 @@ class VendorsIn(BaseModel):
     vendor_ids: list[str] = Field(min_length=1, max_length=5)
 
 
+class MapNode(BaseModel):
+    id: str
+    name: str
+    role: Literal["vendor", "customer"]
+    read: bool
+    uptime: str | None
+    credit: str | None
+    limit_minutes: float | None
+
+
+class MapLink(BaseModel):
+    customer_id: str
+    vendor_id: str
+    gaps: list[str]
+    unknown: int
+
+
+class OutageStep(BaseModel):
+    """The result once an outage has lasted longer than `after_minutes`."""
+
+    after_minutes: float
+    broken: list[str]
+    owed: str
+    claimable: str
+    amount_missing: list[str]
+
+
+class VendorOutage(BaseModel):
+    vendor_id: str
+    promise_minutes: float | None
+    promise_text: str | None
+    max_minutes: int
+    steps: list[OutageStep]
+
+
+class MapOut(BaseModel):
+    nodes: list[MapNode]
+    links: list[MapLink]
+    outages: list[VendorOutage]
+
+
+class SuggestedLink(BaseModel):
+    customer_id: str
+    vendor_id: str
+    reason: str
+
+
+class LinkIn(BaseModel):
+    customer_id: str
+    vendor_id: str
+
+
+class LinksIn(BaseModel):
+    links: list[LinkIn] = Field(max_length=400)
+
+
 class AuditOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int

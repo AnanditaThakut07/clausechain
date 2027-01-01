@@ -102,6 +102,45 @@ export interface SignCheck {
   outdated: boolean;
 }
 
+export interface MapNode {
+  id: string;
+  name: string;
+  role: Role;
+  read: boolean;
+  uptime: string | null;
+  /** What one month of missed uptime costs under this contract. */
+  credit: string | null;
+  limit_minutes: number | null;
+}
+
+export interface OutageStep {
+  after_minutes: number;
+  broken: string[];
+  owed: string;
+  claimable: string;
+  amount_missing: string[];
+}
+
+export interface VendorOutage {
+  vendor_id: string;
+  promise_minutes: number | null;
+  promise_text: string | null;
+  max_minutes: number;
+  steps: OutageStep[];
+}
+
+export interface ContractMap {
+  nodes: MapNode[];
+  links: { customer_id: string; vendor_id: string; gaps: string[]; unknown: number }[];
+  outages: VendorOutage[];
+}
+
+export interface Pair {
+  customer_id: string;
+  vendor_id: string;
+  reason?: string;
+}
+
 export type Decision = { action: "confirm" | "remove" } | { action: "correct"; value: string };
 
 export interface Timeline {
@@ -121,7 +160,7 @@ export interface AuditEvent {
   action: string;
   detail: {
     item?: string; decision?: string; before?: string | null; after?: string | null; choice?: string;
-    counterparty?: string; filename?: string; pages?: number; reader?: string; terms?: number; obligations?: number; to_review?: number; gaps?: number };
+    counterparty?: string; filename?: string; pages?: number; reader?: string; terms?: number; obligations?: number; to_review?: number; gaps?: number; connections?: number };
   created_at: string;
 }
 
@@ -179,6 +218,14 @@ export const api = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ vendor_ids }),
+    }),
+  map: () => request<ContractMap>("/map"),
+  suggestLinks: () => request<Pair[]>("/map/suggest", { method: "POST" }),
+  confirmLinks: (links: Pair[]) =>
+    request<ContractMap>("/map/links", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ links }),
     }),
   calendarUrl: `${base}/timeline.ics`,
   list: () => request<Contract[]>("/documents"),

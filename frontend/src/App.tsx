@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import { api } from "./api";
 import { Audit } from "./Audit";
 import { Contracts } from "./Contracts";
+import { Network } from "./Network";
 import { Review } from "./Review";
 import { Sign } from "./Sign";
 import { Timeline } from "./Timeline";
 
-const SCREENS = { contracts: "Contracts", sign: "Can I sign?", timeline: "Timeline", review: "To check", audit: "Audit log" } as const;
+const SCREENS = { contracts: "Contracts", map: "Contract map", sign: "Can I sign?", timeline: "Timeline", review: "To check", audit: "Audit log" } as const;
 type Screen = keyof typeof SCREENS;
 
 /** Addresses look like #/timeline or #/contracts/<contract id>/<term key>. */
@@ -66,6 +67,7 @@ export function App() {
       </header>
       <main>
         {screen === "contracts" && <Contracts openId={contract} openTerm={term} />}
+        {screen === "map" && <Network />}
         {screen === "sign" && <Sign openId={contract} />}
         {screen === "timeline" && <Timeline />}
         {screen === "review" && <Review />}
