@@ -1,0 +1,102 @@
+{
+ "title": "LinkPlusCorp_20050802_8-K_EX-10_3240252_EX-10_Affiliate Agreement",
+ "reader": "gemini",
+ "seconds": 4.9,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Link Plus Corporation",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement entered into as of the Effective Date by and between Link Plus Corporation and Axiometric, LLC.",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Axiometric, LLC",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement entered into as of the Effective Date by and between Link Plus Corporation and Axiometric, LLC.",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2005-07-15",
+    "currency": null,
+    "quote": "\"Effective Date\" means July 15, 2005.",
+    "page": 10
+   },
+   {
+    "key": "expiry_date",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement will remain in force for perpetuity or until and unless otherwise mutually agreed or amended in writing by both parties.",
+    "page": 8
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 45.0,
+    "date": null,
+    "currency": null,
+    "quote": "Payments due shall be made within 45 days of the close of each calendar quarter.",
+    "page": 6
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 14.0,
+    "date": null,
+    "currency": null,
+    "quote": "Axiometric will have the right to terminate the license to use the office space and to move out of the office space at any time upon two weeks notice.",
+    "page": 2
+   }
+  ],
+  "obligations": [
+   {
+    "side": "supplier",
+    "summary": "Provide Axiometric with a license to use office space in LKPL's corporate facility in Columbia, Maryland, free of charge during the term of this agreement.",
+    "quote": "During the term of this Agreement, LKPL will provide Axiometric with a license to use office space in LKPL's corporate facility in Columbia, Maryland, free of charge.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Indemnify and hold LKPL and its officers, directors, stockholders, agents, contractors, employees and guests harmless from and against any and all Loss incurred from Axiometric use of the office space.",
+    "quote": "Axiometric must indemnify and hold LKPL and its officers, directors, stockholders, agents, contractors, employees and guests (collectively, the \"Indemnified Parties\") harmless from and against any and all Loss that the Indemnified Parties may incur arising from or relating to Axiometric use of the office space, including but not limited to any Loss suffered by the Indemnified Parties as a result of any negligent acts or omissions of Axiometric, its employees, agents, contractors and representatives, or anyone else working under Axiometric or in the office with the permission of Axiometric.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Issue a Request for Manufacture for any AMR hardware to be sold by Axiometric under the terms of this agreement.",
+    "quote": "During the term of this Agreement, Axiometric shall issue a Request for Manufacture (RFM) for any AMR hardware to be sold by Axiometric under the terms of this Agreement.",
+    "page": 6
+   },
+   {
+    "side": "both",
+    "summary": "Provide to the other a quarterly report showing the AMR Product Suite sales including the Gross Proceeds and the Production Costs.",
+    "quote": "Each party will provide to the other a quarterly report (in hard copy and electronic copy (if applicable)) showing the AMR Product Suite sales including the Gross Proceeds and the Production Costs.",
+    "page": 7
+   }
+  ],
+  "gist": {
+   "text": "Link Plus and Axiometric cooperate on AMR products with proceeds sharing, running indefinitely until mutually agreed or amended.",
+   "quotes": [
+    {
+     "quote": "Axiometric and LKPL agree to jointly pursue accessing and commercially penetrating the AMR market by developing a suite of qualified and commercially marketable product suites for that market, marketing and selling that suite of products.",
+     "page": 3
+    },
+    {
+     "quote": "This Agreement will remain in force for perpetuity or until and unless otherwise mutually agreed or amended in writing by both parties.",
+     "page": 8
+    }
+   ]
+  }
+ }
+}

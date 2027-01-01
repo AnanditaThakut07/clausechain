@@ -1,0 +1,139 @@
+{
+ "title": "ATMOSENERGYCORP_11_22_2002-EX-10.17-TRANSPORTATION SERVICE AGREEMENT",
+ "reader": "gemini",
+ "seconds": 7.0,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Arkansas Western Pipeline Company",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS AGREEMENT (\"Agreement\"), entered into on May 20, 1992, is between Arkansas Western Pipeline Company (\"Transporter\"), an Arkansas corporation, and Associated Natural Gas Company, a division of Arkansas Western Gas Company, (\"Shipper\");",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Associated Natural Gas Company",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS AGREEMENT (\"Agreement\"), entered into on May 20, 1992, is between Arkansas Western Pipeline Company (\"Transporter\"), an Arkansas corporation, and Associated Natural Gas Company, a division of Arkansas Western Gas Company, (\"Shipper\");",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "1992-05-20",
+    "currency": null,
+    "quote": "THIS AGREEMENT (\"Agreement\"), entered into on May 20, 1992, is between Arkansas Western Pipeline Company (\"Transporter\"), an Arkansas corporation, and Associated Natural Gas Company, a division of Arkansas Western Gas Company, (\"Shipper\");",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 120.0,
+    "date": null,
+    "currency": null,
+    "quote": "Subject to the General Terms and Conditions of Transporter's FERC Gas Tariff and Rate Schedule FTS/ITS, this Agreement shall be effective as of the date of physical completion of and initial deliveries on Transporter's pipeline and shall continue for a primary term of ten years.",
+    "page": 2
+   },
+   {
+    "key": "renewal_months",
+    "text": null,
+    "number": 1.0,
+    "date": null,
+    "currency": null,
+    "quote": "Thereafter, this Agreement shall be effective month to month, until terminated by Transporter or Shipper upon the following written notice to the other specifying a termination date: sixty (60) days for interruptible transportation under Rate Schedule ITS and 180 days for firm transportation under Rate Schedule FTS.",
+    "page": 2
+   },
+   {
+    "key": "renewal_notice_days",
+    "text": null,
+    "number": 180.0,
+    "date": null,
+    "currency": null,
+    "quote": "Thereafter, this Agreement shall be effective month to month, until terminated by Transporter or Shipper upon the following written notice to the other specifying a termination date: sixty (60) days for interruptible transportation under Rate Schedule ITS and 180 days for firm transportation under Rate Schedule FTS.",
+    "page": 2
+   },
+   {
+    "key": "renewal_notice_days",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "Thereafter, this Agreement shall be effective month to month, until terminated by Transporter or Shipper upon the following written notice to the other specifying a termination date: sixty (60) days for interruptible transportation under Rate Schedule ITS and 180 days for firm transportation under Rate Schedule FTS.",
+    "page": 2
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 180.0,
+    "date": null,
+    "currency": null,
+    "quote": "Thereafter, this Agreement shall be effective month to month, until terminated by Transporter or Shipper upon the following written notice to the other specifying a termination date: sixty (60) days for interruptible transportation under Rate Schedule ITS and 180 days for firm transportation under Rate Schedule FTS.",
+    "page": 2
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "Thereafter, this Agreement shall be effective month to month, until terminated by Transporter or Shipper upon the following written notice to the other specifying a termination date: sixty (60) days for interruptible transportation under Rate Schedule ITS and 180 days for firm transportation under Rate Schedule FTS.",
+    "page": 2
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Tender gas to Transporter at the Point(s) of Receipt.",
+    "quote": "Beginning on the date on which deliveries of natural gas are commenced hereunder, and thereafter for the remaining term of this Agreement, Shipper agrees to tender gas to Transporter at the Point(s) of Receipt, and Transporter agrees to transport and redeliver and Shipper agrees to accept delivery of the Equivalent Quantities of gas at the Point(s) of Delivery, all in accordance with the terms of this Agreement.",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "Transport and redeliver Equivalent Quantities of gas at the Point(s) of Delivery.",
+    "quote": "Beginning on the date on which deliveries of natural gas are commenced hereunder, and thereafter for the remaining term of this Agreement, Shipper agrees to tender gas to Transporter at the Point(s) of Receipt, and Transporter agrees to transport and redeliver and Shipper agrees to accept delivery of the Equivalent Quantities of gas at the Point(s) of Delivery, all in accordance with the terms of this Agreement.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Accept delivery of the Equivalent Quantities of gas at the Point(s) of Delivery.",
+    "quote": "Beginning on the date on which deliveries of natural gas are commenced hereunder, and thereafter for the remaining term of this Agreement, Shipper agrees to tender gas to Transporter at the Point(s) of Receipt, and Transporter agrees to transport and redeliver and Shipper agrees to accept delivery of the Equivalent Quantities of gas at the Point(s) of Delivery, all in accordance with the terms of this Agreement.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay Transporter for the service hereunder an amount determined in accordance with Transporter's FTS/ITS Rate Schedule.",
+    "quote": "Shipper shall pay Transporter for the service hereunder an amount determined in accordance with Transporter's FTS/ITS Rate Schedule, and the General Terms and Conditions of Transporter's FERC Gas Tariff, all as may be revised from time to time.",
+    "page": 2
+   },
+   {
+    "side": "both",
+    "summary": "Execute and deliver all instruments and documents and do all acts necessary to effectuate this Agreement.",
+    "quote": "Transporter and Shipper shall execute and deliver all instruments and documents and shall do all acts necessary to effectuate this Agreement.",
+    "page": 3
+   }
+  ],
+  "gist": {
+   "text": "Arkansas Western Pipeline supplies natural gas transportation to Associated Natural Gas for a ten-year term, renewing monthly until terminated.",
+   "quotes": [
+    {
+     "quote": "WHEREAS, Shipper has requested natural gas for that Transporter transport Shipper; and",
+     "page": 1
+    },
+    {
+     "quote": "Subject to the General Terms and Conditions of Transporter's FERC Gas Tariff and Rate Schedule FTS/ITS, this Agreement shall be effective as of the date of physical completion of and initial deliveries on Transporter's pipeline and shall continue for a primary term of ten years.",
+     "page": 2
+    },
+    {
+     "quote": "Thereafter, this Agreement shall be effective month to month, until terminated by Transporter or Shipper upon the following written notice to the other specifying a termination date: sixty (60) days for interruptible transportation under Rate Schedule ITS and 180 days for firm transportation under Rate Schedule FTS.",
+     "page": 2
+    }
+   ]
+  }
+ }
+}

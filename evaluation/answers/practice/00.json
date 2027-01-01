@@ -1,0 +1,171 @@
+{
+ "title": "GlobalTechnologiesGroupInc_20050928_10KSB_EX-10.9_4148808_EX-10.9_Content License Agreement",
+ "reader": "gemini",
+ "seconds": 8.3,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Global Music International, Inc. d/b/a Independent Music Network (IMNTV)",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Content License Agreement (\"Agreement\") is between Global Music International, Inc. d/b/a Independent Music Network (IMNTV), located at 20 Old Stagecoach Road, Redding, Connecticut, 06896 (\"IMNTV\"), and Distributor, as set forth below, and describes the terms and conditions under which Distributor will distribute Programming provided by IMNTV as described herein.",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "MobileVision Communications Ltd.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Provider Name: MobileVision Communications Ltd.",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2005-07-13",
+    "currency": null,
+    "quote": "This Agreement is effective as of the last date signed below (\"Effective Date\").",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 12.0,
+    "date": null,
+    "currency": null,
+    "quote": "The initial term of this Agreement will begin on the Effective Date and end twelve (12) months after the Launch (the \"Term\").",
+    "page": 1
+   },
+   {
+    "key": "renewal_months",
+    "text": null,
+    "number": 12.0,
+    "date": null,
+    "currency": null,
+    "quote": "IMNTV will extend the Agreement on the same terms and conditions for additional one-year terms, providing Distributor and IMNTV agree, predicated on satisfactory performance by both parties",
+    "page": 1
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 5.0,
+    "date": null,
+    "currency": null,
+    "quote": "Distributor will provide IMNTV with a quarterly report or monthly report if available, summarizing the data relevant to the payment obligations herein within five (5) business days from the end of the calendar quarter.",
+    "page": 8
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 10.0,
+    "date": null,
+    "currency": null,
+    "quote": "Each party shall have the right to terminate this Agreement immediately upon written notice if any Force Majeure Event of another party continues for more than ten (10) days.",
+    "page": 13
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Provide customer support in target Territory in a workmanlike and professional manner.",
+    "quote": "Distributor will provide customer support in target Territory in a workmanlike and professional manner.",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide reports of aggregated Subscriber access and usage data concerning the Programming on a monthly basis.",
+    "quote": "Distributor will provide reports of aggregated Subscriber access and usage data concerning the Programming on a monthly basis, together with reports described in Section 6.5, below.",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Notify IMNTV immediately of planned and unplanned Programming delays or outages.",
+    "quote": "Distributor is solely responsible for monitoring, performance and ensuring the availability of the Programming and will notify IMNTV immediately of planned and unplanned Programming delays or outages.",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Adopt, implement and comply with a Privacy Policy.",
+    "quote": "At a minimum, Distributor must adopt, implement and comply with a Privacy Policy that: (a) is easy to find, read and understand; (b) is prominently posted at the time that any personally identifiable information is collected or requested; and (c) clearly states what information is being collected, what the information will be used for, whether such information will be provided to third parties, and the choices available regarding collection, use and distribution of the collected information.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Create and maintain programming content and deliver same to Distributor in a suitable format on a regular basis.",
+    "quote": "IMNTV will create and maintain it's programming content and will deliver same to Distributor in a format suitable for the distribution over wireless networks in Distributor's Territory on a regular basis.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Designate at least one staff member throughout the Term to provide necessary assistance, information, and support.",
+    "quote": "Throughout the Term, IMNTV shall designate at least one (1) staff member to provide Distributor with all reasonably necessary assistance, information and support relating to its obligations herein including, but not limited to, updating and maintaining the Programming.",
+    "page": 6
+   },
+   {
+    "side": "buyer",
+    "summary": "Make quarterly royalty payments to IMNTV based on subscriber revenue.",
+    "quote": "Each quarter, Distributor will make royalty payments to IMNTV based on a Structure as follows: 55% of subscriber revenue for the subscription based services broadcasting IMNTV content only, net of telecom percentage provided in accordance with this Agreement.",
+    "page": 7
+   },
+   {
+    "side": "both",
+    "summary": "Do not create a unitary composite mark involving a trademark of the other party without prior written approval.",
+    "quote": "Each party: (a) will not create a unitary composite mark involving a trademark of the other party without the prior written approval of such other party;",
+    "page": 7
+   },
+   {
+    "side": "both",
+    "summary": "Display symbols and notices clearly indicating trademark status and ownership of the other party's trademarks.",
+    "quote": "(b) will display symbols and notices clearly and sufficiently indicating the trademark status and ownership of the other party's trademarks in accordance with applicable trademark law and practice;",
+    "page": 7
+   },
+   {
+    "side": "both",
+    "summary": "Promptly notify the other party of any unauthorized use of their trademarks of which it has actual knowledge.",
+    "quote": "(e) agrees to promptly notify the other party of any unauthorized use of the other party's trademarks of which it has actual knowledge;",
+    "page": 7
+   },
+   {
+    "side": "buyer",
+    "summary": "Collect and remit sales, use, or similar taxes or require Subscribers to pay them.",
+    "quote": "Distributor will collect and remit to the appropriate taxing authority, or require Subscribers to pay, any sales, use or similar taxes applicable to any retail sale or distribution of the Programming.",
+    "page": 8
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide IMNTV with a quarterly or monthly report summarizing payment-relevant data within five business days from the end of the calendar quarter.",
+    "quote": "Distributor will provide IMNTV with a quarterly report or monthly report if available, summarizing the data relevant to the payment obligations herein within five (5) business days from the end of the calendar quarter.",
+    "page": 8
+   },
+   {
+    "side": "both",
+    "summary": "Maintain confidentiality of Confidential Information for two years from termination or expiration.",
+    "quote": "From the Effective Date and for a period of two (2) years from the date of termination or expiration of this Agreement, neither party will use, disclose, or permit any person to obtain any Confidential Information of the other party.",
+    "page": 13
+   },
+   {
+    "side": "both",
+    "summary": "Do not issue press releases or make public statements without review and written consent.",
+    "quote": "Neither party will issue any press releases or make public statements relating to this Agreement or the relationship between the parties without the other party's review of and written consent to such press release or public statement.",
+    "page": 13
+   }
+  ],
+  "gist": {
+   "text": "IMNTV licenses content to MobileVision for 55 percent of subscriber revenue, ending twelve months after launch with yearly renewal options.",
+   "quotes": [
+    {
+     "quote": "The initial term of this Agreement will begin on the Effective Date and end twelve (12) months after the Launch (the \"Term\").",
+     "page": 1
+    },
+    {
+     "quote": "Each quarter, Distributor will make royalty payments to IMNTV based on a Structure as follows: 55% of subscriber revenue for the subscription based services broadcasting IMNTV content only, net of telecom percentage provided in accordance with this Agreement.",
+     "page": 7
+    }
+   ]
+  }
+ }
+}

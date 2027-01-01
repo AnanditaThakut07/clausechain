@@ -1,0 +1,178 @@
+{
+ "title": "BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement",
+ "reader": "gemini",
+ "seconds": 5.0,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Bluefly, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Under this e-business Hosting Agreement (\"Agreement\") between International Business Machines Corporation (\"IBM\") and Bluefly, Inc. (\"Customer\"), IBM will provide Web hosting and related services (\"Services\") to Customer.",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "International Business Machines Corporation",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Under this e-business Hosting Agreement (\"Agreement\") between International Business Machines Corporation (\"IBM\") and Bluefly, Inc. (\"Customer\"), IBM will provide Web hosting and related services (\"Services\") to Customer.",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2002-01-14",
+    "currency": null,
+    "quote": "This Agreement will be effective beginning on 12:01 a.m., Eastern Time, on the day after the date of last signature to these Base Terms (\"Effective Date\") and ending on the expiration and/or termination of all Service Option Attachments, unless the Agreement is terminated earlier in accordance with the terms herein.",
+    "page": 2
+   },
+   {
+    "key": "renewal_months",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Each Service Option Attachment will renew automatically for an additional term equal in duration to the previous term of the applicable Service Option Attachment unless either party notifies the other party in writing at least ninety (90) days prior to the end of the then-current term for the applicable Service Option Attachment that it has elected to terminate such Service Option Attachment.",
+    "page": 2
+   },
+   {
+    "key": "renewal_notice_days",
+    "text": null,
+    "number": 90.0,
+    "date": null,
+    "currency": null,
+    "quote": "Each Service Option Attachment will renew automatically for an additional term equal in duration to the previous term of the applicable Service Option Attachment unless either party notifies the other party in writing at least ninety (90) days prior to the end of the then-current term for the applicable Service Option Attachment that it has elected to terminate such Service Option Attachment.",
+    "page": 2
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Customer may terminate this Agreement (including all Service Option Attachments) or any Service Option Attachment (with the exception of any Service Option Attachment that is a prerequisite for the provision of Services under a non-terminated Service Option Attachment) for convenience at the end of any calendar month by: a. providing at least one month's prior written notice to IBM; and b. paying the applicable early termination charges, if any, specified in Attachment A and applicable Service Option Attachments.",
+    "page": 3
+   },
+   {
+    "key": "liability_cap",
+    "text": null,
+    "number": 100000.0,
+    "date": null,
+    "currency": "USD",
+    "quote": "c. the amount of any other actual direct damages, up to the greater of $100,000 or the charges paid by Customer to IBM for the Services in the twelve (12) months immediately preceding the accrual of the first claim related to the Services.",
+    "page": 8
+   },
+   {
+    "key": "liability_cap",
+    "text": null,
+    "number": 100000.0,
+    "date": null,
+    "currency": "USD",
+    "quote": "(c) the amount of any other actual direct damages, up to the greater of $100,000 or the charges paid by Customer to IBM for the Services in the twelve (12) months immediately preceding the accrual of the first claim related to the Services.",
+    "page": 9
+   }
+  ],
+  "obligations": [
+   {
+    "side": "supplier",
+    "summary": "Perform the Services described in Attachment A and applicable Service Option Attachments.",
+    "quote": "IBM will perform the Services described in Attachment A and applicable Service Option Attachments.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay the applicable early termination charges, if any, specified in Attachment A and applicable Service Option Attachments.",
+    "quote": "b. paying the applicable early termination charges, if any, specified in Attachment A and applicable Service Option Attachments.",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay according to invoices, including any late payment fees.",
+    "quote": "Customer agrees to pay accordingly, including any late payment fees.",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay or provide appropriate exemption documentation for all taxes, duties, levies, and any other fees related to the Services imposed by any governmental authorities.",
+    "quote": "Customer will pay or provide appropriate exemption documentation for all taxes, duties, levies, and any other fees (except for taxes based upon IBM's net income) related to the Services imposed by any governmental authorities.",
+    "page": 3
+   },
+   {
+    "side": "supplier",
+    "summary": "Perform the Services using reasonable care and skill and in accordance with the applicable Service Option Attachments.",
+    "quote": "it will perform the Services using reasonable care and skill and in accordance with the applicable Service Option Attachments (which means the degree of knowledge, skill and judgment customarily exercised by members of the applicable profession with respect to work of a similar nature); and that it will provide Customer with competent, fully trained, fully qualified and responsible personnel to perform the Services; and",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Comply with the laws applicable to IBM's business.",
+    "quote": "IBM covenants that it will comply with the laws applicable to IBM's business.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Indemnify, defend and hold harmless the Customer, its Enterprise and their respective employees, officers, agents and directors against third party claims of infringement.",
+    "quote": "IBM will indemnify, defend and hold harmless the Customer, its Enterprise and their respective employees, officers, agents and directors against that claim or threatened claim at IBM's expense and pay all costs, damages, penalties and reasonable attorneys' fees that a court finally awards in connection with that claim",
+    "page": 6
+   },
+   {
+    "side": "buyer",
+    "summary": "Defend IBM and its Enterprise and their employees, officers, and directors against certain third party claims.",
+    "quote": "Customer will defend IBM and its Enterprise and their employees, officers, and directors against any third party claim (and pay all damages that a court of competent jurisdiction awards, or which Customer agrees in any final settlement to such third party and any reasonable attorneys' fees and expenses of defense incurred by IBM)",
+    "page": 7
+   },
+   {
+    "side": "buyer",
+    "summary": "Comply with responsibilities to support the Services as specified in Attachment A and in applicable Service Option Attachments.",
+    "quote": "Customer will comply with its responsibilities to support the Services as specified in Attachment A and in applicable Service Option Attachments.",
+    "page": 7
+   },
+   {
+    "side": "buyer",
+    "summary": "Notify IBM promptly of any event or circumstance related to this Agreement, Customer's use of the Services, or Content of which Customer becomes aware that could lead to a claim or demand against IBM.",
+    "quote": "Customer will promptly notify IBM of any event or circumstance related to this Agreement, Customer's use of the Services, or Content of which Customer becomes aware that could lead to a claim or demand against IBM, and Customer will provide all relevant information relating to such event or circumstance to IBM at IBM's request.",
+    "page": 10
+   },
+   {
+    "side": "buyer",
+    "summary": "Promptly obtain and upon request provide to IBM evidence of such Required Consents necessary for IBM to provide the Services.",
+    "quote": "Customer will promptly obtain and upon request provide to IBM evidence of such Required Consents necessary for IBM to provide the Services.",
+    "page": 10
+   },
+   {
+    "side": "buyer",
+    "summary": "Not download or otherwise copy, reverse assemble, reverse compile, or otherwise translate the software portions of the Base Components, other than to make one copy for backup purposes.",
+    "quote": "Customer agrees not to download or otherwise copy, reverse assemble, reverse compile, or otherwise translate the software portions of the Base Components, other than to make one copy for backup purposes.",
+    "page": 7
+   },
+   {
+    "side": "buyer",
+    "summary": "Not resell the Services, in whole or in part.",
+    "quote": "Customer shall not resell the Services, in whole or in part.",
+    "page": 8
+   }
+  ],
+  "gist": {
+   "text": "IBM provides Web hosting and related services with fees specified in order forms, renewing automatically unless terminated.",
+   "quotes": [
+    {
+     "quote": "IBM will provide Web hosting and related services (\"Services\") to Customer.",
+     "page": 1
+    },
+    {
+     "quote": "Charges for applicable Services will be specified in Service Option Attachments and Order Forms.",
+     "page": 3
+    },
+    {
+     "quote": "Each Service Option Attachment will renew automatically for an additional term equal in duration to the previous term of the applicable Service Option Attachment unless either party notifies the other party in writing at least ninety (90) days prior to the end of the then-current term for the applicable Service Option Attachment that it has elected to terminate such Service Option Attachment.",
+     "page": 2
+    }
+   ]
+  }
+ }
+}

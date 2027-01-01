@@ -1,0 +1,150 @@
+{
+ "title": "IntegrityMediaInc_20010329_10-K405_EX-10.17_2373875_EX-10.17_Co-Branding Agreement",
+ "reader": "gemini",
+ "seconds": 7.0,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "INTEGRITY INCORPORATED",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement, entered into this the 10th day of January 2000, by and between INTEGRITY INCORPORATED, a Delaware corporation with principal offices at 1000 Cody Road, Mobile, Alabama (\"Integrity\") and TIME LIFE, INC., a Delaware corporation d/b/a Time Life Music, with principal offices located at 2000 Duke Street, Alexandria, Virginia 22314 (\"TL\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "TIME LIFE, INC.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement, entered into this the 10th day of January 2000, by and between INTEGRITY INCORPORATED, a Delaware corporation with principal offices at 1000 Cody Road, Mobile, Alabama (\"Integrity\") and TIME LIFE, INC., a Delaware corporation d/b/a Time Life Music, with principal offices located at 2000 Duke Street, Alexandria, Virginia 22314 (\"TL\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2000-01-10",
+    "currency": null,
+    "quote": "This Agreement, entered into this the 10th day of January 2000, by and between INTEGRITY INCORPORATED, a Delaware corporation with principal offices at 1000 Cody Road, Mobile, Alabama (\"Integrity\") and TIME LIFE, INC., a Delaware corporation d/b/a Time Life Music, with principal offices located at 2000 Duke Street, Alexandria, Virginia 22314 (\"TL\").",
+    "page": 1
+   },
+   {
+    "key": "expiry_date",
+    "text": null,
+    "number": null,
+    "date": "2004-12-31",
+    "currency": null,
+    "quote": "This agreement shall commence as of date first above written, and shall Continue through December 31, 2004 (\"the Term\").",
+    "page": 8
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "Accounting statements and, if applicable, royalty payments for products sold will be rendered by each party quarterly within sixty (60) days after the expiration of each calendar quarter.",
+    "page": 6
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 180.0,
+    "date": null,
+    "currency": null,
+    "quote": "In the event of such an assignment by either party of its rights to an unrelated third party, the other party shall be given written notice, then in such event the other party may upon six-months (6-months) written notice terminate this Agreement.",
+    "page": 10
+   }
+  ],
+  "obligations": [
+   {
+    "side": "supplier",
+    "summary": "Integrity will obtain master lease and print agreements with all third party owners of masters embodied in the Product at its own expense.",
+    "quote": "Integrity will obtain master lease and print agreements with all third party owners of masters embodied in the Product at its own expense.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Integrity will manufacture the Product and sell to TL its requirements for resale.",
+    "quote": "Integrity will also manufacture the Product and sell to TL its requirements for resale.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "At its sole expense, TL will create all artwork for Product covers and packaging, and furnish Integrity with the same for manufacturing of the Products.",
+    "quote": "At its sole expense, TL will create all artwork for Product covers and packaging, and furnish Integrity with the same for manufacturing of the Products.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "TL will pay all mastering expense required in preparation for manufacturing.",
+    "quote": "In addition, TL will pay all mastering expense required in preparation for manufacturing.",
+    "page": 2
+   },
+   {
+    "side": "both",
+    "summary": "The parties agree to share equally in costs of additional products created by mutual agreement under the Songs 4 Worship branding.",
+    "quote": "The parties agree to share equally in costs of additional products created (excluding the Product, and song books, which such song books shall be created at Integrity's sole discretion and expense), by mutual agreement under the \"Songs 4 Worship\" branding.",
+    "page": 2
+   },
+   {
+    "side": "both",
+    "summary": "The parties agree that they will mutually share mailing list data of purchasers of the products created hereunder in exchange for names of equal value.",
+    "quote": "The parties hereby agree that they will mutually share mailing list data of purchasers of the products created hereunder in exchange for names of equal value, (i.e., an expired name for an expired name, active buyer for active buyer.)",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "TL specifically agrees to supply Integrity with data on former subscribers to its Songs 4 Life series, who have subsequently canceled for the express purpose of soliciting Product continuity subscriptions.",
+    "quote": "TL specifically agrees to supply Integrity with data on former subscribers to its \"Songs 4 Life\" series, who have subsequently canceled for the express purpose of soliciting Product continuity subscriptions.",
+    "page": 3
+   },
+   {
+    "side": "both",
+    "summary": "The parties will mutually agree upon the date the products shall be released to retail.",
+    "quote": "The, parties will mutually agree upon the date the products shall be released to retail (General Market and CBA); and it is hereby agreed that such release shall be simultaneous (i.e., television and direct response will have a period of exclusivity before the products are available at retail).",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "TL guarantees to purchase from Integrity a minimum of ten thousand units of each recorded Product during the first thirty-two months of release.",
+    "quote": "In consideration of the above pricing, TL guarantees to purchase from Integrity a minimum of ten thousand (10,000) units of each recorded Product during the first thirty-two (32) months of release.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Integrity will pay and be responsible for all royalties due to owners of the recorded masters.",
+    "quote": "Integrity will pay and be responsible for all royalties due to owners of the recorded masters, which such royalties will be inclusive of all performer, artist, producer and other fees.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Integrity will pay and be responsible for all royalties to the copyright owners of the compositions embodied in the recorded masters.",
+    "quote": "Integrity will pay and be responsible for all royalties to the copyright owners of the compositions embodied in the recorded masters (or song books), such royalties commonly known as mechanical royalties or print royalties.",
+    "page": 5
+   },
+   {
+    "side": "both",
+    "summary": "Accounting statements and royalty payments for products sold will be rendered by each party quarterly within sixty days after the expiration of each calendar quarter.",
+    "quote": "Accounting statements and, if applicable, royalty payments for products sold will be rendered by each party quarterly within sixty (60) days after the expiration of each calendar quarter.",
+    "page": 6
+   }
+  ],
+  "gist": {
+   "text": "Integrity and Time Life produce and co-market Songs 4 Worship recordings through December 31, 2004.",
+   "quotes": [
+    {
+     "quote": "The parties wish to produce a series of recorded compilations and companion song books featuring praise and worship repertoires, which will be co-branded and co-marketed throughout the world.",
+     "page": 1
+    },
+    {
+     "quote": "This agreement shall commence as of date first above written, and shall Continue through December 31, 2004 (\"the Term\").",
+     "page": 8
+    }
+   ]
+  }
+ }
+}

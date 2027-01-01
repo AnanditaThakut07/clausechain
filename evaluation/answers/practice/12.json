@@ -1,0 +1,204 @@
+{
+ "title": "CHEETAHMOBILEINC_04_22_2014-EX-10.43-Cooperation Agreement",
+ "reader": "gemini",
+ "seconds": 7.2,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Beike Internet (Beijing) Security Technology Co., Ltd.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Party A: Beike Internet (Beijing) Security Technology Co., Ltd.",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Baidu Online Network Technology (Beijing) Co., Ltd.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Party B: Baidu Online Network Technology (Beijing) Co., Ltd.",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2013-05-01",
+    "currency": null,
+    "quote": "This Agreement is effective on the day of May 1, 2013 and the effective term is the same as the Cooperation Term.",
+    "page": 4
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 24.0,
+    "date": null,
+    "currency": null,
+    "quote": "The Cooperation Term of the parties shall be two years from May 1, 2013 to April 30, 2015.",
+    "page": 4
+   },
+   {
+    "key": "expiry_date",
+    "text": null,
+    "number": null,
+    "date": "2015-04-30",
+    "currency": null,
+    "quote": "The Cooperation Term of the parties shall be two years from May 1, 2013 to April 30, 2015.",
+    "page": 4
+   },
+   {
+    "key": "renewal_notice_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "One month prior to the expiry of the Cooperation Term, the parties may further negotiate the cooperation forms, if fails, this Agreement will be terminated upon expiry.",
+    "page": 4
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 20.0,
+    "date": null,
+    "currency": null,
+    "quote": "Party B warrants to pay the share of revenues to Party A prior to the 20t h day of each month (postponed in the event of public holidays) according to Article 4.1 hereof.",
+    "page": 7
+   },
+   {
+    "key": "breach_notice_hours",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "In the event of Force Majeure, the affected party shall notify the other party in respect of the nature, incurring date, anticipated lasting time and related details as fastest as reasonably possible and the degree of such event hindering the performance of its obligations of the notifying party hereunder.",
+    "page": 12
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 14.0,
+    "date": null,
+    "currency": null,
+    "quote": "In the event that Party B wishes to carry on such adjustment, it shall notify Party A in writing two weeks in advance.",
+    "page": 7
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 14.0,
+    "date": null,
+    "currency": null,
+    "quote": "If Party A objects to such adjustment, it has the right to notify Party B to terminate this Agreement in writing within 2 weeks upon receipt of the notification.",
+    "page": 7
+   }
+  ],
+  "obligations": [
+   {
+    "side": "supplier",
+    "summary": "Import search results provided by Party B to the search function in Party A's product.",
+    "quote": "Party A imports the search results provided by Party B to the search function in the Party A's Product by connecting its Product to the technical port provided by Party B.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Cooperate with Party B to market Baidu promotion services through the use of search engine.",
+    "quote": "Party A shall also cooperate with Party B to market Baidu promotion services through the use of search engine.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Display Party B's search engine box in the first screen of the homepage of Kingsoft Navigation website.",
+    "quote": "Party A will display Party B's \"search engine box\" in the first screen of the homepage of \"Kingsoft Navigation\" website, and imports the search results provided by Party B to the search function in the Party A's Product by connecting its Product to the technical port provided by Party B.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Not change the form of the search engine box without Party B's confirmation in writing or via email.",
+    "quote": "Without Party B's confirmation in writing or via email, Party A shall not change the form, or otherwise Party A will be deemed to breach this Agreement.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Not put Party B's search engine service on any other website or change codes without obtaining confirmation from Party B.",
+    "quote": "If Party A needs to add any website(s) or change the codes, it shall obtain the confirmation from Party B in writing or via email, or otherwise Party A will be deemed to breach this Agreement.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Not change the homepage of users' browsers by means of the software being installed if the homepage is baidu.com or hao123.com.",
+    "quote": "In the event that the homepage of the software users' browsers is *.baidu.com or *.hao123.com, Party A shall not change the homepage of the users' browsers by means of the software being installed.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Not enter into any form of cooperation with Qihoo 360 unless Party B has provided prior consent.",
+    "quote": "During the cooperation between the parties, Party A agrees not to enter into any form of cooperation with Qihoo 360, unless PartyA needs such cooperation with Qihoo 360 for business or technology and Party B has provided its prior consent.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "List Party B's search engine service as one of its search engine services, and list it as default for Cheetah Browser.",
+    "quote": "Party A covenants that during the Cooperation Term, it will list Party B's search engine service as one of its search engine services, of which \"Cheetah Browser\" will list Party B's search engine service as the default search engine service.",
+    "page": 6
+   },
+   {
+    "side": "supplier",
+    "summary": "Form a team composed of specialized personnel to carry out related work.",
+    "quote": "During the cooperation, Party A shall form a team composed of specialized personnel to carry out the related work so as to ensurethe smooth cooperation between the parties.",
+    "page": 6
+   },
+   {
+    "side": "supplier",
+    "summary": "Not change related functions and contents inherent to Party B's search engine box without consent.",
+    "quote": "Party A shall not change the related functions and contents inherent to Party B's search engine box.",
+    "page": 6
+   },
+   {
+    "side": "supplier",
+    "summary": "Not assign functions and contents used in website columns to any third party and not use them for commercial activities.",
+    "quote": "Party A shall not assign to any third party the functions and contents used in the website column(s) that are made the subject matter of this cooperation agreement.",
+    "page": 6
+   },
+   {
+    "side": "supplier",
+    "summary": "Comply with the Business Cooperation Standard of Baidu Union and participate in the Blue Sky 365 Action Plan.",
+    "quote": "Party A undertakes to comply with the Business Cooperation Standard of Baidu Union published in http://union.baidu.com/regAgreement.html (see Annex 3), or otherwise Party A will be deemed to breach this Agreement.",
+    "page": 6
+   },
+   {
+    "side": "supplier",
+    "summary": "Form a team composed of specialized personnel to carry out related work.",
+    "quote": "Upon the effectiveness of this Agreement, Party B shall form a team composed of specialized personnel to carry out for the relatedwork so as to ensure the smooth cooperation between the parties.",
+    "page": 7
+   },
+   {
+    "side": "supplier",
+    "summary": "Not publish contents other than agreed in Party A's website columns.",
+    "quote": "Party B shall not publish any contents other than agreed hereof in the Party A's website column(s) that are made the subject matter of this cooperation agreement.",
+    "page": 7
+   },
+   {
+    "side": "both",
+    "summary": "Delete the links between websites within fifteen days upon termination of the agreement.",
+    "quote": "Within fifteen (15) days upon the termination of this Agreement, the parties shall delete the links between their websites.",
+    "page": 10
+   }
+  ],
+  "gist": {
+   "text": "Beike and Baidu cooperate on search engine services for two years, sharing revenue based on traffic, ending April 30, 2015.",
+   "quotes": [
+    {
+     "quote": "The Cooperation Term of the parties shall be two years from May 1, 2013 to April 30, 2015.",
+     "page": 4
+    },
+    {
+     "quote": "The Actual Revenues of the parties arising from the Baidu promotion services in the search results pages shall be dividedproportionately, and Party A shall bear the taxes payable on its own share of revenues",
+     "page": 8
+    }
+   ]
+  }
+ }
+}

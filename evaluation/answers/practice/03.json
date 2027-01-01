@@ -1,0 +1,94 @@
+{
+ "title": "CcRealEstateIncomeFundadv_20181205_POS 8C_EX-99.(H)(3)_11447739_EX-99.(H)(3)_Marketing Agreement",
+ "reader": "gemini",
+ "seconds": 4.5,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "ALPS Distributors, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS AGREEMENT is entered into effective as of the 24t h day of August 2018, by and among ALPS Distributors, Inc., a Colorado corporation (the \"Distributor\") and S2K Financial LLC, a Delaware limited liability company (\"S2K\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "S2K Financial LLC",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS AGREEMENT is entered into effective as of the 24t h day of August 2018, by and among ALPS Distributors, Inc., a Colorado corporation (the \"Distributor\") and S2K Financial LLC, a Delaware limited liability company (\"S2K\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2018-08-24",
+    "currency": null,
+    "quote": "THIS AGREEMENT is entered into effective as of the 24t h day of August 2018, by and among ALPS Distributors, Inc., a Colorado corporation (the \"Distributor\") and S2K Financial LLC, a Delaware limited liability company (\"S2K\").",
+    "page": 1
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "The term of this Agreement shall commence on the Effective Date and shall end on the 60th day following a written notice from one party to the other of its decision to terminate this Agreement at the end of such 60-day period or upon termination of the applicable Distribution Agreement with respect to a Fund.",
+    "page": 3
+   }
+  ],
+  "obligations": [
+   {
+    "side": "supplier",
+    "summary": "Use reasonable best efforts to market the funds to intermediaries and identify, refer, and introduce intermediaries to the funds.",
+    "quote": "S2K agrees, subject to the provisions of this Agreement, through its Authorized S2K Representatives, to use its reasonable best efforts to market the Funds to the Intermediaries, and to identify, refer and/or introduce Intermediaries to the Funds.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Coordinate the completion and execution of selling agreements with broker-dealers and intermediaries.",
+    "quote": "The Distributor will coordinate the completion and execution of Selling Agreements with broker-dealers and/or Intermediaries.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Reimburse distributor for all reasonable out-of-pocket expenses, including FINRA advertising and filing fees.",
+    "quote": "S2K shall reimburse Distributor for all reasonable out-of-pocket expenses, including but not limited to: FINRA advertising/filing fees (including additional fees for expedited reviews as set forth in Section 2(b) herein).",
+    "page": 4
+   },
+   {
+    "side": "both",
+    "summary": "Safeguard and hold confidential from disclosure to unauthorized parties all confidential information of the other party.",
+    "quote": "Each party to this Agreement shall safeguard and hold confidential from disclosure to unauthorized parties all Confidential Information (as defined below) of the other party or parties.",
+    "page": 7
+   },
+   {
+    "side": "both",
+    "summary": "Obtain the other party's prior written consent before using any marketing or sales literature related to the consenting party.",
+    "quote": "Each party to this Agreement shall obtain the other party's prior written consent before using any marketing or sales literature related to the consenting party, and shall not use the other party's names in any marketing or advertising materials without prior written consent from the consenting party.",
+    "page": 9
+   }
+  ],
+  "gist": {
+   "text": "S2K provides wholesale marketing services for funds distributed by ALPS, compensated via dealer reallowance fees, ending 60 days after notice.",
+   "quotes": [
+    {
+     "quote": "S2K agrees, subject to the provisions of this Agreement, through its Authorized S2K Representatives, to use its reasonable best efforts to market the Funds to the Intermediaries, and to identify, refer and/or introduce Intermediaries to the Funds.",
+     "page": 1
+    },
+    {
+     "quote": "At the direction of each Fund, ALPS or its designated agent will facilitate the payment of the applicable dealer reallowance fee to S2K in the amounts set forth in Exhibit B hereto.",
+     "page": 4
+    },
+    {
+     "quote": "The term of this Agreement shall commence on the Effective Date and shall end on the 60th day following a written notice from one party to the other of its decision to terminate this Agreement at the end of such 60-day period or upon termination of the applicable Distribution Agreement with respect to a Fund.",
+     "page": 3
+    }
+   ]
+  }
+ }
+}

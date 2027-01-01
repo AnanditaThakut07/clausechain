@@ -34,3 +34,9 @@ def base():
 def no_ai(monkeypatch):
     """Tests never call a real AI service, whatever keys the machine has."""
     monkeypatch.setattr(ai, "settings", replace(settings, gemini_api_key="", groq_api_key=""))
+
+
+@pytest.fixture
+def only_what_the_ai_says(monkeypatch):
+    """Fake replies name one or two terms, so the search for skipped terms is turned off."""
+    monkeypatch.setattr("app.reading.second_look", lambda terms, pages: [])

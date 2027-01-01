@@ -1,0 +1,265 @@
+{
+ "title": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT",
+ "reader": "gemini",
+ "seconds": 14.8,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Electric City Corp.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS DISTRIBUTOR AGREEMENT (the \"Agreement\") is made by and between Electric City Corp., a Delaware corporation (\"Company\") and Electric City of Illinois LLC (\"Distributor\") this 7th day of September, 1999.",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Electric City of Illinois LLC",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS DISTRIBUTOR AGREEMENT (the \"Agreement\") is made by and between Electric City Corp., a Delaware corporation (\"Company\") and Electric City of Illinois LLC (\"Distributor\") this 7th day of September, 1999.",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "1999-09-07",
+    "currency": null,
+    "quote": "THIS DISTRIBUTOR AGREEMENT (the \"Agreement\") is made by and between Electric City Corp., a Delaware corporation (\"Company\") and Electric City of Illinois LLC (\"Distributor\") this 7th day of September, 1999.",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 120.0,
+    "date": null,
+    "currency": null,
+    "quote": "The term of this Agreement shall be ten (10) years (the \"Term\") which shall commence on the date upon which the Company delivers to Distributor the last Sample, as defined hereinafter.",
+    "page": 3
+   },
+   {
+    "key": "renewal_months",
+    "text": null,
+    "number": 12.0,
+    "date": null,
+    "currency": null,
+    "quote": "If Distributor complies with all of the terms of this Agreement, the Agreement shall be renewable on an annual basis for one (1) year terms for up to another ten (10) years on the same terms and conditions as set forth herein.",
+    "page": 3
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "Distributor shall pay Company within thirty (30) days of Distributor's or, as the case may be, the end-user's receipt of Products.",
+    "page": 10
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "Either party may terminate this Agreement upon 30 days prior written notice to the other upon the occurrence of any of the following events: (A) the Distributor's failure to make full and prompt payment to the Company of all sums due and owing to it; (b) either party's default in the performance of any of the material, terms, conditions, obligations, undertakings, covenants or liabilities set forth herein and such default is not cured within a commercially reasonable time after the defaulting party has been notified of the default by the other party and (c) as otherwise expressly provided herein.",
+    "page": 14
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Forward copies of all documents relating to the use of the Names to the Company.",
+    "quote": "Copies of all documents relating to the use of the Names shall be forwarded to the Company.",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Issue an irrevocable letter of credit in the amount of Five Hundred Thousand Dollars ($500,000) on the commencement of the Term.",
+    "quote": "On the commencement of the Term Distributor will issue to the Company an irrevocable letter of credit (\"LC\") in the amount of Five Hundred Thousand Dollars ($500,000), the form of which is attached hereto as Exhibit A and incorporated herein by reference.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Sell and deliver such quantity of Products as Distributor from time to time orders from Company.",
+    "quote": "Company shall sell and deliver as provided in Section 2.3 of this Agreement to Distributor on the price terms set forth in this Agreement or as amended from time to time such quantity of Products as Distributor from time to time orders from Company.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Promote and advertise the Products generally, at its own expense, and furnish Distributor copies at all advertisement and promotional materials.",
+    "quote": "Company shall promote and advertise the Products generally, at its own expense, and shall furnish Distributor copies at all advertisement and promotional materials.",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Promote the distribution, sales, and use of Products in the Market at its own expense.",
+    "quote": "The Distributor, at its own expense, shall promote the distribution, sales, and use of Products in the Market.",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Order Products from the Company on a purchase order form mutually acceptable to the Company and Distributor.",
+    "quote": "The Distributor shall order Products from the Company on a purchase order form mutually acceptable to the Company and Distributor and which is consistent with Exhibit B hereto, and which incorporates the terms and provisions of this Distributor Agreement.",
+    "page": 6
+   },
+   {
+    "side": "buyer",
+    "summary": "Not order or purchase Products from any source other than the Company.",
+    "quote": "The Distributor shall not order or purchase Products from any source other than the Company.",
+    "page": 6
+   },
+   {
+    "side": "buyer",
+    "summary": "Annually provide the Company with a non-binding forecast of orders for Products for the succeeding 12-month period.",
+    "quote": "The Distributor shall annually provide the Company with a non-binding forecast of orders for Products for the succeeding 12-month period.",
+    "page": 6
+   },
+   {
+    "side": "both",
+    "summary": "Jointly determine shipment dates.",
+    "quote": "The Company and the Distributor shall jointly determine shipment dates.",
+    "page": 7
+   },
+   {
+    "side": "buyer",
+    "summary": "Make reasonable efforts to notify the Company of the proposed delivery schedule before accepting a customer order and give the Company written notice of any customer purchase orders which imposes liability for late shipment.",
+    "quote": "Distributor shall make reasonable efforts to notify the Company of the proposed delivery schedule before accepting a customer order and shall give the Company written notice of any customer purchase orders which imposes liability for late shipment and neither the Distributor nor the Company shall have a liability for consequential or liquidated damages pertaining to late delivery unless Company specifically acknowledges and agrees in writing to the same.",
+    "page": 7
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay Company within thirty (30) days of Distributor's or, as the case may be, the end-user's receipt of Products.",
+    "quote": "Distributor shall pay Company within thirty (30) days of Distributor's or, as the case may be, the end-user's receipt of Products.",
+    "page": 10
+   },
+   {
+    "side": "supplier",
+    "summary": "Cooperate with the Distributor in obtaining all necessary permits and approvals to permit the use of the Products.",
+    "quote": "The Company shall cooperate with the Distributor in obtaining all necessary permits and approvals to permit the use of the Products.",
+    "page": 10
+   },
+   {
+    "side": "supplier",
+    "summary": "Bear responsibility for any permits needed to manufacture the Products.",
+    "quote": "The Company shall bear responsibility for any permits needed to manufacture the Products and Distributor shall bear responsibility for any permits needed to distribute the Products.",
+    "page": 10
+   },
+   {
+    "side": "buyer",
+    "summary": "Bear responsibility for any permits needed to distribute the Products.",
+    "quote": "The Company shall bear responsibility for any permits needed to manufacture the Products and Distributor shall bear responsibility for any permits needed to distribute the Products.",
+    "page": 10
+   },
+   {
+    "side": "buyer",
+    "summary": "Disclose to the Company any modifications to Products requested by end-users or other proposals for Product improvement from end-users or the Distributor.",
+    "quote": "The Distributor shall disclose to the Company any modifications to Products requested by end-users or other proposals for Product improvement from end-users or the Distributor, but shall have no right to make modifications without Distributor's consent.",
+    "page": 11
+   },
+   {
+    "side": "supplier",
+    "summary": "Make reasonable efforts at all times to maintain quality control and to deliver Products that are properly and adequately packaged, fully assembled, fully functional and otherwise in conformance with the warranties.",
+    "quote": "Company shall at all times make reasonable efforts to maintain quality control and to deliver Products to Distributor, when received by Distributor, or, as the case may be, the end-user, are properly and adequately packaged and contained, fully assembled (except for miscellaneous components which may be shipped separately to prevent damage in transit), fully functional and otherwise in conformance with the warranties set forth herein.",
+    "page": 11
+   },
+   {
+    "side": "supplier",
+    "summary": "Correct each defect by providing the necessary repairs, and/or replacement parts, or if necessary, Products if notice of defect is received within the twenty-four (24) month warranty period.",
+    "quote": "If, within the twenty-four (24) month warranty period set forth above, Company received from Distributor or any of Distributor's end-user's a notice which may be oral notice confirmed in writing) that any of the Products sold hereunder do not meet the Warranties specified above, Company shall thereupon correct each such defect by providing the necessary repairs, and/or replacement parts, or if necessary, Products.",
+    "page": 12
+   },
+   {
+    "side": "both",
+    "summary": "Mutually agree upon a reasonable schedule of charges for after market parts and services provided by the Company or the Distributor within thirty (30) days after the execution of this Agreement.",
+    "quote": "Within thirty (30) days after the execution of this Agreement, the Company and the Distributor shall mutually agree upon a reasonable schedule of charges for after market parts and services provided by the Company or the Distributor so that such charges do not adversely affect the marketability of the Products.",
+    "page": 12
+   },
+   {
+    "side": "both",
+    "summary": "Not disclose any confidential information obtained or acquired in connection with the Products and the business of the other during the term of this Agreement or thereafter.",
+    "quote": "None of the parties hereto nor their associated or affiliated or affiliated companies shall during the term of this Agreement or thereafter disclose any confidential information obtained or acquired by them in connection with the Products and the business of the other, including, without limitation, trade secrets, business techniques, technical information, customer and potential customer lists, marketing data and information, prices, improvements to the Products in various stages of development, processes, or other confidential information relating to the Products or the business of the Distributor, except that either party shall be permitted to disclose (x) all or portions of such confidential information on a strictly need-to-know basis to the extent required by an order of a court of competent jurisdiction or by the order or demand of a regulatory body having jurisdiction over one or both parties and (y) any of such confidential information that is the sole property of the party making the disclosure and does not include any information owned by the other party.",
+    "page": 13
+   },
+   {
+    "side": "buyer",
+    "summary": "Not disclose this agreement except upon consent of Company.",
+    "quote": "The Distributor shall not disclose this agreement except upon consent of Company.",
+    "page": 13
+   },
+   {
+    "side": "buyer",
+    "summary": "Submit written reports to the Company each quarter during the first year of the Term, commencing ninety (90) days after execution of this Agreement.",
+    "quote": "Distributor shall submit written reports to the Company each quarter during the first year of the Term, commencing ninety (90) days after execution of this Agreement, describing its efforts, the potential customers it has approached and the status of its efforts.",
+    "page": 14
+   },
+   {
+    "side": "buyer",
+    "summary": "Not issue, print or disseminate any information about the Products in the first Product Year without the express written consent of the Company.",
+    "quote": "Distributor shall not issue, print or disseminate any information about the Products in the first Product Year without the express written consent of the Company.",
+    "page": 16
+   },
+   {
+    "side": "buyer",
+    "summary": "Not engage the services of any engineering or consulting firm without the express written consent of the Company.",
+    "quote": "Distributor will not engage the services of any engineering or consulting firm without the express written consent of the Company.",
+    "page": 16
+   },
+   {
+    "side": "both",
+    "summary": "Indemnify, defend and hold each other harmless from any and all suits, claims, obligations, liabilities, damages, losses and the like relating to or arising out of breach of representations, negligence, or intellectual property violations.",
+    "quote": "Company and Distributor agree to indemnify, defend and hold each other harmless from any and all suits, claims, obligations, liabilities, damages, losses and the like (including attorneys' fees and costs) relating to or arising out of: (A) any breach of any material representations, warranties, covenants, obligations, agreements or duties in connection with this Agreement; (b) any negligence or fault; (c) any violation by either of them of the patent, copyright, trademark or other intellectual property rights of third parties.",
+    "page": 17
+   },
+   {
+    "side": "supplier",
+    "summary": "Carry a reasonable amount of product liability insurance through a reasonably acceptable products liability insurance company and name the Distributor as an additional insured under that policy.",
+    "quote": "Company will carry a reasonable amount of product liability insurance through a reasonably acceptable products liability insurance company and will name the Distributor as an additional insured under that policy.",
+    "page": 17
+   },
+   {
+    "side": "buyer",
+    "summary": "Agree not to commence or assist in any suit contesting the ownership, validity or enforceability of any proprietary right owned by or licensed to the Company during the Term and for three years thereafter.",
+    "quote": "During the Term of this Agreement and for three years thereafter, the Distributor (on behalf of itself and each of its affiliates) agrees not to commence, or provide any information to or otherwise assist any person or entity in connection with, any suit, action or proceeding contesting the ownership, validity or enforceability of any patent, copyright, trademark, trade name or other propriety right owned by or licensed to the Company, whether currently existing or hereinafter invented, developed or acquired unless required to by court order.",
+    "page": 18
+   },
+   {
+    "side": "buyer",
+    "summary": "Inform the Company promptly and cooperate with the Company in the event of any suit, action or proceeding initiated or contemplated by any other person or entity.",
+    "quote": "The Distributor agrees to inform the Company promptly and cooperate with the Company in the event the Distributor obtains knowledge of any such suit, action or proceeding which has been initiated or is contemplated by any other person or entity.",
+    "page": 18
+   },
+   {
+    "side": "buyer",
+    "summary": "Not directly or indirectly solicit or hire any executive, managerial or technical employee of the Company or any of its affiliates during the Term and for a period of twelve (12) months thereafter.",
+    "quote": "During the Term of this Agreement and for a period of twelve (12) months thereafter, the Distributor (on behalf of itself, each of its affiliates and each of their respective representatives) agrees that it will not directly or indirectly solicit or hire any executive, managerial or technical employee of the Company or any of its affiliates.",
+    "page": 18
+   },
+   {
+    "side": "buyer",
+    "summary": "Not interfere with or disrupt business relations between the Company and customers, suppliers or distributors, nor solicit any customer to purchase a competitive product during the Term and for eighteen (18) months thereafter.",
+    "quote": "Distributor further agrees that it will not interfere with or otherwise disrupt the business relations between the Company or nay of its affiliates and any of their current or prospective customers, suppliers or distributors, during the Term of the Agreement and for a period of eighteen (18) months thereafter, nor will distributor solicit any customer or potential customer of Company to purchase a competitive product during that period.",
+    "page": 18
+   }
+  ],
+  "gist": {
+   "text": "Electric City Corp appoints Electric City of Illinois LLC as an exclusive distributor for energy devices for a ten-year term.",
+   "quotes": [
+    {
+     "quote": "THIS DISTRIBUTOR AGREEMENT (the \"Agreement\") is made by and between Electric City Corp., a Delaware corporation (\"Company\") and Electric City of Illinois LLC (\"Distributor\") this 7th day of September, 1999.",
+     "page": 1
+    },
+    {
+     "quote": "The Company appoints the Distributor as an exclusive distributor of Products in the Market, subject to the terms and conditions of this Agreement.",
+     "page": 1
+    },
+    {
+     "quote": "The term of this Agreement shall be ten (10) years (the \"Term\") which shall commence on the date upon which the Company delivers to Distributor the last Sample, as defined hereinafter.",
+     "page": 3
+    }
+   ]
+  }
+ }
+}

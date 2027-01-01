@@ -1,0 +1,144 @@
+{
+ "title": "DYNTEKINC_07_30_1999-EX-10-ONLINE HOSTING AGREEMENT",
+ "reader": "gemini",
+ "seconds": 5.7,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Diplomat Direct Marketing Corporation",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Online Hosting Agreement (this \"Agreement\") is being entered into effective as of the 1st day of June, 1999 and is entered into by and between Diplomat Direct Marketing Corporation, a Delaware corporation (\"Diplomat\"), and Tadeo E-Commerce Corp., a Delaware corporation (\"Tadeo\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Tadeo E-Commerce Corp.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Online Hosting Agreement (this \"Agreement\") is being entered into effective as of the 1st day of June, 1999 and is entered into by and between Diplomat Direct Marketing Corporation, a Delaware corporation (\"Diplomat\"), and Tadeo E-Commerce Corp., a Delaware corporation (\"Tadeo\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "1999-06-01",
+    "currency": null,
+    "quote": "This Online Hosting Agreement (this \"Agreement\") is being entered into effective as of the 1st day of June, 1999 and is entered into by and between Diplomat Direct Marketing Corporation, a Delaware corporation (\"Diplomat\"), and Tadeo E-Commerce Corp., a Delaware corporation (\"Tadeo\").",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 12.0,
+    "date": null,
+    "currency": null,
+    "quote": "The term of this Agreement shall begin on the date hereof (the \"Effective Date\") and shall continue for a period of 12 months thereafter (the \"Period\") in full force and effect until it is terminated in accordance with this Section 3.",
+    "page": 2
+   },
+   {
+    "key": "renewal_months",
+    "text": null,
+    "number": 12.0,
+    "date": null,
+    "currency": null,
+    "quote": "Diplomat or Tadeo, if such party is not in default of the terms of this Agreement, may extend the term of this Agreement for an additional one year (\"Additional Period\"), provided the extending party gives the other party at least sixty (60) days advance written notice before the end of the Period.",
+    "page": 2
+   },
+   {
+    "key": "renewal_notice_days",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "Diplomat or Tadeo, if such party is not in default of the terms of this Agreement, may extend the term of this Agreement for an additional one year (\"Additional Period\"), provided the extending party gives the other party at least sixty (60) days advance written notice before the end of the Period.",
+    "page": 2
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "Diplomat will pay such invoice within 30 days of receipt.",
+    "page": 10
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "(vi) Upon Tadeo giving Diplomat at least sixty (60) days advance written notice of termination of this Agreement.",
+    "page": 3
+   }
+  ],
+  "obligations": [
+   {
+    "side": "supplier",
+    "summary": "Provide online hosting services described on exhibit a.",
+    "quote": "Tadeo shall provide, directly or through a third party vendor reasonably satisfactory to Diplomat, the Online Hosting Services described on EXHIBIT A hereto, at the cost specified and on the other terms and conditions as set forth on EXHIBIT A.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay to tadeo when due a fee for each of the services equal to the amount described in exhibit a.",
+    "quote": "Diplomat will pay to tadeo when due a fee for each of the services equal to the amount described in exhibit a hereto relating to each such service; provided, that in the event diplomat terminates this agreement in accordance with section 3 hereof, the fee for the provision of each",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Maintain accurate books, records and accounts of all transactions relating to the services performed by it pursuant to this agreement.",
+    "quote": "Tadeo will maintain accurate books, records and accounts of all transactions relating to the Services performed by it pursuant to this Agreement.",
+    "page": 5
+   },
+   {
+    "side": "both",
+    "summary": "Hold in strict confidence all confidential information concerning tadeo or diplomat.",
+    "quote": "Tadeo and Diplomat each agree to hold in strict confidence, and to use reasonable efforts to cause each of their employees and representatives to hold in strict confidence, all confidential information concerning Tadeo or Diplomat, as the case may be, furnished to or obtained by the other party, in the course of performing the obligations provided for under this Agreement except to the extent that",
+    "page": 6
+   },
+   {
+    "side": "supplier",
+    "summary": "Transmit orders placed on a tadeo-operated commerce web subsite to diplomat's direct access business network.",
+    "quote": "If a consumer places an order directly on a Tadeo-operated Commerce Web Subsite for a Diplomat Direct Access Business product, Tadeo agrees to transmit such order to Diplomat's Direct Access Business network and Diplomat will convert that order to a message and direct the order for internally processed fulfillment, with Diplomat receiving 100% of the order's value subject to any processing charges (subject",
+    "page": 10
+   },
+   {
+    "side": "buyer",
+    "summary": "Convert orders to a message and direct the order for internally processed fulfillment.",
+    "quote": "If a consumer places an order directly on a Tadeo-operated Commerce Web Subsite for a Diplomat Direct Access Business product, Tadeo agrees to transmit such order to Diplomat's Direct Access Business network and Diplomat will convert that order to a message and direct the order for internally processed fulfillment, with Diplomat receiving 100% of the order's value subject to any processing charges (subject",
+    "page": 10
+   },
+   {
+    "side": "supplier",
+    "summary": "Invoice diplomat within 15 days of the end of each month for services rendered in such month.",
+    "quote": "Tadeo will invoice Diplomat within 15 days of the end of each month for Services rendered in such month.",
+    "page": 10
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay invoices within 30 days of receipt.",
+    "quote": "Diplomat will pay such invoice within 30 days of receipt.",
+    "page": 10
+   }
+  ],
+  "gist": {
+   "text": "Tadeo provides online hosting services to Diplomat for a monthly fee, renewing annually unless notice is given.",
+   "quotes": [
+    {
+     "quote": "Tadeo shall provide, directly or through a third party vendor reasonably satisfactory to Diplomat, the Online Hosting Services described on EXHIBIT A hereto, at the cost specified and on the other terms and conditions as set forth on EXHIBIT A.",
+     "page": 2
+    },
+    {
+     "quote": "The term of this Agreement shall begin on the date hereof (the \"Effective Date\") and shall continue for a period of 12 months thereafter (the \"Period\") in full force and effect until it is terminated in accordance with this Section 3.",
+     "page": 2
+    }
+   ]
+  }
+ }
+}

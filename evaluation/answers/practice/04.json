@@ -1,0 +1,78 @@
+{
+ "title": "GRIDIRONBIONUTRIENTS,INC_02_05_2020-EX-10.3-SUPPLY AGREEMENT",
+ "reader": "gemini",
+ "seconds": 3.1,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "EWSD 1, LLC",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement (\"the Agreement\"), is made by and between EWSD 1, LLC, d/b/a/ SHI FARMS (\"Shi Farms\"), a Delaware limited liability company and Gridiron BioNutrients, Inc, a Nevada Corporation (\"Gridiron\") , each individually \"a Party,\" and collectively, \"the Parties.\"",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Gridiron BioNutrients, Inc",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement (\"the Agreement\"), is made by and between EWSD 1, LLC, d/b/a/ SHI FARMS (\"Shi Farms\"), a Delaware limited liability company and Gridiron BioNutrients, Inc, a Nevada Corporation (\"Gridiron\") , each individually \"a Party,\" and collectively, \"the Parties.\"",
+    "page": 1
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Remit payment upon execution of this agreement.",
+    "quote": "Both Parties agree that once the Parties have agreed to transaction which includes the purchase and sale of the Product that the Buyer will remit payment upon execution of this agreement.",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "Use best efforts to quarantine product to ensure safe keeping of the Product until delivery date as agreed by the Parties once payment has been received.",
+    "quote": "Once the payment has been received, Shi Farms will use its best efforts to quarantine product to ensure safe keeping of the Product until delivery date as agreed by the Parties.",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "Be responsible to ship the Product Samples to the designated laboratory.",
+    "quote": "Shi Farms shall be responsible to ship the Product Samples to the designated laboratory.",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "Be responsible for delivery of the Biomass to the processor determined by Gridiron, in good form as described above \"A. Product\".",
+    "quote": "Shi Farms shall be responsible for delivery of the Biomass to the processor determined by Gridiron, in good form as described above \"A. Product\".",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Indemnify and hold Shi Farms harmless from any claims, losses, actions, damages, liabilities, taxes , obligations, fines, proceedings, deficiencies and out of pocket costs and expenses resulting from or arising out of any inaccuracy or breach of any representation or warranty.",
+    "quote": "Gridiron and affiliated parties shall indemnify and hold Shi Farms harmless from any claims, losses, actions, damages, liabilities, taxes , obligations, fines, proceedings, deficiencies and out of pocket costs and expenses (including but not limited to attorneys' fees and disbursements) without limitation resulting from or arising out of any inaccuracy or breach of any representation or warranty; any non-performance or any obligation incurred by Gridiron and its affiliated parties.",
+    "page": 2
+   },
+   {
+    "side": "both",
+    "summary": "Return all copies of Confidential Information to the other and take every reasonable measure to preclude its representatives from sharing or keeping such information when the agreement ends.",
+    "quote": "When the Agreement ends, each party shall return all copies of any such information to the other and take every reasonable measure to preclude its representatives from sharing or keeping such information.",
+    "page": 2
+   }
+  ],
+  "gist": {
+   "text": "Shi Farms supplies hemp biomass to Gridiron BioNutrients for $150,000, with no set renewal or end date.",
+   "quotes": [
+    {
+     "quote": "Shi Farms agrees to sell Product and Gridiron agrees to purchase 30,000 lbs. of hemp biomass (\"Biomass\") from Shi Farms.",
+     "page": 1
+    },
+    {
+     "quote": "Both Parties mutually agree that the Purchase Price of the Product is determined on a $5.00 per pound basis for a total cost of one hundred fifty thousand dollars ($150,000).",
+     "page": 1
+    }
+   ]
+  }
+ }
+}

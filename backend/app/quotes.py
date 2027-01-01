@@ -141,6 +141,29 @@ def numbers_in(text: str) -> set[float]:
     return found
 
 
+# Only conversions that are always exact. Three months is not always ninety days.
+_EXACT = {
+    "hours": {"hour": 1, "day": 24},
+    "days": {"day": 1, "week": 7},
+    "months": {"month": 1, "year": 12},
+}
+
+
+def lengths_in(text: str, unit: str) -> set[float]:
+    """Lengths of time written in the text, in the given unit: "ten (10) years" is 120 months."""
+    flat = normalise(text)[0]
+    found: set[float] = set()
+    for name, times in _EXACT[unit].items():
+        # "ten (10) years", "10 calendar years" and "one-year" all lead with the amount.
+        pattern = (
+            r"\b([a-z]+(?:-[a-z]+)?|\d+)(?:\s*\(\d+\)|\))?[\s-]*"
+            rf"(?:(?:calendar|consecutive|full) )?{name}(?:s|ly)?\b"
+        )
+        for amount in re.findall(pattern, flat):
+            found |= {value * times for value in numbers_in(amount.removesuffix(f"-{name}"))}
+    return found
+
+
 _MONTHS = {
     name: number
     for number, name in enumerate(
@@ -226,10 +249,14 @@ def problem_with(
         return "This date does not appear in the quoted text."
     if number is None:
         return "The contract does not give an exact number."
+    if unit in _EXACT and round(number, 4) in lengths_in(quote, unit):
+        return None
     allowed = numbers_in(quote)
     if unit == "hours" and re.search(r"\bdays?\b", flat) and "hour" not in flat:
         allowed = {value * 24 for value in allowed}
     if round(number, 4) not in allowed:
+        if unit == "days" and "month" in flat:
+            return "The contract counts this in months, so the exact days are not fixed."
         return "This number does not appear in the quoted text."
     if unit in ("days", "months", "hours") and not re.search(
         rf"\b{unit[:-1]}" if unit != "hours" else r"\b(hour|day)", flat

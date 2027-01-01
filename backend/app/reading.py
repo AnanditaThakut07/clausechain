@@ -20,6 +20,7 @@ from .quotes import (
     sentence_around,
     unproven,
 )
+from .second_look import second_look
 from .terms import TERMS
 
 NOT_FOUND = "The quoted text was not found in the contract."
@@ -94,6 +95,8 @@ def check(claims: list[ai.Claim], pages: list[str]) -> list[Term]:
             currency=claim.currency,
         )
         quote, found, reason = _prove(claim.quote, claim.page, pages, problem)
+        if claim.key == "exit_notice_days" and "force majeure" in quote.lower():
+            reason = reason or "This is about force majeure, not leaving without a reason."
         terms.append(
             Term(
                 key=claim.key,
@@ -106,8 +109,21 @@ def check(claims: list[ai.Claim], pages: list[str]) -> list[Term]:
                 **_place(found),
             )
         )
+    proven = {term.key for term in terms if not term.review_reason}
+    # Code works these out from the proven dates, so an unproven copy would only be noise.
+    worked_out = {"term_months": {"expiry_date"}, "renewal_date": {"expiry_date", "renewal_months"}}
+    terms = [
+        term
+        for term in terms
+        if not (term.review_reason and worked_out.get(term.key, {""}) <= proven)
+    ]
     for key, kind in TERMS.items():
-        same = [term for term in terms if term.key == key]
+        # A sentence without an exact value does not contradict the one that has it.
+        same = [
+            term
+            for term in terms
+            if term.key == key and (term.text or term.number is not None or term.date_value)
+        ]
         if not kind.many and len(same) > 1:
             for term in same:
                 term.review_reason = (
@@ -170,6 +186,8 @@ def read_document(db: Session, document: Document) -> None:
     db.commit()
     reader, answer = answer_for(db, document.sha256, pages)
     terms = check(answer.terms, pages)
+    if reader != "basic":
+        terms += second_look(terms, pages)
     duties = check_duties(answer.obligations, pages)
     gist, gist_sources = check_gist(answer.gist, pages)
     if document.kind == "pdf":

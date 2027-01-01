@@ -16,14 +16,22 @@ class TermType:
 TERMS: dict[str, TermType] = {
     "party": TermType("Party", "text", "Full legal name of one signing party", many=True),
     "effective_date": TermType("Starts", "date", "Date the contract takes effect"),
-    "term_months": TermType("Length", "number", "Length of the first term in months", "months"),
+    "term_months": TermType(
+        "Length",
+        "number",
+        "Length of the first term in months, only if a length is written. 1 year is 12",
+        "months",
+    ),
     "expiry_date": TermType("Ends", "date", "Date the current term ends"),
     "renewal_date": TermType("Renews", "date", "Date of automatic renewal, only if written"),
     "renewal_months": TermType(
         "Renews for", "number", "Length of each automatic renewal in months", "months"
     ),
     "renewal_notice_days": TermType(
-        "Notice to stop renewal", "number", "Days of notice needed to stop renewal", "days"
+        "Notice to stop renewal",
+        "number",
+        "Days of notice needed to stop the contract renewing, and nothing else",
+        "days",
     ),
     "monthly_fee": TermType("Monthly fee", "money", "Recurring fee per month"),
     "annual_fee": TermType("Annual fee", "money", "Recurring fee per year"),
@@ -39,9 +47,16 @@ TERMS: dict[str, TermType] = {
         "Data breach notice", "number", "Hours allowed to report a data breach", "hours"
     ),
     "exit_notice_days": TermType(
-        "Notice to leave early", "number", "Days of notice to end for convenience", "days"
+        "Notice to leave early",
+        "number",
+        "Days of notice to end the contract without a reason, so not for a breach or force majeure",
+        "days",
     ),
-    "liability_cap": TermType("Liability limit", "money", "Maximum total liability"),
+    "liability_cap": TermType(
+        "Liability limit",
+        "money",
+        "Most that one party can owe the other, or any other limit on it",
+    ),
 }
 
 

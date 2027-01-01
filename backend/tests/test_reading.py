@@ -7,6 +7,8 @@ import pytest
 from app import ai
 from app.config import settings
 
+pytestmark = pytest.mark.usefixtures("only_what_the_ai_says")
+
 GOOD = {
     "key": "uptime_percent",
     "text": None,

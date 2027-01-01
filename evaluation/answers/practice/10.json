@@ -1,0 +1,57 @@
+{
+ "title": "AzulSa_20170303_F-1A_EX-10.3_9943903_EX-10.3_Maintenance Agreement2",
+ "reader": "gemini",
+ "seconds": 7.1,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "AZUL LINHAS AÉREAS BRASILEIRAS S/A",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "AZUL LINHAS AÉREAS BRASILEIRAS S/A, a company incorporated under the laws of Brazil, the registered office of which is located at Avenida Marcos Penteado de Ulhôa Rodrigues, 939 - Edif. Castello Branco Office Park - Torre Jatobá - 9° andar - CEP 06460-040 - Alphaville Industrial - Barueri - São Paulo - Brazil, identified under Cadastro Nacional de pessoa Juridica (CNPJ) number 09.296.295/0001-60.",
+    "page": 2
+   },
+   {
+    "key": "party",
+    "text": "AVIONS DE TRANSPORT REGIONAL, G.I.E.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "AVIONS DE TRANSPORT REGIONAL, G.I.E., a French groupement d'intérêt économique established under articles L.251-1 to L251-23 of the French Commercial Code, whose registered office is at 1 allée Pierre Nadot, 31712 Blagnac, France identified under Corporate and Trade Register of Toulouse number 323 932 236,",
+    "page": 2
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2016-01-06",
+    "currency": null,
+    "quote": "This amendment (hereinafter referred to as the \"Amendment\") is entered into on January 6th, 2016.",
+    "page": 2
+   }
+  ],
+  "obligations": [
+   {
+    "side": "both",
+    "summary": "Continue to meet respective obligations during any period of negotiation or arbitration.",
+    "quote": "During any period of negotiation or arbitration, the Parties shall continue to meet their respective obligations in accordance with the provisions of the Amendment.",
+    "page": 5
+   }
+  ],
+  "gist": {
+   "text": "This contract amends a global maintenance agreement between Azul and ATR.",
+   "quotes": [
+    {
+     "quote": "This amendment (hereinafter referred to as the \"Amendment\") is entered into on January 6th, 2016.",
+     "page": 2
+    },
+    {
+     "quote": "WHEREAS the Repairer and the Company entered into a Global Maintenance Agreement as referenced here above (as amended and supplemented from time to time, hereafter referred to as the \"GMA\") for the purpose of providing the Company with Services for the maintenance of the Aircraft; and,",
+     "page": 2
+    }
+   ]
+  }
+ }
+}

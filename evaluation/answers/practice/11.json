@@ -1,0 +1,84 @@
+{
+ "title": "WOMENSGOLFUNLIMITEDINC_03_29_2000-EX-10.13-ENDORSEMENT AGREEMENT - Intellectual Property Rights                 Confidentiality and Non-Use Obligations Agreement",
+ "reader": "gemini",
+ "seconds": 4.7,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "SQUARE TWO GOLF, INC.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "SQUARE TWO GOLF, INC.",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "KATHY WHITWORTH",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "KATHY WHITWORTH",
+    "page": 1
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Use the Information solely for the purpose of making proposals to or working under contracts with the Company.",
+    "quote": "to use the Information solely for the purpose of making          proposals to or working under contracts with the Company; and",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Not to disclose or transfer the Information to others without the Company's written permission.",
+    "quote": "not to disclose or transfer the Information to others          without the Company's written permission.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Inform the Company of the requirement for disclosure if required by legal process to be disclosed.",
+    "quote": "provided that Recipient will timely inform the Company of the          requirement for disclosure, will permit the Company to attempt, by          appropriate legal means, to limit such disclosure and will itself",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Remove and return all Information, including any copies thereof, upon demand, but no later than the completion of work for the Company.",
+    "quote": "All Information, including any copies thereof, in any media, in the possession or control of Recipient and Information embodied or included in any software or data files loaded or stored on computers in the possession or control of Recipient, its agents or employees, shall be removed and returned to the Company upon demand, but no later than the completion of work for the Company.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Not copy the Information in whole or in part or use all or any part of the Information to reverse engineer, duplicate the function, sequence or organization of the Information for any purpose without the prior written permission of the Company.",
+    "quote": "Recipient agrees that she will not copy the Information in whole or in part or use all or any part of the Information to reverse engineer, duplicate the function, sequence or organization of the Information for any purpose without the prior written permission of the Company.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Assign all rights in any Intellectual Property to the Company.",
+    "quote": "Recipient hereby assigns and agrees to assign all Recipient's rights in any Intellectual Property to the Company.",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Execute, acknowledge and deliver any documentation, instruments, specifications or disclosures necessary to assign, prosecute, protect, perfect or exploit the Company ownership of Intellectual Property.",
+    "quote": "Recipient further agrees to execute, acknowledge and deliver any documentation, instruments, specifications or disclosures necessary to assign, prosecute, protect, perfect or exploit the Company ownership of Intellectual Property.",
+    "page": 3
+   }
+  ],
+  "gist": {
+   "text": "Square Two Golf and Kathy Whitworth agreed to intellectual property and confidentiality terms with no stated fee or end date.",
+   "quotes": [
+    {
+     "quote": "The rights and obligations of the parties set forth in Exhibit A shall survive the termination or expiration of this endorsement agreement, regardless of cause or circumstances of the termination or expiration.",
+     "page": 1
+    },
+    {
+     "quote": "This Agreement by and between SQUARE TWO GOLF INC., a New Jersey corporation (the \"Company\") and KATHY WHITWORTH, an individual residing at 302 La Mancha Court, Santa Fe, New Mexico 87501 (the \"Recipient\"), is part of the Endorsement Agreement of the parties.",
+     "page": 1
+    }
+   ]
+  }
+ }
+}

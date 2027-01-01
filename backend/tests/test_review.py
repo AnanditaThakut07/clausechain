@@ -8,6 +8,8 @@ from sqlalchemy import inspect, text
 
 from .test_reading import GOOD, nimbus, read, services  # noqa: F401
 
+pytestmark = pytest.mark.usefixtures("only_what_the_ai_says")
+
 WRONG = GOOD | {"number": 99.9}
 
 

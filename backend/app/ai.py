@@ -19,7 +19,7 @@ from .terms import TERMS
 log = logging.getLogger("clausechain.ai")
 
 # Change this when the prompt or the terms change, so that old saved answers are not reused.
-PROMPT_VERSION = "3"
+PROMPT_VERSION = "4"
 
 
 class Claim(BaseModel):
@@ -149,8 +149,12 @@ Rules:
 - Copy each quote from the contract character for character: the shortest full sentence that
   proves the value. Never join separate passages, shorten with dots or fix spelling.
 - The quote must sit on one page. Give that page's number.
-- Leave out a term the contract does not state. Never guess or calculate a value.
-- If a term is stated without an exact value, include the quote and leave the value null.
+- Leave out a term the contract does not state. Never guess or calculate a value. The only change
+  allowed is years into months and weeks into days. Never turn months into days.
+- If the contract deals with a term but gives no exact value, still report it: include the quote
+  and leave the value null. Examples: it runs until someone ends it (expiry_date), a party may end
+  it at any time (exit_notice_days), liability is limited to the fees paid (liability_cap).
+- If the contract gives a length and no end date, report term_months and leave out expiry_date.
 - If the contract gives two different values for a term, report both.
 - Report one "party" item for each signing party.
 
