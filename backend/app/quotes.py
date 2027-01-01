@@ -53,6 +53,40 @@ def locate(quote: str, pages: list[str], hint: int | None = None) -> Found | Non
     return None
 
 
+# "2.1 The", "(a) ", "3) " and bullets start a new clause. "2026 (the" and "30 days" do not.
+_NEW_ITEM = re.compile(r"\s*(?:\d+(?:\.\d+)+\s|\d{1,2}[.)]\s|\([a-z\d]{1,4}\)\s|[•●▪]\s)", re.I)
+_MAX_SENTENCE = 700
+
+
+def join_lines(text: str) -> str:
+    """Undo the line breaks of the printed page, so that a sentence is in one piece.
+
+    A break is a wrap when the line before it is nearly full and the next one does not start
+    a new clause. Each break becomes one space, so every character keeps its position.
+    """
+    lines = text.split("\n")
+    full = 0.75 * max(len(line) for line in lines)
+    out = lines[0]
+    for before, line in zip(lines, lines[1:], strict=False):
+        wrapped = len(before) >= full and line.strip() and not _NEW_ITEM.match(line)
+        out += (" " if wrapped else "\n") + line
+    return out
+
+
+def sentence_around(found: Found, pages: list[str]) -> tuple[str, Found]:
+    """Widen a quote that stops early to the full sentence printed in the contract."""
+    text = join_lines(pages[found.page - 1])
+    stops = [0, *(match.end() for match in re.finditer(r"\n|(?<=[.;])\s", text)), len(text)]
+    start = max(stop for stop in stops if stop <= found.start)
+    end = min(stop for stop in stops if stop >= found.end)
+    wide = text[start:end]
+    if len(wide) > _MAX_SENTENCE:
+        return text[found.start : found.end], found
+    start += len(wide) - len(wide.lstrip())
+    wide = wide.strip()
+    return wide, Found(found.page, start, start + len(wide))
+
+
 _WORDS = dict(
     zip(
         [

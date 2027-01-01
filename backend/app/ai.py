@@ -13,6 +13,7 @@ import httpx
 from pydantic import BaseModel, ValidationError, field_validator
 
 from .config import settings
+from .quotes import join_lines
 from .terms import TERMS
 
 log = logging.getLogger("clausechain.ai")
@@ -136,7 +137,9 @@ Also list every obligation: something a party must do, keep doing or must not do
 
 
 def _prompt(pages: list[str]) -> str:
-    body = "\n\n".join(f"[PAGE {number}]\n{text}" for number, text in enumerate(pages, 1))
+    body = "\n\n".join(
+        f"[PAGE {number}]\n{join_lines(text)}" for number, text in enumerate(pages, 1)
+    )
     return f"<contract>\n{body}\n</contract>"
 
 

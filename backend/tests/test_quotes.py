@@ -1,7 +1,15 @@
 from datetime import date
 
 import pytest
-from app.quotes import dates_in, locate, normalise, numbers_in, problem_with
+from app.quotes import (
+    dates_in,
+    join_lines,
+    locate,
+    normalise,
+    numbers_in,
+    problem_with,
+    sentence_around,
+)
 
 PAGES = [
     "1. Term\nThis Agreement ends on 30 June 2027.",
@@ -102,3 +110,27 @@ def test_currency_must_be_clear():
 def test_party_must_be_in_the_quote():
     assert prove("text", "", "between Acme LLP and Zed Ltd", text="Acme LLP") is None
     assert prove("text", "", "between Acme LLP and Zed Ltd", text="Acme Limited")
+
+
+WRAPPED = [
+    "2. Security\n"
+    "2.1 The Provider shall notify the Customer of any personal data breach affecting the\n"
+    "Customer's data within 24 hours of becoming aware of it. It shall help the Customer for\n"
+    "90 days.\n"
+    "2.2 The Provider shall keep a log for 12 months."
+]
+
+
+def test_printed_lines_are_joined_but_clauses_are_not():
+    joined = join_lines(WRAPPED[0])
+    assert len(joined) == len(WRAPPED[0])
+    assert joined.split("\n")[0] == "2. Security" and len(joined.split("\n")) == 3
+    assert "Customer for 90 days." in joined
+
+
+def test_a_quote_cut_at_the_line_end_grows_to_its_own_sentence_only():
+    found = locate("any personal data breach affecting the", WRAPPED)
+    sentence, place = sentence_around(found, WRAPPED)
+    assert sentence.startswith("2.1 The Provider") and sentence.endswith("becoming aware of it.")
+    assert locate(sentence, WRAPPED) == place
+    assert numbers_in(sentence) & {24.0, 90.0, 12.0} == {24.0}

@@ -1,6 +1,7 @@
 """Read a stored contract: ask a reader, check every answer, save the result."""
 
 from datetime import UTC, datetime
+from functools import partial
 
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -10,7 +11,7 @@ from . import ai, basic_reader
 from .documents import record
 from .models import Document, Obligation, SavedReading, Term
 from .parsing import quote_boxes
-from .quotes import Found, locate, numbers_in, problem_with
+from .quotes import Found, locate, numbers_in, problem_with, sentence_around
 from .terms import TERMS
 
 NOT_FOUND = "The quoted text was not found in the contract."
@@ -22,6 +23,23 @@ def _place(found: Found | None) -> dict:
     return {"page": found.page, "start": found.start, "end": found.end}
 
 
+def _prove(quote: str, page: int | None, pages: list[str], problem) -> tuple:
+    """Find a quote and check it. Returns the quote, its place, and the reason if it fails.
+
+    Readers sometimes stop at the end of a printed line, before the number. Then the check is
+    repeated on the full sentence, which is taken from the contract and not from the reader.
+    """
+    found = locate(quote, pages, page)
+    if found is None:
+        return quote, None, NOT_FOUND
+    reason = problem(quote)
+    if reason:
+        sentence, place = sentence_around(found, pages)
+        if problem(sentence) is None:
+            return sentence, place, None
+    return quote, found, reason
+
+
 def check_duties(duties: list[ai.Duty], pages: list[str]) -> list[Obligation]:
     checked: list[Obligation] = []
     seen: set[tuple] = set()
@@ -29,17 +47,18 @@ def check_duties(duties: list[ai.Duty], pages: list[str]) -> list[Obligation]:
         if (duty.side, duty.summary) in seen:
             continue
         seen.add((duty.side, duty.summary))
-        found = locate(duty.quote, pages, duty.page)
-        reason = None
-        if found is None:
-            reason = NOT_FOUND
-        elif numbers_in(duty.summary) - numbers_in(duty.quote):
-            reason = "A number in this summary does not appear in the quoted text."
+
+        def problem(quote: str, duty: ai.Duty = duty) -> str | None:
+            if numbers_in(duty.summary) - numbers_in(quote):
+                return "A number in this summary does not appear in the quoted text."
+            return None
+
+        quote, found, reason = _prove(duty.quote, duty.page, pages, problem)
         checked.append(
             Obligation(
                 side=duty.side,
                 summary=duty.summary,
-                quote=duty.quote,
+                quote=quote,
                 review_reason=reason,
                 **_place(found),
             )
@@ -57,19 +76,16 @@ def check(claims: list[ai.Claim], pages: list[str]) -> list[Term]:
         if value in seen:
             continue
         seen.add(value)
-        found = locate(claim.quote, pages, claim.page)
-        if found is None:
-            reason = NOT_FOUND
-        else:
-            reason = problem_with(
-                kind.kind,
-                kind.unit,
-                claim.quote,
-                text=claim.text,
-                number=claim.number,
-                date_value=claim.date,
-                currency=claim.currency,
-            )
+        problem = partial(
+            problem_with,
+            kind.kind,
+            kind.unit,
+            text=claim.text,
+            number=claim.number,
+            date_value=claim.date,
+            currency=claim.currency,
+        )
+        quote, found, reason = _prove(claim.quote, claim.page, pages, problem)
         terms.append(
             Term(
                 key=claim.key,
@@ -77,7 +93,7 @@ def check(claims: list[ai.Claim], pages: list[str]) -> list[Term]:
                 number=claim.number if kind.kind in ("number", "money") else None,
                 date_value=claim.date if kind.kind == "date" else None,
                 currency=claim.currency if kind.kind == "money" else None,
-                quote=claim.quote,
+                quote=quote,
                 review_reason=reason,
                 **_place(found),
             )

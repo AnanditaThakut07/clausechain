@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { api, type Contract, type ContractDetail, type Obligation, type Source, type Term } from "./api";
 
 /** The promises that are compared, and when the contract ends, in everyday words. The rest waits behind a button. */
@@ -110,7 +110,7 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
   }
 
   const facts = full || !short ? proven : main;
-  /** Everything on screen that has a sentence behind it gets a string. */
+  /** Every fact on screen has its sentence softly marked. Only the picked one gets the string. */
   const shown = [...review, ...(tab === "terms" ? facts : items)].filter((item, index, all) => item.page && all.findIndex((other) => other.rowId === item.rowId) === index);
 
   const group = (title: string, rows: Item[]) =>
@@ -183,7 +183,7 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
           </details>
         </section>
         <Pages detail={detail} contract={contract} term={term} items={shown} near={near} scanning={!contract.read_by && !failed} onPick={setSelected} drawn={drawn} onDrawn={(page) => setDrawn((pages) => [...pages, page])} />
-        <Threads container={body} items={shown} selected={term?.rowId} near={near} />
+        <Thread container={body} term={shown.find((item) => item.rowId === term?.rowId)} />
       </div>
     </article>
   );
@@ -294,15 +294,8 @@ function Pages({ detail, contract, term, items, near, scanning, onPick, drawn, o
   );
 }
 
-interface ThreadsProps {
-  container: React.RefObject<HTMLDivElement | null>;
-  items: Item[];
-  selected?: string;
-  near?: string;
-}
-
-/** One string from every fact to the sentence that proves it. The picked one is red, the others are quiet. */
-function Threads({ container, items, selected, near }: ThreadsProps) {
+/** The red thread: it ties the picked fact to the sentence that proves it. */
+function Thread({ container, term }: { container: React.RefObject<HTMLDivElement | null>; term?: Item }) {
   const svg = useRef<SVGSVGElement>(null);
 
   useLayoutEffect(() => {
@@ -312,36 +305,26 @@ function Threads({ container, items, selected, near }: ThreadsProps) {
     if (!box || !pages || !list) return;
 
     function draw() {
+      const line = svg.current?.firstElementChild;
+      if (!line || !term) return;
+      const row = box!.querySelector<HTMLElement>(`[data-row="${term.rowId}"] > button`);
+      const mark = box!.querySelector<HTMLElement>(`[data-proof="${term.rowId}"]`);
+      line.toggleAttribute("hidden", !row || !mark);
+      if (!row || !mark) return;
       const origin = box!.getBoundingClientRect();
-      const view = pages!.getBoundingClientRect();
-      const listView = list!.getBoundingClientRect();
-      for (const line of svg.current?.children ?? []) {
-        const id = (line as SVGGElement).dataset.id;
-        const row = box!.querySelector<HTMLElement>(`[data-row="${id}"] > button`);
-        const mark = box!.querySelector<HTMLElement>(`[data-proof="${id}"]`);
-        let d = "";
-        if (row && mark) {
-          const from = row.getBoundingClientRect();
-          const to = mark.getBoundingClientRect();
-          const start = from.top + from.height / 2;
-          const end = to.top + to.height / 2;
-          const inside = (y: number, area: DOMRect) => y > area.top && y < area.bottom;
-          // When an end is scrolled out of view, the picked string runs to the edge it left by. Others are hidden.
-          if (id === selected || (inside(start, listView) && inside(end, view))) {
-            const clamp = (y: number, area: DOMRect) => Math.min(Math.max(y, area.top + 8), area.bottom - 8) - origin.top;
-            const x1 = from.right - origin.left;
-            const y1 = clamp(start, listView);
-            const x2 = to.left - origin.left - 4;
-            const y2 = clamp(end, view);
-            const bend = (x2 - x1) / 2;
-            d = `M${x1} ${y1} C${x1 + bend} ${y1} ${x2 - bend} ${y2} ${x2} ${y2}`;
-            line.children[1]!.setAttribute("transform", `translate(${x1} ${y1})`);
-            line.children[2]!.setAttribute("transform", `translate(${x2} ${y2})`);
-          }
-        }
-        line.children[0]!.setAttribute("d", d);
-        line.toggleAttribute("hidden", !d);
-      }
+      const from = row.getBoundingClientRect();
+      const to = mark.getBoundingClientRect();
+      // When an end is scrolled out of view, the string runs to the edge it left by.
+      const clamp = (end: DOMRect, area: DOMRect) =>
+        Math.min(Math.max(end.top + end.height / 2, area.top + 8), area.bottom - 8) - origin.top;
+      const x1 = from.right - origin.left;
+      const y1 = clamp(from, list!.getBoundingClientRect());
+      const x2 = to.left - origin.left - 4;
+      const y2 = clamp(to, pages!.getBoundingClientRect());
+      const bend = (x2 - x1) / 2;
+      line.children[0]!.setAttribute("d", `M${x1} ${y1} C${x1 + bend} ${y1} ${x2 - bend} ${y2} ${x2} ${y2}`);
+      line.children[1]!.setAttribute("transform", `translate(${x1} ${y1})`);
+      line.children[2]!.setAttribute("transform", `translate(${x2} ${y2})`);
     }
 
     draw();
@@ -355,22 +338,15 @@ function Threads({ container, items, selected, near }: ThreadsProps) {
     };
   });
 
-  // The picked string is drawn last, on top of the others.
-  const ordered = [...items].sort((a, b) => Number(a.rowId === selected) - Number(b.rowId === selected));
   return (
     <svg className="thread" aria-hidden="true" ref={svg}>
-      {ordered.map((item) => (
-        <g
-          key={`${item.rowId} ${item.rowId === selected}`}
-          data-id={item.rowId}
-          className={item.rowId === selected ? "on" : item.rowId === near ? "near" : undefined}
-          style={{ "--wait": `${item.rowId === selected ? 0 : 0.25 + items.indexOf(item) * 0.16}s` } as CSSProperties}
-        >
+      {term && (
+        <g key={term.rowId}>
           <path pathLength={1} />
           <circle r="4.5" />
           <circle r="4.5" />
         </g>
-      ))}
+      )}
     </svg>
   );
 }
