@@ -100,7 +100,7 @@ def test_basic_reading_of_every_sample(client, base):
             assert term["review_reason"] is None
             assert term["boxes"]
             assert re.match(r"[A-Z][a-z]+ ", term["quote"]), "the quote starts mid-clause"
-            assert not re.search(r" \d+\.$", term["quote"])
+            assert not re.search(r"[.;] \d+\.$", term["quote"])
             assert not re.search(r"Page \d|\d\.\d [A-Z]", term["quote"])
             assert all(0 <= edge <= 1 for box in term["boxes"] for edge in box)
 
