@@ -104,6 +104,41 @@ class RenewalChoice(Base):
     choice: Mapped[str] = mapped_column(String(12))  # renew | notice_sent
 
 
+class SupportLink(Base):
+    """The user says that a customer's service depends on a vendor."""
+
+    __tablename__ = "support_links"
+    __table_args__ = (UniqueConstraint("customer_id", "vendor_id"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    customer_id: Mapped[str] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), index=True
+    )
+    vendor_id: Mapped[str] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), index=True
+    )
+
+
+class SignCheck(Base):
+    """One run of "Can I safely sign this?" for a customer contract."""
+
+    __tablename__ = "sign_checks"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    workspace_id: Mapped[str] = mapped_column(String(36), index=True)
+    document_id: Mapped[str] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), index=True
+    )
+    status: Mapped[str] = mapped_column(String(10))  # choosing | running | done
+    used_ai: Mapped[bool] = mapped_column(default=False)
+    vendors: Mapped[list] = mapped_column(JSON, default=list)  # choices, with the AI's reasons
+    steps: Mapped[list] = mapped_column(JSON, default=list)
+    findings: Mapped[list] = mapped_column(JSON, default=list)
+    summary: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now, onupdate=now)
+
+
 class SavedReading(Base):
     """An AI answer kept by file fingerprint, so the same file is never paid for twice."""
 

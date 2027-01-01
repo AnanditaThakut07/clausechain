@@ -140,24 +140,36 @@ def _prompt(pages: list[str]) -> str:
     return f"<contract>\n{body}\n</contract>"
 
 
-def _gemini(pages: list[str], model: str) -> str:
+def call_gemini(model: str, body: dict) -> dict:
+    """Send one request and return the model's message. Used for reading and by the agent."""
     response = httpx.post(
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
         headers={"x-goog-api-key": settings.gemini_api_key},
-        json={
-            "systemInstruction": {"parts": [{"text": INSTRUCTIONS}]},
-            "contents": [{"role": "user", "parts": [{"text": _prompt(pages)}]}],
-            "generationConfig": {
-                "temperature": 0,
-                "responseMimeType": "application/json",
-                "responseJsonSchema": SCHEMA,
-            },
-        },
+        json=body,
         timeout=settings.ai_timeout,
     )
     response.raise_for_status()
-    parts = response.json()["candidates"][0]["content"]["parts"]
-    return "".join(part.get("text", "") for part in parts if not part.get("thought"))
+    return response.json()["candidates"][0]["content"]
+
+
+def _gemini_json(model: str, instructions: str, prompt: str, schema: dict) -> str:
+    message = call_gemini(
+        model,
+        {
+            "systemInstruction": {"parts": [{"text": instructions}]},
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "temperature": 0,
+                "responseMimeType": "application/json",
+                "responseJsonSchema": schema,
+            },
+        },
+    )
+    return "".join(part.get("text", "") for part in message["parts"] if not part.get("thought"))
+
+
+def _gemini(pages: list[str], model: str) -> str:
+    return _gemini_json(model, INSTRUCTIONS, _prompt(pages), SCHEMA)
 
 
 def _groq(pages: list[str], model: str) -> str:
@@ -201,15 +213,15 @@ def parse_answer(raw: str) -> Answer:
     )
 
 
-def _patiently(call, pages: list[str], model: str) -> str:
+def patiently(call, *args):
     """Free plans often report a busy model for a moment, so wait and ask once more."""
     try:
-        return call(pages, model)
+        return call(*args)
     except httpx.HTTPStatusError as error:
         if error.response.status_code != 503:
             raise
         time.sleep(settings.ai_retry_wait)
-        return call(pages, model)
+        return call(*args)
 
 
 def read(pages: list[str]) -> tuple[str, Answer]:
@@ -221,7 +233,7 @@ def read(pages: list[str]) -> tuple[str, Answer]:
         attempts.append(("groq", _groq, settings.groq_model))
     for name, call, model in attempts:
         try:
-            answer = parse_answer(_patiently(call, pages, model))
+            answer = parse_answer(patiently(call, pages, model))
         except httpx.HTTPStatusError as error:
             log.warning("%s refused the request: HTTP %s", model, error.response.status_code)
         except (httpx.HTTPError, LookupError, TypeError, ValueError) as error:
@@ -231,3 +243,28 @@ def read(pages: list[str]) -> tuple[str, Answer]:
                 return name, answer
             log.warning("%s found no terms", model)
     raise AiUnavailable
+
+
+def ask_gemini(instructions: str, prompt: str, schema: dict) -> dict:
+    """Ask for JSON, trying each Gemini model in turn."""
+    for model in settings.gemini_models if settings.gemini_api_key else ():
+        try:
+            answer = json.loads(patiently(_gemini_json, model, instructions, prompt, schema))
+            if isinstance(answer, dict):
+                return answer
+        except (httpx.HTTPError, LookupError, TypeError, ValueError) as error:
+            log.warning("%s gave no usable answer: %s", model, type(error).__name__)
+    raise AiUnavailable
+
+
+def look_again(pages: list[str], key: str) -> list[Claim]:
+    """Search a contract a second time for one term that the first reading missed."""
+    focus = f"""
+
+The first reading found nothing for "{key}". Report only this term now, and no obligations.
+Look for indirect wording too. A liability limit may be written as "fees paid in the previous
+12 months": quote it and leave the number null. If the contract truly says nothing, return
+empty lists."""
+    data = ask_gemini(INSTRUCTIONS + focus, _prompt(pages), SCHEMA)
+    items = data.get("terms")
+    return [c for c in _valid(Claim, items if isinstance(items, list) else []) if c.key == key]

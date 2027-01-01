@@ -5,15 +5,24 @@ from pathlib import PurePosixPath
 from typing import Annotated, Literal
 from uuid import UUID
 
-from fastapi import Depends, FastAPI, File, Form, HTTPException, Response, UploadFile
+from fastapi import (
+    BackgroundTasks,
+    Depends,
+    FastAPI,
+    File,
+    Form,
+    HTTPException,
+    Response,
+    UploadFile,
+)
 from sqlalchemy import select, text
-from sqlalchemy.orm import Session, selectinload
+from sqlalchemy.orm import Session, selectinload, sessionmaker
 
-from . import review
+from . import agent, review
 from .config import settings
 from .db import engine, get_db, prepare
 from .documents import DuplicateDocument, add_document, load_samples, record
-from .models import AuditEvent, Document, Obligation, RenewalChoice, Term
+from .models import AuditEvent, Document, Obligation, RenewalChoice, SignCheck, Term
 from .parsing import UnreadableFile, render_page
 from .reading import read_document as read_terms
 from .schemas import (
@@ -25,10 +34,12 @@ from .schemas import (
     ObligationOut,
     ReviewItem,
     Role,
+    SignCheckOut,
     SourceOut,
     Summary,
     TermOut,
     TimelineOut,
+    VendorsIn,
 )
 from .terms import TERMS, display
 from .timeline import calendar_file, events_for, today_in_india
@@ -273,6 +284,53 @@ def summary(workspace: UUID, db: Db) -> Summary:
         to_check=len(review.queue(db, str(workspace))),
         alerts=sum(event.alert for event in all_events(db, workspace).events),
     )
+
+
+def find_check(db: Session, workspace: UUID, check_id: UUID) -> SignCheck:
+    check = db.get(SignCheck, str(check_id))
+    if check is None or check.workspace_id != str(workspace):
+        raise HTTPException(404, "This check was not found in your workspace.")
+    return check
+
+
+@app.post(BASE + "/documents/{document_id}/check", status_code=201)
+def start_check(workspace: UUID, document_id: UUID, db: Db) -> SignCheckOut:
+    try:
+        return agent.begin(db, find(db, workspace, document_id))
+    except agent.NotReady as error:
+        raise HTTPException(422, str(error)) from error
+
+
+@app.get(BASE + "/documents/{document_id}/check")
+def latest_check(workspace: UUID, document_id: UUID, db: Db) -> SignCheckOut | None:
+    document = find(db, workspace, document_id)
+    check = db.scalar(
+        select(SignCheck)
+        .where(SignCheck.document_id == document.id)
+        .order_by(SignCheck.created_at.desc())
+        .limit(1)
+    )
+    if check:
+        agent.rescue(db, check).outdated = agent.is_outdated(db, check)
+    return check
+
+
+@app.post(BASE + "/checks/{check_id}/run", status_code=202)
+def run_check(
+    workspace: UUID, check_id: UUID, body: VendorsIn, db: Db, background: BackgroundTasks
+) -> SignCheckOut:
+    check = find_check(db, workspace, check_id)
+    try:
+        agent.confirm_vendors(db, check, body.vendor_ids)
+    except agent.NotReady as error:
+        raise HTTPException(422, str(error)) from error
+    background.add_task(agent.run, sessionmaker(db.get_bind(), expire_on_commit=False), check.id)
+    return check
+
+
+@app.get(BASE + "/checks/{check_id}")
+def read_check(workspace: UUID, check_id: UUID, db: Db) -> SignCheckOut:
+    return agent.rescue(db, find_check(db, workspace, check_id))
 
 
 @app.get(BASE + "/audit")

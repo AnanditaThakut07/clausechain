@@ -2,7 +2,7 @@
 
 **Before you promise it, check you can keep it.**
 
-ClauseChain will check a new customer contract against your existing vendor contracts before you
+ClauseChain checks a new customer contract against your existing vendor contracts before you
 sign it, so you do not promise something your vendors do not back up. Built for the Product Space
 Agentic AI Hackathon 2027, Problem Statement 4.
 
@@ -10,6 +10,8 @@ Agentic AI Hackathon 2027, Problem Statement 4.
 
 ## What works today
 
+- Ask "Can I sign this?" and an agent compares uptime, breach notice, payment, exit notice and
+  liability with the vendors behind the service, and shows each gap in rupees with a fix
 - Add vendor and customer contracts as PDF or Word files, or load five fictional samples
 - Find 16 key terms, such as dates, fees, uptime, credits, notice periods and liability limits
 - Click a term to see the exact words behind it highlighted in the original contract
@@ -22,8 +24,6 @@ Agentic AI Hackathon 2027, Problem Statement 4.
 - Confirm, correct or remove anything the contract did not prove, in one queue
 - Keep a history of every contract and every decision
 
-The checks across contracts come next.
-
 ## How a term is checked
 
 1. Gemini reads the contract and returns each term with a quote. Groq is the backup.
@@ -33,6 +33,18 @@ The checks across contracts come next.
 
 If no AI service can be reached, a basic reader finds common wording and the screen says so. Each
 file's AI answer is saved, so the same contract is never sent twice.
+
+## What the agent does
+
+1. The AI reads what you promise and suggests which vendors that service depends on.
+2. It stops. You confirm or change the list.
+3. The AI chooses which comparisons to run. If a term is missing, it reads that contract again.
+4. Plain code does every comparison and every rupee amount, using only proven terms.
+5. The AI writes a short summary. If it contains a number the checks did not produce, a plain one
+   replaces it.
+
+The agent cannot finish early: if it stops or cannot be reached, code runs the checks that are left.
+A missing or unproven term is shown as not settled, never as safe.
 
 ## Run it locally
 

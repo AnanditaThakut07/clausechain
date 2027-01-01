@@ -106,6 +106,59 @@ class Summary(BaseModel):
     alerts: int
 
 
+class Side(BaseModel):
+    """One side of a comparison: what a contract says, and where."""
+
+    document_id: str
+    company: str
+    value: str | None
+    term: str
+    quote: str | None
+    page: int | None
+
+
+class Finding(BaseModel):
+    check: Literal["uptime", "breach", "payment", "exit", "liability"]
+    title: str
+    status: Literal["gap", "holds", "unknown"]
+    yours: Side
+    theirs: Side
+    impact: str
+    amount: str | None = None
+    amount_label: str | None = None
+    fix: str | None = None
+
+
+class VendorChoice(BaseModel):
+    id: str
+    name: str
+    suggested: bool
+    reason: str | None
+    chosen: bool = False
+
+
+class Step(BaseModel):
+    text: str
+    kind: Literal["ai", "code", "person"]
+
+
+class SignCheckOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: str
+    document_id: str
+    status: Literal["choosing", "running", "done"]
+    used_ai: bool
+    vendors: list[VendorChoice]
+    steps: list[Step]
+    findings: list[Finding]
+    summary: str | None
+    outdated: bool = False
+
+
+class VendorsIn(BaseModel):
+    vendor_ids: list[str] = Field(min_length=1, max_length=5)
+
+
 class AuditOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int

@@ -112,6 +112,9 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
           {(contract.read_by === "basic" || failed) && (
             <button onClick={readAgain} disabled={busy}>{busy ? "Reading…" : "Read with AI"}</button>
           )}
+          {contract.role === "customer" && contract.read_by && (
+            <a className="button primary" href={`#/sign/${contract.id}`}>Can I sign this?</a>
+          )}
           <button onClick={onDelete}>Delete</button>
         </div>
       </header>

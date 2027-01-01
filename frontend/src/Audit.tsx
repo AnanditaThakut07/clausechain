@@ -6,6 +6,7 @@ const LABELS: Record<string, string> = {
   item_checked: "Checked by a person",
   renewal_decided: "Renewal decided",
   contract_read: "Contract read",
+  contract_checked: "Checked before signing",
   contract_deleted: "Contract deleted",
 };
 
@@ -23,6 +24,7 @@ function details({ action, detail }: AuditEvent): string {
   if (action === "renewal_decided") {
     return { renew: "Let it renew", notice_sent: "Notice sent", undecided: "Decision cleared" }[detail.choice ?? ""] ?? "";
   }
+  if (action === "contract_checked") return detail.gaps === 1 ? "1 gap found" : `${detail.gaps} gaps found`;
   if (action !== "contract_read") return "";
   return `${READERS[detail.reader ?? ""]}: ${detail.terms} terms, ${detail.obligations} obligations, ${detail.to_review} to check`;
 }

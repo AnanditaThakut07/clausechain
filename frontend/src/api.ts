@@ -68,6 +68,40 @@ export interface ReviewItem {
   reason: string;
 }
 
+/** What one contract says about one check, and where. */
+export interface Side {
+  document_id: string;
+  company: string;
+  value: string | null;
+  term: string;
+  quote: string | null;
+  page: number | null;
+}
+
+export interface Finding {
+  check: string;
+  title: string;
+  status: "gap" | "holds" | "unknown";
+  yours: Side;
+  theirs: Side;
+  impact: string;
+  amount: string | null;
+  amount_label: string | null;
+  fix: string | null;
+}
+
+export interface SignCheck {
+  id: string;
+  document_id: string;
+  status: "choosing" | "running" | "done";
+  used_ai: boolean;
+  vendors: { id: string; name: string; suggested: boolean; reason: string | null; chosen: boolean }[];
+  steps: { text: string; kind: "ai" | "code" | "person" }[];
+  findings: Finding[];
+  summary: string | null;
+  outdated: boolean;
+}
+
 export type Decision = { action: "confirm" | "remove" } | { action: "correct"; value: string };
 
 export interface Timeline {
@@ -87,7 +121,7 @@ export interface AuditEvent {
   action: string;
   detail: {
     item?: string; decision?: string; before?: string | null; after?: string | null; choice?: string;
-    counterparty?: string; filename?: string; pages?: number; reader?: string; terms?: number; obligations?: number; to_review?: number };
+    counterparty?: string; filename?: string; pages?: number; reader?: string; terms?: number; obligations?: number; to_review?: number; gaps?: number };
   created_at: string;
 }
 
@@ -137,6 +171,15 @@ export const api = {
     send("POST", `/documents/${item.document_id}/review/${item.type}/${item.id}`, decision),
   chooseRenewal: (event: TimelineEvent, choice: RenewalChoice) =>
     send("PUT", `/documents/${event.document_id}/renewal`, { deadline: event.date, choice }),
+  startCheck: (id: string) => request<SignCheck>(`/documents/${id}/check`, { method: "POST" }),
+  latestCheck: (id: string) => request<SignCheck | null>(`/documents/${id}/check`),
+  readCheck: (id: string) => request<SignCheck>(`/checks/${id}`),
+  runCheck: (id: string, vendor_ids: string[]) =>
+    request<SignCheck>(`/checks/${id}/run`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ vendor_ids }),
+    }),
   calendarUrl: `${base}/timeline.ics`,
   list: () => request<Contract[]>("/documents"),
   read: (id: string) => request<ContractDetail>(`/documents/${id}`),
