@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api } from "./api";
 import { Audit } from "./Audit";
 import { Contracts } from "./Contracts";
@@ -24,16 +24,21 @@ export function App() {
     return () => removeEventListener("hashchange", update);
   }, []);
 
+  const light = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const light = (event: PointerEvent) => {
-      const panel = (event.target as Element).closest?.<HTMLElement>(".check, .demo");
-      if (!panel) return;
-      const box = panel.getBoundingClientRect();
-      panel.style.setProperty("--x", `${event.clientX - box.left}px`);
-      panel.style.setProperty("--y", `${event.clientY - box.top}px`);
+    // Written straight to the element, so moving the mouse never re-renders the page.
+    const move = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || !light.current) return;
+      light.current.style.translate = `${event.clientX}px ${event.clientY}px`;
+      light.current.style.opacity = "1";
     };
-    addEventListener("pointermove", light, { passive: true });
-    return () => removeEventListener("pointermove", light);
+    const leave = () => { if (light.current) light.current.style.opacity = "0"; };
+    addEventListener("pointermove", move, { passive: true });
+    document.documentElement.addEventListener("pointerleave", leave);
+    return () => {
+      removeEventListener("pointermove", move);
+      document.documentElement.removeEventListener("pointerleave", leave);
+    };
   }, []);
 
   const [counts, setCounts] = useState<Partial<Record<Screen, number>>>({});
@@ -50,6 +55,7 @@ export function App() {
 
   return (
     <div className="app">
+      <div className="light" ref={light} aria-hidden="true" />
       <header className="rail">
         <a className="brand" href="#/contracts">
           <img src="/favicon.svg" alt="" width="30" height="30" />
