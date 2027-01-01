@@ -251,6 +251,8 @@ async function send(method: string, path: string, body: unknown): Promise<void> 
 export interface Summary {
   to_check: number;
   alerts: number;
+  /** Entries in the audit log. */
+  recorded: number;
   contracts: number;
   unread: number;
   /** Customers with no vendor on the map. */

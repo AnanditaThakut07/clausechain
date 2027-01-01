@@ -97,8 +97,8 @@ function help(screen: string, now: Progress | undefined): Help {
   if (screen === "map") {
     const title = "What if a vendor fails?";
     if (empty) return { title, next: samples };
-    if (now?.played) return { title, hint: "Drag the slider to try a shorter or longer outage.", next: { label: "Next: what is coming up?", href: "#/timeline" } };
-    return { title, hint: now?.unlinked ? "First, connect each customer to the vendor they depend on." : "Each line is a customer who depends on that vendor. Play the outage to see what breaks." };
+    if (now?.played) return { title, next: { label: "Next: what is coming up?", href: "#/timeline" } };
+    return { title, hint: now?.unlinked ? "First, connect each customer to the vendor they depend on." : undefined };
   }
   if (screen === "timeline") {
     const title = "What is coming up?";
@@ -129,6 +129,9 @@ export function Head({ screen, now }: { screen: string; now?: Progress }) {
       <div>
         <h1>{title}</h1>
         {hint && <p aria-live="polite">{hint}</p>}
+        {screen === "contracts" && !!now?.to_check && (
+          <a className="unsure" href="#/review">AI is not sure about {now.to_check === 1 ? "1 fact" : `${now.to_check} facts`}. You decide</a>
+        )}
       </div>
       {next && <a className="button primary" href={next.href}>{next.label}</a>}
       {next && away && <a className="button primary corner" href={next.href}>{next.label}</a>}
@@ -156,9 +159,18 @@ export function Menu({ screen, now }: { screen: string; now?: Progress }) {
           );
         })}
       </ol>
-      <div className="extras">
-        <a className="plain" href="#/review" aria-current={here("review")}>To check{!!now?.to_check && <b className="count-badge">{now.to_check}</b>}</a>
-        <a className="plain" href="#/audit" aria-current={here("audit")}>Audit log</a>
+      <div className="nets">
+        <p>You stay in control</p>
+        <a className={now?.to_check ? "waiting" : undefined} href="#/review" aria-current={here("review")}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>
+          <span>To check<small>{!now ? "AI is unsure" : now.to_check ? "Needs you" : "Nothing is waiting"}</small></span>
+          {!!now?.to_check && <b>{now.to_check}</b>}
+        </a>
+        <a href="#/audit" aria-current={here("audit")}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h8" /><path d="M4 6h.01M4 12h.01M4 18h.01" /></svg>
+          <span>Audit log<small>{now?.recorded ? "Steps recorded" : "Records every step"}</small></span>
+          {!!now?.recorded && <b>{now.recorded}</b>}
+        </a>
       </div>
     </nav>
   );

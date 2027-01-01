@@ -15,7 +15,7 @@ from fastapi import (
     Response,
     UploadFile,
 )
-from sqlalchemy import select, text
+from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session, selectinload, sessionmaker
 
 from . import agent, ai, network, redraft, review
@@ -339,6 +339,11 @@ def summary(workspace: UUID, db: Db) -> Summary:
     return Summary(
         to_check=len(review.queue(db, str(workspace))),
         alerts=sum(event.alert for event in all_events(db, workspace).events),
+        recorded=db.scalar(
+            select(func.count())
+            .select_from(AuditEvent)
+            .where(AuditEvent.workspace_id == str(workspace))
+        ),
         contracts=len(documents),
         unread=sum(not read_by for *_, read_by in documents),
         unlinked=sum(r == "customer" and key not in linked for key, r, _ in documents),

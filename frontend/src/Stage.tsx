@@ -16,6 +16,8 @@ export interface StageLink {
   customer: string;
   state: "holds" | "strained" | "suggested" | "plain";
   broken?: boolean;
+  /** Not part of what is being shown, so it is drawn faintly. */
+  quiet?: boolean;
 }
 
 interface Props {
@@ -211,7 +213,7 @@ export function Stage({ nodes, links, onPick, live = true }: Props) {
       for (const link of latest.current) {
         const rope = ropes.get(link.id);
         if (!rope) continue;
-        const colour = rope.cut ? BROKEN : COLOURS[link.state];
+        const colour = rope.cut ? BROKEN : link.quiet ? "#3b4f60" : COLOURS[link.state];
         const halves = rope.cut ? [rope.points.slice(0, MID), rope.points.slice(MID)] : [rope.points];
         pen.strokeStyle = colour;
         pen.setLineDash(link.state === "suggested" && !rope.cut ? [7, 9] : []);
@@ -224,7 +226,7 @@ export function Stage({ nodes, links, onPick, live = true }: Props) {
           }
         }
         // Light runs from the vendor to the customer while the service is up.
-        if (!rope.cut && link.state !== "suggested" && !calm) {
+        if (!rope.cut && !link.quiet && link.state !== "suggested" && !calm) {
           for (const shift of [0, 0.5]) {
             const t = (time * 0.16 + rope.offset + shift) % 1;
             const place = t * (COUNT - 1);

@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { api, type Contract, type Finding, type Fix, type Fixes, type Side, type SignCheck } from "./api";
 import { FixBox, Letters, type FixActions } from "./Fixes";
 import { Evidence } from "./Evidence";
+import { Flow, Scale } from "./Scale";
 import { Wire } from "./Wire";
 
 const POLL = 600;
@@ -239,7 +240,6 @@ function Result({ check, busy, onAgain }: { check: SignCheck; busy: boolean; onA
   const first = findings.find((item) => item.theirs.document_id === companies[0]);
   // Rows stay closed until there is new wording to read.
   const open = picked ?? (!running && first && fixes.length ? keyOf(first) : "");
-  const [lead = "", ...rest] = (check.summary ?? "").split(/(?<=\.)\s+(?=[A-Z])/);
 
   return (
     <>
@@ -249,7 +249,7 @@ function Result({ check, busy, onAgain }: { check: SignCheck; busy: boolean; onA
         </h2>
         <div>
           {running && <Beads check={check} />}
-          {settled ? <p>Put the agreed wording into your contracts before you sign. Then add the new versions and check again.</p> : lead && <p>{lead}</p>}
+          {settled ? <p>Put the agreed wording into your contracts before you sign. Then add the new versions and check again.</p> : !running && gaps > 0 && <Flow gaps={gaps} fixes={fixes} />}
           {check.outdated && (
             <p className="reason">A contract has changed since this check, so these results may be wrong.</p>
           )}
@@ -268,9 +268,9 @@ function Result({ check, busy, onAgain }: { check: SignCheck; busy: boolean; onA
       </div>
       {!running && (
         <details className="how">
-          <summary>How was this checked?</summary>
+          <summary>See how AI checked this</summary>
           <Steps check={check} />
-          {!!rest.length && <p>{rest.join(" ")}</p>}
+          {check.summary && <p>{check.summary}</p>}
           {!check.outdated && <button onClick={onAgain} disabled={busy}>{busy ? "Starting…" : "Check again"}</button>}
         </details>
       )}
@@ -366,17 +366,17 @@ function Link(props: { finding: Finding; fix?: Fix; actions: FixActions; place: 
         <span className="end"><small>{plain.yours(finding.yours.company)}</small><strong><Value side={finding.yours} now={mended && fix.side === "customer" ? fix.new_value : undefined} /></strong></span>
         <span className="between"><Wire key={fix?.state} broken={finding.status === "gap" && !mended && fix?.state !== "sent"} live={finding.status === "holds" || mended} /></span>
         <span className="end"><small>{plain.theirs(finding.theirs.company)}</small><strong><Value side={finding.theirs} now={mended && fix.side === "vendor" ? fix.new_value : undefined} /></strong></span>
-        <span className="more">{open ? "Hide details" : fix ? "See the new wording" : finding.fix ? "See the exact words and the fix" : "See the exact words"}</span>
+        <span className="more">{open ? "Close" : fix ? "See the new wording" : finding.fix ? "See why, and fix it" : "See why"}</span>
       </button>
       {open && (
         <div className="proofs">
-          <div className="meaning">
-            <p>{finding.impact}</p>
-            {finding.impact.includes("To check") && <p><a href="#/review">Open To check</a></p>}
-          </div>
-          <Proof side={finding.yours} />
-          <Proof side={finding.theirs} />
+          {finding.status !== "unknown" && <Scale finding={finding} />}
           {finding.status === "gap" && <FixBox finding={finding} fix={fix} actions={props.actions} />}
+          <details className="how words-fold" open={!fix}>
+            <summary>The exact words in both contracts</summary>
+            <p>{finding.impact}{finding.impact.includes("To check") && <> <a href="#/review">Open To check</a></>}</p>
+            <div><Proof side={finding.yours} /><Proof side={finding.theirs} /></div>
+          </details>
         </div>
       )}
     </li>

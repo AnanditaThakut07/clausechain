@@ -16,7 +16,7 @@ export function FixBox({ finding, fix, actions }: { finding: Finding; fix?: Fix;
   if (!fix) {
     return (
       <div className="fix">
-        <p><b>How to fix it</b>{finding.fix}</p>
+        <p><b>AI can write the wording that closes this gap</b></p>
         <button className="primary" disabled={actions.busy} onClick={() => actions.write()}>
           {actions.busy ? "Writing and checking…" : "Write the fixes for me"}
         </button>
@@ -36,7 +36,7 @@ export function FixBox({ finding, fix, actions }: { finding: Finding; fix?: Fix;
   return (
     <div className="fix" key={fix.id}>
       <div className="fix-head">
-        <p><b>Ask {fix.company} for {fix.new_value}</b>{fix.why}</p>
+        <p><b>Ask {fix.company} for {fix.new_value}</b></p>
         {draft && text === undefined && (
           <div className="tabs" role="group" aria-label="Who to ask">
             {(["customer", "vendor"] as const).map((side) => (
@@ -51,14 +51,15 @@ export function FixBox({ finding, fix, actions }: { finding: Finding; fix?: Fix;
         <textarea aria-label="New wording" value={text} rows={4} onChange={(event) => setText(event.target.value)} />
       )}
       {text === undefined && draft && (
-        <ul className="proof-list" aria-label="Checked by code">
-          {fix.proof.map((item) => <li key={item}>{item}</li>)}
-        </ul>
-      )}
-      {draft && text === undefined && (
-        <p className="muted">
-          {{ ai: fix.tries > 1 ? "The AI’s first try failed these checks, so it wrote this one again." : "Written by the AI, then checked by code.", template: "Standard wording, because the AI could not be reached or did not pass the checks.", person: "Edited by you, then checked by code." }[fix.written_by]}
-        </p>
+        <details className="how checked">
+          <summary>{{ ai: "Written by AI", template: "Standard wording", person: "Edited by you" }[fix.written_by]}<span>{fix.proof.length} checks passed</span></summary>
+          {fix.why && <p>{fix.why}</p>}
+          <ul className="proof-list" aria-label="Checked by code">
+            {fix.proof.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+          {fix.written_by === "ai" && fix.tries > 1 && <p>The AI’s first try failed these checks, so it wrote this one again.</p>}
+          {fix.written_by === "template" && <p>The AI could not be reached or did not pass the checks.</p>}
+        </details>
       )}
       <div className="actions">
         {draft && text === undefined && (

@@ -104,6 +104,7 @@ class ChoiceIn(BaseModel):
 class Summary(BaseModel):
     to_check: int
     alerts: int
+    recorded: int  # entries in the audit log
     contracts: int
     unread: int
     unlinked: int  # customers with no vendor on the map

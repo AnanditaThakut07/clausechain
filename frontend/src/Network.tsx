@@ -118,6 +118,30 @@ export function Network() {
   const unlinked = customers.some((node) => !map?.links.some((link) => link.customer_id === node.id));
   const unread = map?.nodes.some((node) => !node.read);
 
+  const vendorName = vendors.find((node) => node.id === outage?.vendor_id)?.name ?? "";
+  /** Everyone in this outage, first to break at the top, and the vendor last. */
+  const runners = outage && map
+    ? [
+        ...customers
+          .filter((node) => map.links.some((link) => link.customer_id === node.id && link.vendor_id === outage.vendor_id))
+          .sort((a, b) => (a.limit_minutes ?? Infinity) - (b.limit_minutes ?? Infinity)),
+        ...vendors.filter((node) => node.id === outage.vendor_id),
+      ]
+    : [];
+  const most = Math.max(1, ...(outage?.steps.map((item) => amountOf(item.owed)) ?? []));
+  const share = (amount: string) => `${Math.min(100, (amountOf(amount) / most) * 100)}%`;
+
+  /** What just happened, in one line. */
+  function news(): string {
+    const count = runners.length - 1;
+    if (!minutes || !outage || !step) return `${count === 1 ? "1 customer runs" : `${count} customers run`} on ${vendorName}. What if it stops?`;
+    const before = outage.steps[outage.steps.indexOf(step) - 1]?.broken ?? [];
+    const fresh = step.broken.filter((id) => !before.includes(id)).map((id) => customers.find((node) => node.id === id)?.name);
+    if (fresh.length) return `${fresh.join(" and ")}: promise broken`;
+    if (step.broken.length) return amountOf(step.claimable) ? `Only now does ${vendorName} owe you anything` : `${vendorName} is past its limit`;
+    return `${vendorName} is down. No promise is broken yet`;
+  }
+
   const links: StageLink[] = draft
     ? draft.map((pair) => ({ id: keyOf(pair), vendor: pair.vendor_id, customer: pair.customer_id, state: "suggested" }))
     : (map?.links ?? []).map((link) => ({
@@ -125,6 +149,7 @@ export function Network() {
         vendor: link.vendor_id,
         customer: link.customer_id,
         state: link.gaps.length ? "strained" : link.unknown ? "plain" : "holds",
+        quiet: link.vendor_id !== outage?.vendor_id,
         broken: link.vendor_id === outage?.vendor_id && !!step?.broken.includes(link.customer_id),
       }));
 
@@ -144,6 +169,20 @@ export function Network() {
               Some customers are not connected yet.
               <button className="primary" onClick={connect} disabled={!!busy || unread}>{busy ? "Reading your contracts…" : "Connect my contracts"}</button>
             </p>
+          )}
+          {outage && step && !draft && (
+            <div className="ticker">
+              {map.outages.length > 1 && (
+                <div className="picker">
+                  {map.outages.map((item) => (
+                    <button key={item.vendor_id} aria-pressed={item === outage} onClick={() => choose(item.vendor_id)}>
+                      {vendors.find((node) => node.id === item.vendor_id)?.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <p key={`${vendorName} ${step.after_minutes} ${!!minutes}`} className={step.broken.length ? "hit" : undefined} aria-live="polite">{news()}</p>
+            </div>
           )}
           <div className="stage-wrap">
             <Stage
@@ -169,7 +208,7 @@ export function Network() {
           {!!map.links.length && !draft && (
             <div className="legend">
               {links.some((link) => link.state === "holds") && <span className="holds">You can keep every promise</span>}
-              {links.some((link) => link.state === "strained") && <span className="strained">You promised more than you get</span>}
+              {links.some((link) => link.state === "strained") && <span className="strained">You promised more than this vendor did</span>}
               {links.some((link) => link.state === "plain") && <span className="plain">Not settled</span>}
               {links.some((link) => link.broken) && <span className="broken">Promise broken</span>}
               <button className="fold" onClick={() => setDraft(map.links.map(({ customer_id, vendor_id }) => ({ customer_id, vendor_id })))}>Change connections</button>
@@ -180,43 +219,25 @@ export function Network() {
           )}
           {outage && step && !draft && (
             <div className="outage">
-              <div className="controls">
-                {map.outages.length > 1 && (
-                  <div className="picker">
-                    {map.outages.map((item) => (
-                      <button key={item.vendor_id} aria-pressed={item === outage} onClick={() => choose(item.vendor_id)}>
-                        {vendors.find((node) => node.id === item.vendor_id)?.name}
-                      </button>
-                    ))}
-                  </div>
-                )}
-                <label htmlFor="minutes">
-                  If {vendors.find((node) => node.id === outage.vendor_id)?.name} is down this month for{" "}
-                  <strong>{duration(minutes)}</strong>
-                </label>
-                <div className="slide">
-                  <button className={unlinked ? undefined : "primary"} onClick={play}>{playing ? "Pause" : "Play the outage"}</button>
-                  <div>
+              <div className="race">
+                <div className="lead">
+                  <button className={unlinked ? undefined : "primary"} onClick={play}>{playing ? "Pause" : minutes && minutes < outage.max_minutes ? "Carry on" : minutes ? "Play again" : "Play the outage"}</button>
+                  <div className="line">
                     <input
-                      id="minutes" type="range" min={0} max={outage.max_minutes} value={minutes}
-                      aria-valuetext={duration(minutes)}
+                      type="range" min={0} max={outage.max_minutes} value={minutes}
+                      aria-label={`How long ${vendorName} is down`} aria-valuetext={duration(minutes)}
                       style={{ "--done": `${(minutes / outage.max_minutes) * 100}%` } as React.CSSProperties}
                       onChange={(event) => { setPlaying(false); setMinutes(Number(event.target.value)); }}
                     />
-                    <div className="marks" aria-hidden="true">
-                      {outage.steps.slice(1).map((item) => (
-                        <i key={item.after_minutes} className={minutes > item.after_minutes ? "passed" : undefined} style={{ left: `${(item.after_minutes / outage.max_minutes) * 100}%` }}>
-                          {duration(item.after_minutes)}
-                        </i>
-                      ))}
-                    </div>
                   </div>
+                  <strong className="clock">{duration(minutes)}<small>down</small></strong>
                 </div>
+                {runners.map((node) => <Runner key={node.id} node={node} vendor={node.role === "vendor"} minutes={minutes} longest={outage.max_minutes} />)}
               </div>
-              <div className={minutes ? "tally" : "tally waiting"} aria-live="polite">
-                <p className={step.broken.length ? "hit" : undefined}><strong>{step.broken.length}</strong> of {map.links.filter((link) => link.vendor_id === outage.vendor_id).length} promises broken</p>
-                <p className={step.owed !== "₹0" ? "hit" : undefined}><strong key={step.owed}>{step.owed}</strong> you owe</p>
-                <p><strong key={step.claimable}>{step.claimable}</strong> you can claim</p>
+              <div className="tally" aria-live="polite">
+                <p className={step.broken.length ? "hit" : undefined}><strong key={step.broken.length}>{step.broken.length}</strong> of {runners.length - 1} promises broken</p>
+                <p className={step.owed !== "₹0" ? "hit" : undefined}><strong key={step.owed}>{step.owed}</strong> you owe<i style={{ width: share(step.owed) }} /></p>
+                <p className="back"><strong key={step.claimable}>{step.claimable}</strong> you get back<i style={{ width: share(step.claimable) }} /></p>
               </div>
               <details className="how">
                 <summary>How is this worked out?</summary>
@@ -233,6 +254,29 @@ export function Network() {
         </div>
       )}
     </section>
+  );
+}
+
+const amountOf = (text: string) => Number(text.replace(/[^\d.]/g, "")) || 0;
+
+/** One promise against the clock: safe up to its limit, then red for as long as the outage lasts. */
+function Runner({ node, vendor, minutes, longest }: { node: MapNode; vendor: boolean; minutes: number; longest: number }) {
+  const limit = node.limit_minutes;
+  const over = limit !== null && minutes > limit;
+  const at = (value: number) => `${(Math.min(value, longest) / longest) * 100}%`;
+  return (
+    <div className={`runner ${vendor ? "vendor" : ""} ${over ? "over" : ""}`}>
+      <span><b>{node.name}</b>{limit === null ? "promised no uptime" : `${vendor ? "pays you after" : "allows"} ${duration(limit)}`}</span>
+      <div className="line">
+        <div className="track-bar">
+          {limit !== null && <i className="safe" style={{ width: at(limit) }} />}
+          <i className="ran" style={{ width: at(limit === null ? minutes : Math.min(minutes, limit)) }} />
+          {over && <i className="past" style={{ left: at(limit), width: at(minutes - limit) }} />}
+          <i className="now" style={{ left: at(minutes) }} />
+        </div>
+      </div>
+      <strong>{!over ? (limit === null ? "No promise" : vendor ? "Pays ₹0" : "Kept") : vendor ? `Pays ${node.credit ?? "₹0"}` : node.credit ? `You owe ${node.credit}` : "Broken"}</strong>
+    </div>
   );
 }
 

@@ -207,8 +207,7 @@ function Upcoming({ data, selected, onSelect }: Omit<ChartProps, "contracts">) {
   const coming = data.events.filter((event) => event.date >= data.today);
   if (!coming.length) return null;
   return (
-    <details className="how dates">
-      <summary>See all {coming.length} dates as a list</summary>
+    <div className="dates">
       <ul className="upcoming">
         {coming.map((event) => (
           <li key={`${event.document_id} ${event.kind}`}>
@@ -226,6 +225,6 @@ function Upcoming({ data, selected, onSelect }: Omit<ChartProps, "contracts">) {
           </li>
         ))}
       </ul>
-    </details>
+    </div>
   );
 }
