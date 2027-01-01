@@ -1,8 +1,9 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { api, type Contract, type Finding, type Side, type SignCheck } from "./api";
+import { Wire } from "./Wire";
 
 const POLL = 600;
-const WHO = { ai: "AI", code: "Code" };
+const WHO = { ai: "AI", code: "Code", person: "You" };
 
 export function Sign({ openId }: { openId?: string }) {
   const [contracts, setContracts] = useState<Contract[]>();
@@ -57,6 +58,8 @@ function Check({ contract }: { contract: Contract }) {
         (next) => {
           setError("");
           setCheck(next);
+          // A second look may have found something for a person to check.
+          if (next.status === "done") dispatchEvent(new Event("clausechain:changed"));
         },
         (reason: Error) => {
           setError(reason.message);
@@ -100,6 +103,7 @@ function Check({ contract }: { contract: Contract }) {
   }
   return (
     <div className="signing">
+      <Steps check={check} />
       <div>
         {problem}
         {check.status === "choosing" && (
@@ -107,7 +111,6 @@ function Check({ contract }: { contract: Contract }) {
         )}
         {check.status !== "choosing" && <Result check={check} busy={busy} onAgain={start} />}
       </div>
-      <Steps check={check} />
     </div>
   );
 }
@@ -161,30 +164,46 @@ function verdict(findings: Finding[]): string {
 }
 
 const ORDER = { gap: 0, unknown: 1, holds: 2 };
+const keyOf = (item: Finding) => `${item.theirs.document_id} ${item.check}`;
 
 function Result({ check, busy, onAgain }: { check: SignCheck; busy: boolean; onAgain: () => void }) {
   const running = check.status === "running";
+  // Rows keep their place while results arrive, then the gaps move to the top.
+  const findings = running ? check.findings : [...check.findings].sort((a, b) => ORDER[a.status] - ORDER[b.status]);
   const companies = [...new Set(check.findings.map((item) => item.theirs.document_id))];
+  const [picked, setPicked] = useState<string>();
+  const first = findings.find((item) => item.theirs.document_id === companies[0]);
+  const open = picked ?? (!running && first ? keyOf(first) : "");
+
   return (
     <>
       <div className="verdict" aria-live="polite">
-        <h2 className={!running && check.findings.some((item) => item.status === "gap") ? "urgent" : undefined}>
-          {running ? "Checking…" : verdict(check.findings)}
+        <h2 className={!running && findings.some((item) => item.status === "gap") ? "urgent" : undefined}>
+          {running ? "Checking…" : verdict(findings)}
         </h2>
-        {check.summary && <p>{check.summary}</p>}
-        {check.outdated && (
-          <p className="reason">A contract has changed since this check, so these results may be wrong.</p>
-        )}
-        {!running && <button onClick={onAgain} disabled={busy}>{busy ? "Starting…" : "Check again"}</button>}
+        <div>
+          {running && <Beads check={check} />}
+          {check.summary && <p>{check.summary}</p>}
+          {check.outdated && (
+            <p className="reason">A contract has changed since this check, so these results may be wrong.</p>
+          )}
+          {!running && <button onClick={onAgain} disabled={busy}>{busy ? "Starting…" : "Check again"}</button>}
+        </div>
       </div>
       {companies.map((id) => {
-        const items = check.findings.filter((item) => item.theirs.document_id === id);
-        // Rows keep their place while results arrive, then the gaps move to the top.
-        if (!running) items.sort((a, b) => ORDER[a.status] - ORDER[b.status]);
+        const items = findings.filter((item) => item.theirs.document_id === id);
         return (
-          <section key={id} className="against">
-            <h3><span>You promise {items[0]?.yours.company}</span><span>{items[0]?.theirs.company} promises you</span></h3>
-            <ul>{items.map((item) => <Link key={item.check} finding={item} />)}</ul>
+          <section key={id} className="board">
+            <div className="heads">
+              <h3><small>You promise</small>{items[0]?.yours.company}</h3>
+              <h3><small>What backs it</small>{items[0]?.theirs.company}</h3>
+            </div>
+            <ul>
+              {items.map((item, index) => (
+                <Link key={item.check} finding={item} place={index} open={open === keyOf(item)} onToggle={(next) => setPicked(next ? keyOf(item) : "none")} />
+              ))}
+            </ul>
+            <div className="feet" aria-hidden="true"><span /><span /></div>
           </section>
         );
       })}
@@ -192,60 +211,101 @@ function Result({ check, busy, onAgain }: { check: SignCheck; busy: boolean; onA
   );
 }
 
+const MEANS = { gap: "Does not hold.", holds: "Holds.", unknown: "Not settled." };
+
 /** One promise and what stands behind it. The thread snaps where it does not hold. */
-function Link({ finding }: { finding: Finding }) {
+function Link(props: { finding: Finding; place: number; open: boolean; onToggle: (open: boolean) => void }) {
+  const { finding, open } = props;
   return (
-    <li className={`link ${finding.status}`}>
-      <h4>{finding.title}</h4>
-      <div className="ends">
-        <End side={finding.yours} />
-        <svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">
-          {finding.status === "gap" ? (
-            <>
-              <path className="left" d="M0 12H50" />
-              <path className="right" d="M70 12H120" />
-            </>
-          ) : (
-            <path d="M0 12H120" />
-          )}
-        </svg>
-        <End side={finding.theirs} />
-      </div>
-      <div className="meaning">
-        <span className="sr-only">
-          {{ gap: "Does not hold.", holds: "Holds.", unknown: "Not settled." }[finding.status]}
+    <li className={`link ${finding.status} ${open ? "open" : ""}`} style={{ "--wait": `${props.place * 0.16}s` } as CSSProperties}>
+      <button className="ends" aria-expanded={open} onClick={() => props.onToggle(!open)}>
+        <span className="end"><small>{finding.title}</small><strong>{valueOf(finding.yours)}</strong></span>
+        <span className="between">
+          <Wire broken={finding.status === "gap"} live={finding.status === "holds"} />
+          <span className="sr-only">{MEANS[finding.status]}</span>
+          {finding.amount && <span className="amount"><CountUp value={finding.amount} wait={props.place * 160 + 400} />{finding.amount_label}</span>}
         </span>
-        {finding.amount && <p className="amount"><strong>{finding.amount}</strong> {finding.amount_label}</p>}
-        <p>{finding.impact}</p>
-        {finding.fix && <p className="fix"><b>Fix:</b> {finding.fix}</p>}
-        {finding.impact.includes("To check") && <p><a href="#/review">Open To check</a></p>}
-      </div>
+        <span className="end"><small>{finding.title}</small><strong>{valueOf(finding.theirs)}</strong></span>
+      </button>
+      {open && (
+        <div className="proofs">
+          <Proof side={finding.yours} />
+          <div className="meaning">
+            <p>{finding.impact}</p>
+            {finding.fix && <p><b>Fix:</b> {finding.fix}</p>}
+            {finding.impact.includes("To check") && <p><a href="#/review">Open To check</a></p>}
+          </div>
+          <Proof side={finding.theirs} />
+        </div>
+      )}
     </li>
   );
 }
 
-function End({ side }: { side: Side }) {
-  const words = <strong>{side.value ?? (side.quote ? "Unclear" : "Not found")}</strong>;
-  if (!side.quote) return <span className="end">{words}</span>;
+/** Counts up to an amount. The exact text from the server is always what it ends on. */
+function CountUp({ value, wait }: { value: string; wait: number }) {
+  const [shown, setShown] = useState(value);
+  useEffect(() => {
+    setShown(value);
+    const digits = value.match(/[\d,]+/)?.[0];
+    if (!digits || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const goal = Number(digits.replaceAll(",", ""));
+    const began = performance.now() + wait;
+    let frame = requestAnimationFrame(function tick(now) {
+      const part = Math.min(Math.max((now - began) / 1100, 0), 1);
+      const current = Math.round(goal * (1 - (1 - part) ** 4));
+      setShown(part < 1 ? value.replace(digits, current.toLocaleString("en-IN")) : value);
+      if (part < 1) frame = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [value, wait]);
+  return <strong><span className="sr-only">{value}</span><span aria-hidden="true">{shown}</span></strong>;
+}
+
+/** One bead per check, lit as the results for each vendor arrive. */
+function Beads({ check }: { check: SignCheck }) {
+  return check.vendors.filter((vendor) => vendor.chosen).map((vendor) => {
+    const found = check.findings.filter((item) => item.theirs.document_id === vendor.id);
+    return (
+      <div key={vendor.id} className="beads" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map((index) => <i key={index} className={found[index]?.status} />)}
+      </div>
+    );
+  });
+}
+
+const valueOf = (side: Side) => side.value ?? (side.quote ? "Unclear" : "Not found");
+
+function Proof({ side }: { side: Side }) {
+  if (!side.quote) return <div className="words"><p className="muted">The contract does not seem to mention this.</p></div>;
   return (
-    <a className="end" href={`#/contracts/${side.document_id}/${side.term}`} title={side.quote}>
-      {words}
-      <span>See the words</span>
-    </a>
+    <div className="words">
+      <p><mark>{side.quote}</mark></p>
+      <a href={`#/contracts/${side.document_id}/${side.term}`}>Open the contract</a>
+    </div>
   );
 }
 
+/** The run as one line: neighbouring comparisons are folded into a single stop. */
 function Steps({ check }: { check: SignCheck }) {
+  const stops: { kind: SignCheck["steps"][number]["kind"]; text: string; count: number }[] = [];
+  for (const step of check.steps) {
+    const last = stops[stops.length - 1];
+    if (step.kind === "code" && last?.kind === "code") last.count += 1;
+    else stops.push({ ...step, count: 1 });
+  }
   return (
-    <aside className="steps">
-      <h3>What the agent did</h3>
+    <section className="steps" aria-label="What the agent did">
       <ol>
-        {check.steps.map((step, index) => (
-          <li key={index} className={step.kind}>{step.kind !== "person" && <b>{WHO[step.kind]}</b>} {step.text}</li>
+        {stops.map((stop, index) => (
+          <li key={index} className={stop.kind}>
+            <b>{WHO[stop.kind]}</b>
+            {stop.count > 1 ? `Ran ${stop.count} comparisons` : stop.text}
+          </li>
         ))}
-        {check.status === "running" && <li className="muted working">Working…</li>}
-        {check.status === "choosing" && <li className="muted">Waiting for you to confirm</li>}
+        {check.status === "running" && <li className="working"><b>AI</b>Working…</li>}
+        {check.status === "choosing" && <li className="working"><b>You</b>Confirm the vendors</li>}
       </ol>
-    </aside>
+    </section>
   );
 }

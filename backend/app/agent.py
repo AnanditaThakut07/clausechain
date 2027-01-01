@@ -169,8 +169,9 @@ Rules:
 - Do not calculate anything. The tools already did.
 - In finish, write two or three short, plain sentences for a business owner: which promise
   matters most, with the exact figures the tools returned, and what to fix first. Speak to the
-  owner as "you". Leave out general warnings such as "review carefully". Do not give legal
-  advice. Do not add amounts together."""
+  owner as "you". Leave out general warnings such as "review carefully". Never say
+  that the contract is safe or unsafe to sign: that is the owner's decision. Do not add amounts
+  together."""
 
 
 def _declarations(vendors: list[str]) -> list[dict]:

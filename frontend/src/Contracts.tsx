@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api, type Contract, type Role } from "./api";
 import { Viewer } from "./Viewer";
+import { Wire } from "./Wire";
 
 const GROUPS: { role: Role; title: string; empty: string }[] = [
   { role: "vendor", title: "Vendors promise you", empty: "No vendor contracts yet." },
@@ -83,17 +84,20 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
 
       {contracts?.length === 0 && (
         <div className="empty">
-          <h2>Before you promise it, check you can keep it.</h2>
-          <p>
-            Add what your vendors promise you, then what you promise your customers. ClauseChain finds
-            the key terms on both sides and shows you the exact words behind each one.
-          </p>
-          <div className="actions">
-            <button className="primary" onClick={() => dialog.current?.showModal()}>Add contract</button>
-            <button onClick={loadSamples} disabled={busy}>
-              {busy ? "Loading samples…" : "Try 5 sample contracts"}
-            </button>
+          <div>
+            <h2>Before you promise it, <em>check you can keep it.</em></h2>
+            <p>
+              Add what your vendors promise you, then what you promise your customers. ClauseChain finds
+              the key terms on both sides and shows you the exact words behind each one.
+            </p>
+            <div className="actions">
+              <button className="primary" onClick={() => dialog.current?.showModal()}>Add contract</button>
+              <button onClick={loadSamples} disabled={busy}>
+                {busy ? "Loading samples…" : "Try 5 sample contracts"}
+              </button>
+            </div>
           </div>
+          <Demo />
         </div>
       )}
 
@@ -148,6 +152,24 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
         }}
       />
     </section>
+  );
+}
+
+/** A looping example of the problem. The same facts are in the text beside it. */
+function Demo() {
+  return (
+    <div className="demo" aria-hidden="true">
+      <div className="pair">
+        <span><small>You promise</small><strong>99.9%</strong></span>
+        <Wire broken joins />
+        <span><small>Your vendor promises</small><strong>99.5%</strong></span>
+      </div>
+      <div className="lines">
+        <p>Each contract looks fine on its own.</p>
+        <p><b>₹1,00,000 owed</b> You pay your customer. Your vendor owes you nothing.</p>
+        <p><b>Fixed before you sign</b> Promise 99.5%, or get 99.9% from your vendor.</p>
+      </div>
+    </div>
   );
 }
 

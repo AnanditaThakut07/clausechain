@@ -23,6 +23,18 @@ export function App() {
     return () => removeEventListener("hashchange", update);
   }, []);
 
+  useEffect(() => {
+    const light = (event: PointerEvent) => {
+      const panel = (event.target as Element).closest?.<HTMLElement>(".check, .demo");
+      if (!panel) return;
+      const box = panel.getBoundingClientRect();
+      panel.style.setProperty("--x", `${event.clientX - box.left}px`);
+      panel.style.setProperty("--y", `${event.clientY - box.top}px`);
+    };
+    addEventListener("pointermove", light, { passive: true });
+    return () => removeEventListener("pointermove", light);
+  }, []);
+
   const [counts, setCounts] = useState<Partial<Record<Screen, number>>>({});
   useEffect(() => {
     const load = () =>
