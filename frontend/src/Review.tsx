@@ -11,7 +11,6 @@ export function Review() {
 
   return (
     <section className="page">
-      <h1>To check</h1>
       {error && <p className="error" role="alert">{error}</p>}
       {!items && !error && <p className="muted">Loading…</p>}
       {items?.length === 0 && (
@@ -19,9 +18,6 @@ export function Review() {
       )}
       {!!items?.length && (
         <>
-          <p className="muted">
-            The contract did not prove these, so ClauseChain will not use them until you decide.
-          </p>
           <ul className="checks">
             {items.map((item) => <Check key={`${item.type}-${item.id}`} item={item} onDone={load} />)}
           </ul>

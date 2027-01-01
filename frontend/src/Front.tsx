@@ -280,9 +280,9 @@ function Repair() {
 }
 
 const MOMENTS = [
-  { when: "Before you sign", what: "Compare a customer contract with the vendor contracts it depends on. Uptime, breach notice, payment, notice to leave and liability.", link: "sign", name: "Can I sign?" },
-  { when: "While it runs", what: "See every renewal, payment and last day to cancel on one timeline, with alerts before a date passes.", link: "timeline", name: "Timeline" },
-  { when: "When it breaks", what: "Play an outage on the map of all your contracts. See whose promise breaks first and what it costs.", link: "map", name: "Contract map" },
+  { when: "Before you sign", what: "Compare a customer contract with the vendor contracts it depends on. Uptime, breach notice, payment, notice to leave and liability.", link: "sign", name: "Check a promise" },
+  { when: "While it runs", what: "See every renewal, payment and last day to cancel on one timeline, with alerts before a date passes.", link: "timeline", name: "See deadlines" },
+  { when: "When it breaks", what: "Play an outage on the map of all your contracts. See whose promise breaks first and what it costs.", link: "map", name: "Test an outage" },
 ];
 
 function Moments() {

@@ -52,12 +52,6 @@ export function Timeline() {
 
   return (
     <section className="page">
-      <div className="page-head">
-        <h1>Timeline</h1>
-        {!!data?.events.length && (
-          <a className="button" href={api.calendarUrl} download>Add to my calendar</a>
-        )}
-      </div>
       {error && <p className="error" role="alert">{error}</p>}
       {!data && !error && <p className="muted">Loading your dates…</p>}
       {data && !data.events.length && (
@@ -69,6 +63,11 @@ export function Timeline() {
         <>
           {selected && <Focus event={selected} today={data.today} onChoose={choose} />}
           <Chart data={data} contracts={contracts} selected={selected} onSelect={setSelected} />
+          <p className="legend">
+            <span className="dot-red">Last day to say no</span>
+            <span className="dot-white">Starts, ends or renews</span>
+            <a href={api.calendarUrl} download>Add these dates to my calendar</a>
+          </p>
           {!!unread && (
             <p className="muted">
               {unread} {unread === 1 ? "contract is" : "contracts are"} not read yet.{" "}
@@ -208,8 +207,8 @@ function Upcoming({ data, selected, onSelect }: Omit<ChartProps, "contracts">) {
   const coming = data.events.filter((event) => event.date >= data.today);
   if (!coming.length) return null;
   return (
-    <>
-      <h2 className="list-title">Coming up</h2>
+    <details className="how dates">
+      <summary>See all {coming.length} dates as a list</summary>
       <ul className="upcoming">
         {coming.map((event) => (
           <li key={`${event.document_id} ${event.kind}`}>
@@ -227,6 +226,6 @@ function Upcoming({ data, selected, onSelect }: Omit<ChartProps, "contracts">) {
           </li>
         ))}
       </ul>
-    </>
+    </details>
   );
 }

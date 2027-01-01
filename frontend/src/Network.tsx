@@ -130,21 +130,6 @@ export function Network() {
 
   return (
     <section className="page">
-      <div className="page-head">
-        <h1>Contract map</h1>
-        {!!map?.links.length && !draft && (
-          <div className="actions">
-            {unlinked && (
-              <button className="primary" onClick={connect} disabled={!!busy || unread}>
-                {busy ? "Reading your contracts…" : "Connect my contracts"}
-              </button>
-            )}
-            <button onClick={() => setDraft(map.links.map(({ customer_id, vendor_id }) => ({ customer_id, vendor_id })))}>
-              Change connections
-            </button>
-          </div>
-        )}
-      </div>
       {error && <p className="error" role="alert">{error}</p>}
       {!map && !error && <p className="muted">Loading…</p>}
       {map && !ready && (
@@ -154,6 +139,12 @@ export function Network() {
       )}
       {map && ready && (
         <div className="network">
+          {unlinked && !!map.links.length && !draft && (
+            <p className="banner">
+              Some customers are not connected yet.
+              <button className="primary" onClick={connect} disabled={!!busy || unread}>{busy ? "Reading your contracts…" : "Connect my contracts"}</button>
+            </p>
+          )}
           <div className="stage-wrap">
             <Stage
               links={links}
@@ -176,13 +167,13 @@ export function Network() {
             )}
           </div>
           {!!map.links.length && !draft && (
-            <p className="legend">
-              <span className="holds">Every promise backed</span>
-              <span className="strained">Some promises not backed</span>
-              <span className="plain">Not settled</span>
-              <span className="broken">Broken by this outage</span>
-              <span className="tip">Drag the cards. Click a customer to open its check.</span>
-            </p>
+            <div className="legend">
+              {links.some((link) => link.state === "holds") && <span className="holds">You can keep every promise</span>}
+              {links.some((link) => link.state === "strained") && <span className="strained">You promised more than you get</span>}
+              {links.some((link) => link.state === "plain") && <span className="plain">Not settled</span>}
+              {links.some((link) => link.broken) && <span className="broken">Promise broken</span>}
+              <button className="fold" onClick={() => setDraft(map.links.map(({ customer_id, vendor_id }) => ({ customer_id, vendor_id })))}>Change connections</button>
+            </div>
           )}
           {draft && (
             <Connections vendors={vendors} customers={customers} draft={draft} busy={!!busy} onToggle={toggle} onSave={save} onCancel={() => setDraft(undefined)} />
@@ -222,18 +213,21 @@ export function Network() {
                   </div>
                 </div>
               </div>
-              <div className="tally" aria-live="polite">
+              <div className={minutes ? "tally" : "tally waiting"} aria-live="polite">
                 <p className={step.broken.length ? "hit" : undefined}><strong>{step.broken.length}</strong> of {map.links.filter((link) => link.vendor_id === outage.vendor_id).length} promises broken</p>
                 <p className={step.owed !== "₹0" ? "hit" : undefined}><strong key={step.owed}>{step.owed}</strong> you owe</p>
                 <p><strong key={step.claimable}>{step.claimable}</strong> you can claim</p>
               </div>
-              <p className="muted">
+              <details className="how">
+                <summary>How is this worked out?</summary>
+                <p>
                 {outage.promise_text
                   ? `This vendor only owes you a credit after ${outage.promise_text}.`
                   : "This vendor’s contract has no proven uptime promise, so there is nothing to claim."}{" "}
                 Assumes the service stops with the vendor, for one outage in a 30-day month, and uses the credits written in your contracts.
                 {!!step.amount_missing.length && ` No credit amount was found for ${step.amount_missing.join(", ")}.`}
-              </p>
+                </p>
+              </details>
             </div>
           )}
         </div>

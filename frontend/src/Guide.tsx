@@ -6,43 +6,41 @@ export interface Progress extends Summary {
   played: boolean;
 }
 
-type Step = { name: string; screen: string; what: string; done: (now: Progress) => boolean };
+type Step = { name: string; screen: string; asks: string; what: string; done: (now: Progress) => boolean };
 
+/** The whole product in order. Each step uses what the one before it found. */
 export const STEPS: Step[] = [
   {
-    name: "Read",
+    name: "Contracts",
     screen: "contracts",
-    what: "AI reads each contract and pulls out the dates, the money and the promises. Click any of them to see the sentence it came from.",
+    asks: "What was promised?",
+    what: "AI reads your contracts and finds every promise, with the sentence that proves it.",
     done: (now) => now.read && !now.unread,
   },
   {
     name: "Check",
     screen: "sign",
-    what: "Pick a customer. ClauseChain compares what you promise them with what your vendors promise you.",
+    asks: "Can I keep it?",
+    what: "Those promises are compared. Where you promised too much, you get better wording to ask for.",
     done: (now) => now.checked,
   },
   {
-    name: "Fix",
-    screen: "sign",
-    what: "Get new wording for each promise you cannot keep, and a polite email that asks for the change.",
-    done: (now) => now.fixed,
-  },
-  {
-    name: "Test",
+    name: "Outage",
     screen: "map",
-    what: "Switch a vendor off and watch which promises break, and what it costs you.",
+    asks: "What if a vendor fails?",
+    what: "Switch a vendor off and see which customers you let down, and what you owe.",
     done: (now) => now.played,
   },
   {
-    name: "Track",
+    name: "Deadlines",
     screen: "timeline",
-    what: "See every deadline, and the last day to say no before a contract renews by itself.",
+    asks: "What is coming up?",
+    what: "See the last day to say no before a contract renews by itself.",
     done: (now) => now.decided,
   },
 ];
 
 const PLAYED = "clausechain.played";
-const HIDDEN = "clausechain.guide-hidden";
 const changed = () => dispatchEvent(new Event("clausechain:changed"));
 
 export function markPlayed() {
@@ -70,102 +68,98 @@ export function useProgress(): Progress | undefined {
 }
 
 interface Help {
-  /** What this page is for. */
-  about: string;
-  /** What to do here now. */
-  todo?: ReactNode;
+  title: string;
+  /** One sentence: what to do here now. */
+  hint?: ReactNode;
   next?: { label: string; href: string };
 }
 
 function help(screen: string, now: Progress | undefined): Help {
+  const empty = now?.contracts === 0;
   const samples = { label: "Load the sample contracts", href: "#/contracts/samples" };
   if (screen === "contracts") {
-    const about = "Every contract you have, and what each one says.";
-    if (!now?.contracts) return { about, todo: <>Press <b>Try 5 sample contracts</b> to begin, or add your own.</> };
-    if (now.unread) return { about, todo: "AI is reading your contracts one by one. This takes about half a minute." };
-    if (!now.read) return { about, todo: <>A promise has two sides. Press <b>Add contract</b> to add the other one.</> };
+    const title = "What was promised?";
+    if (now?.unread) return { title, hint: "AI is reading your contracts. This takes about half a minute." };
+    if (now && !now.read) return { title, hint: "A promise has two sides. Add a contract from the other side too." };
     return {
-      about,
-      todo: "Click any term on the left. The red thread leads to the exact sentence it came from.",
-      next: { label: "Next: check a promise", href: "#/sign" },
+      title,
+      hint: "Click a fact to see the sentence that proves it.",
+      next: now && { label: "Next: can I keep it?", href: "#/sign" },
     };
   }
   if (screen === "sign") {
-    const about = "One customer’s contract against your vendors’ contracts.";
-    if (now && !now.contracts) return { about, next: samples };
-    if (!now?.checked) return { about, todo: <>Press <b>Check this contract</b>, tick the vendors this customer’s service needs, then run the checks.</> };
-    if (!now.fixed) return { about, todo: <>Red means you promise more than you can keep. Press <b>Write the fixes for me</b>, then <b>Use this wording</b> if you agree.</> };
-    return {
-      about,
-      todo: "The wording you approved is in the email at the bottom. Copy it and send it yourself. ClauseChain never sends anything.",
-      next: { label: "Next: test an outage", href: "#/map" },
-    };
+    const title = "Can I keep what I promise?";
+    if (empty) return { title, next: samples };
+    if (!now?.checked) return { title, hint: "Pick a customer. Their contract is compared with your vendors’ contracts." };
+    if (!now.fixed) return { title, hint: "Red means you promised a customer more than your vendor promised you." };
+    return { title, hint: "Your email is ready at the bottom. Nothing is sent for you.", next: { label: "Next: what if a vendor fails?", href: "#/map" } };
   }
   if (screen === "map") {
-    const about = "Which customers depend on which vendor.";
-    if (now && !now.contracts) return { about, next: samples };
-    if (now?.played) return { about, todo: "Drag the slider to try a shorter or longer outage.", next: { label: "Next: see your deadlines", href: "#/timeline" } };
-    if (now?.unlinked) return { about, todo: <>Press <b>Connect my contracts</b>. Check what the AI suggests, then confirm it.</> };
-    return { about, todo: <>Press <b>Play the outage</b> and watch the threads break.</> };
+    const title = "What if a vendor fails?";
+    if (empty) return { title, next: samples };
+    if (now?.played) return { title, hint: "Drag the slider to try a shorter or longer outage.", next: { label: "Next: what is coming up?", href: "#/timeline" } };
+    return { title, hint: now?.unlinked ? "First, connect each customer to the vendor they depend on." : "Each line is a customer who depends on that vendor. Play the outage to see what breaks." };
   }
   if (screen === "timeline") {
-    const about = "Every date in your contracts, in one place.";
-    if (now && !now.contracts) return { about, next: samples };
-    if (now?.decided) return { about, todo: "Your choice is saved, and its alert has stopped.", next: { label: "Finish", href: "#/start" } };
-    return { about, todo: <>A red dot is the last day to stop a renewal. Pick one, then choose <b>I sent the notice</b> or <b>Let it renew</b>.</> };
+    const title = "What is coming up?";
+    if (empty) return { title, next: samples };
+    if (now?.decided) return { title, hint: "Your choice is saved, and its alert has stopped.", next: { label: "Finish", href: "#/start" } };
+    return { title, hint: "A red dot is your last day to stop a contract from renewing." };
   }
-  if (screen === "review") {
-    return {
-      about: "When the AI cannot prove a value, it asks you here.",
-      todo: now?.to_check ? "Compare the value with the sentence beside it, then say if it is right." : undefined,
-    };
-  }
-  return { about: "A record of everything the AI did and everything you decided." };
+  if (screen === "review") return { title: "Is this right?", hint: now?.to_check ? "The AI could not prove these, so they are not used until you decide." : undefined };
+  return { title: "What has happened so far?", hint: "Everything the AI did and everything you decided." };
 }
 
-/** The path through the app. It sits on top of every page and ticks itself as things get done. */
-export function Guide({ screen, now }: { screen: string; now?: Progress }) {
-  const [hidden, setHidden] = useState(() => !!localStorage.getItem(HIDDEN));
-  const { about, todo, next } = help(screen, now);
-  const here = STEPS.findIndex((step) => step.screen === screen && !(now && step.done(now)));
-  const current = here >= 0 ? here : STEPS.findLastIndex((step) => step.screen === screen);
+/** The top of every page: one question, one sentence, and where to go next. */
+export function Head({ screen, now }: { screen: string; now?: Progress }) {
+  const { title, hint, next } = help(screen, now);
 
-  // Once the guide has scrolled away, its next step follows along in the corner.
+  // Once it has scrolled away, the next step follows along in the corner.
   const box = useRef<HTMLElement>(null);
   const [away, setAway] = useState(false);
   useEffect(() => {
-    if (!box.current) return setAway(false);
+    if (!box.current) return;
     const watch = new IntersectionObserver(([entry]) => setAway(!entry?.isIntersecting));
     watch.observe(box.current);
     return () => watch.disconnect();
-  }, [hidden]);
+  }, []);
 
-  function toggle() {
-    if (hidden) localStorage.removeItem(HIDDEN);
-    else localStorage.setItem(HIDDEN, "yes");
-    setHidden(!hidden);
-  }
-
-  if (hidden) return <button className="guide-show" onClick={toggle}>Show the guide</button>;
   return (
-    <aside className="guide" aria-label="Guide" ref={box}>
-      <ol>
-        {STEPS.map((step, index) => (
-          <li key={step.name} className={now && step.done(now) ? "done" : undefined}>
-            <a href={`#/${step.screen}`} aria-current={index === current ? "step" : undefined}>
-              <i aria-hidden="true">{index + 1}</i>
-              {step.name}
-              {now && step.done(now) && <span className="sr-only"> (done)</span>}
-            </a>
-          </li>
-        ))}
-      </ol>
-      <div className="guide-now">
-        <p aria-live="polite"><strong>{about}</strong> {todo}</p>
-        {next && <a className="button primary" href={next.href}>{next.label}</a>}
-        <button className="guide-hide" onClick={toggle}>Hide guide</button>
+    <header className="head" ref={box}>
+      <div>
+        <h1>{title}</h1>
+        {hint && <p aria-live="polite">{hint}</p>}
       </div>
-      {next && away && <a className="button primary guide-next" href={next.href}>{next.label}</a>}
-    </aside>
+      {next && <a className="button primary" href={next.href}>{next.label}</a>}
+      {next && away && <a className="button primary corner" href={next.href}>{next.label}</a>}
+    </header>
+  );
+}
+
+/** The only menu: four steps on one thread, ticked by what has really been done. */
+export function Menu({ screen, now }: { screen: string; now?: Progress }) {
+  const here = (name: string) => (screen === name ? ("page" as const) : undefined);
+  return (
+    <nav aria-label="Main">
+      <a className="plain" href="#/start" aria-current={here("start")}>Start here</a>
+      <ol>
+        {STEPS.map((step, index) => {
+          const done = !!now && step.done(now);
+          return (
+            <li key={step.name} className={done ? "done" : undefined}>
+              <a href={`#/${step.screen}`} aria-current={here(step.screen)}>
+                <i aria-hidden="true">{done ? "✓" : index + 1}</i>
+                <span>{step.name}{done && <span className="sr-only"> (done)</span>}<small>{step.asks}</small></span>
+                {step.screen === "timeline" && !!now?.alerts && <b className="count-badge">{now.alerts}<span className="sr-only"> to decide soon</span></b>}
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="extras">
+        <a className="plain" href="#/review" aria-current={here("review")}>To check{!!now?.to_check && <b className="count-badge">{now.to_check}</b>}</a>
+        <a className="plain" href="#/audit" aria-current={here("audit")}>Audit log</a>
+      </div>
+    </nav>
   );
 }

@@ -19,7 +19,6 @@ export function Sign({ openId }: { openId?: string }) {
 
   return (
     <section className="page">
-      <h1>Can I sign this?</h1>
       {error && <p className="error" role="alert">{error}</p>}
       {!contracts && !error && <p className="muted">Loading…</p>}
       {customers?.length === 0 && (
@@ -93,8 +92,8 @@ function Check({ contract }: { contract: Contract }) {
       <div className="ask">
         <h2>Can you keep what you promise {contract.counterparty}?</h2>
         <p>
-          ClauseChain finds the vendors this service depends on, then checks uptime, breach notice, payment,
-          exit notice and liability against their contracts.
+          Five promises are compared with your vendors’ contracts: uptime, data breach notice, payment, notice to
+          leave, and the most you could owe.
         </p>
         {problem}
         <button className="primary" onClick={start} disabled={busy}>
@@ -105,7 +104,7 @@ function Check({ contract }: { contract: Contract }) {
   }
   return (
     <div className="signing">
-      <Steps check={check} />
+      {check.status !== "done" && <Steps check={check} />}
       <div>
         {problem}
         {check.status === "choosing" && (
@@ -160,9 +159,9 @@ function verdict(findings: Finding[], agreed: number): string {
   const count = (status: Finding["status"]) => findings.filter((item) => item.status === status).length;
   const gaps = count("gap") - agreed;
   const open = count("unknown");
-  if (gaps) return `${gaps} ${gaps === 1 ? "promise is" : "promises are"} not backed`;
+  if (gaps) return `${gaps} ${gaps === 1 ? "gap" : "gaps"} to fix`;
   if (open) return `${open} ${open === 1 ? "check needs" : "checks need"} you`;
-  return agreed ? "Every gap has an agreed fix" : "Your vendors back every promise checked";
+  return agreed ? "Every gap has an agreed fix" : "You can keep every promise checked";
 }
 
 const ORDER = { gap: 0, unknown: 1, holds: 2 };
@@ -238,7 +237,9 @@ function Result({ check, busy, onAgain }: { check: SignCheck; busy: boolean; onA
   const [view, setView] = useState<"pages" | "graph">("pages");
   const [picked, setPicked] = useState<string>();
   const first = findings.find((item) => item.theirs.document_id === companies[0]);
-  const open = picked ?? (!running && first ? keyOf(first) : "");
+  // Rows stay closed until there is new wording to read.
+  const open = picked ?? (!running && first && fixes.length ? keyOf(first) : "");
+  const [lead = "", ...rest] = (check.summary ?? "").split(/(?<=\.)\s+(?=[A-Z])/);
 
   return (
     <>
@@ -248,7 +249,7 @@ function Result({ check, busy, onAgain }: { check: SignCheck; busy: boolean; onA
         </h2>
         <div>
           {running && <Beads check={check} />}
-          {settled ? <p>Put the agreed wording into your contracts before you sign. Then add the new versions and check again.</p> : check.summary && <p>{check.summary}</p>}
+          {settled ? <p>Put the agreed wording into your contracts before you sign. Then add the new versions and check again.</p> : lead && <p>{lead}</p>}
           {check.outdated && (
             <p className="reason">A contract has changed since this check, so these results may be wrong.</p>
           )}
@@ -259,12 +260,20 @@ function Result({ check, busy, onAgain }: { check: SignCheck; busy: boolean; onA
                   {actions.busy ? "Writing and checking…" : "Write the fixes for me"}
                 </button>
               )}
-              <button onClick={onAgain} disabled={busy}>{busy ? "Starting…" : "Check again"}</button>
+              {check.outdated && <button className="primary" onClick={onAgain} disabled={busy}>{busy ? "Starting…" : "Check again"}</button>}
             </div>
           )}
           {error && <p className="error" role="alert">{error}</p>}
         </div>
       </div>
+      {!running && (
+        <details className="how">
+          <summary>How was this checked?</summary>
+          <Steps check={check} />
+          {!!rest.length && <p>{rest.join(" ")}</p>}
+          {!check.outdated && <button onClick={onAgain} disabled={busy}>{busy ? "Starting…" : "Check again"}</button>}
+        </details>
+      )}
       {!running && !!findings.length && (
         <div className="tabs views">
           <button aria-pressed={view === "pages"} onClick={() => setView("pages")}>Side by side</button>

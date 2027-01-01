@@ -29,7 +29,7 @@ export function Start({ now }: { now?: Progress }) {
             {begun && !next && <a className="button primary" href="#/contracts">Add my own contract</a>}
             {!begun && <a className="button" href="#/contracts">Use my own</a>}
           </div>
-          <p className="muted">{begun ? `${count} of ${STEPS.length} steps done.` : "Five steps, about three minutes. The companies are fictional."}</p>
+          <p className="muted">{begun ? `${count} of ${STEPS.length} steps done.` : "Four steps, about three minutes. The companies are fictional."}</p>
         </div>
         <Picture />
       </div>
@@ -40,8 +40,9 @@ export function Start({ now }: { now?: Progress }) {
           return (
             <li key={step.name} className={done ? "done" : begun && step === next ? "next" : undefined}>
               <a href={begun ? `#/${step.screen}` : "#/contracts/samples"}>
-                <i aria-hidden="true">{index + 1}</i>
-                <h2>{step.name}{done && <span className="sr-only"> (done)</span>}</h2>
+                <small>{step.name}</small>
+                <i aria-hidden="true">{done ? "✓" : index + 1}</i>
+                <h2>{step.asks}{done && <span className="sr-only"> (done)</span>}</h2>
                 <p>{step.what}</p>
               </a>
             </li>
@@ -49,17 +50,10 @@ export function Start({ now }: { now?: Progress }) {
         })}
       </ol>
 
-      <div className="notes">
-        <section>
-          <h2>Two safety nets</h2>
-          <p><a href="#/review">To check</a> holds anything the AI could not prove. It is not used until you decide.</p>
-          <p><a href="#/audit">Audit log</a> records everything the AI did and everything you decided.</p>
-        </section>
-        <section>
-          <h2>Words you will see</h2>
-          <dl>{WORDS.map(([word, meaning]) => <div key={word}><dt>{word}</dt><dd>{meaning}</dd></div>)}</dl>
-        </section>
-      </div>
+      <details className="how words-list">
+        <summary>What do vendor, uptime and gap mean?</summary>
+        <dl>{WORDS.map(([word, meaning]) => <div key={word}><dt>{word}</dt><dd>{meaning}</dd></div>)}</dl>
+      </details>
     </section>
   );
 }

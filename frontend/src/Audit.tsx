@@ -47,7 +47,6 @@ export function Audit() {
 
   return (
     <section className="page">
-      <h1>Audit log</h1>
       {error && <p className="error" role="alert">{error}</p>}
       {!events && !error && <p className="muted">Loading…</p>}
       {events?.length === 0 && <p className="muted">Nothing yet. Add a contract and it will be recorded here.</p>}

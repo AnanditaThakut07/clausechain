@@ -1,6 +1,9 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { api, type Contract, type ContractDetail, type Obligation, type Source, type Term } from "./api";
 
+/** The promises that are compared, and when the contract ends. The rest waits behind a button. */
+const MAIN = ["uptime_percent", "breach_notice_hours", "payment_days", "exit_notice_days", "liability_cap", "expiry_date"];
+
 const READERS = { gemini: "Read by Gemini", groq: "Read by Groq", basic: "Basic reading, without AI" };
 
 const WHO = { us: "You must", them: "They must", both: "Both of you must" };
@@ -32,6 +35,7 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
   const [detail, setDetail] = useState<ContractDetail>();
   const [tab, setTab] = useState<"terms" | "duties">("terms");
   const [selected, setSelected] = useState<string>();
+  const [full, setFull] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const body = useRef<HTMLDivElement>(null);
@@ -43,7 +47,9 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
       ...next.obligations.map(dutyItem),
     ];
     const first =
-      (openTerm && all.find((item) => item.rowId === openTerm || item.key === openTerm)) || all.find((item) => !item.review_reason);
+      (openTerm && all.find((item) => item.rowId === openTerm || item.key === openTerm)) 
+      || all.find((item) => item.key === MAIN[0] && !item.review_reason) || all.find((item) => !item.review_reason);
+    if (openTerm && first?.key && !MAIN.includes(first.key)) setFull(true);
     setSelected(first?.rowId);
     setTab(first?.rowId.startsWith("duty") ? "duties" : "terms");
   }
@@ -78,18 +84,20 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
   const items = tab === "terms" ? terms : duties.map(dutyItem);
   const term = items.find((item) => item.rowId === selected);
   const proven = terms.filter((item) => !item.review_reason);
+  const main = proven.filter((item) => MAIN.includes(item.key));
+  const short = main.length > 2 && main.length < proven.length;
   const review = items.filter((item) => item.review_reason);
 
   function open(next: "terms" | "duties") {
     setTab(next);
-    const first = next === "terms" ? terms[0] : duties[0] && dutyItem(duties[0]);
+    const first = next === "terms" ? main[0] ?? terms[0] : duties[0] && dutyItem(duties[0]);
     setSelected(first?.rowId);
   }
 
   const group = (title: string, rows: Item[]) =>
     !!rows.length && (
       <>
-        <h3>{title}</h3>
+        {title && <h3>{title}</h3>}
         <ul>
           {rows.map((item) => (
             <Row key={item.rowId} item={item} open={item.rowId === term?.rowId} onOpen={() => setSelected(item.rowId)} />
@@ -102,20 +110,12 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
     <article className="viewer">
       <header>
         <div>
-          <h2>{contract.counterparty}</h2>
-          <p className="muted">
-            {contract.filename}
-            {contract.read_by && <>. {READERS[contract.read_by]}.</>}
-          </p>
+          <h2>{contract.role === "vendor" ? `What ${contract.counterparty} promises you` : `What you promise ${contract.counterparty}`}</h2>
         </div>
         <div className="actions">
           {(contract.read_by === "basic" || failed) && (
             <button onClick={readAgain} disabled={busy}>{busy ? "Reading…" : "Read with AI"}</button>
           )}
-          {contract.role === "customer" && contract.read_by && (
-            <a className="button primary" href={`#/sign/${contract.id}`}>Can I sign this?</a>
-          )}
-          <button onClick={onDelete}>Delete</button>
         </div>
       </header>
       {error && <p className="error" role="alert">{error}</p>}
@@ -128,14 +128,17 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
           )}
           {!!detail?.read_by && (
             <div className="tabs">
-              <button aria-pressed={tab === "terms"} onClick={() => open("terms")}>Key terms</button>
+              <button aria-pressed={tab === "terms"} onClick={() => open("terms")}>Key facts</button>
               <button aria-pressed={tab === "duties"} onClick={() => open("duties")}>
-                Obligations ({duties.length})
+                Who does what
               </button>
             </div>
           )}
           {group("Check these yourself", review)}
-          {tab === "terms" && group("Backed by the contract’s own words", proven)}
+          {tab === "terms" && group("", full || !short ? proven : main)}
+          {tab === "terms" && short && (
+            <button className="fold" onClick={() => setFull(!full)}>{full ? "Show fewer facts" : `Show all ${proven.length} facts`}</button>
+          )}
           {tab === "duties" &&
             (["us", "them", "both"] as const).map((who) => (
               <Fragment key={who}>
@@ -146,12 +149,18 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
               </Fragment>
             ))}
           {tab === "duties" && !duties.length && <p className="muted">No obligations were found.</p>}
-          {tab === "terms" && !!detail?.not_found.length && (
+          {tab === "terms" && (full || !short) && !!detail?.not_found.length && (
             <>
               <h3>Not found in this contract</h3>
               <p className="muted">{detail.not_found.join(", ")}</p>
             </>
           )}
+          <details className="file">
+            <summary>About this file</summary>
+            <p>{contract.filename}</p>
+            {contract.read_by && <p>{READERS[contract.read_by]}</p>}
+            <button onClick={onDelete}>Delete contract</button>
+          </details>
         </section>
         <Pages detail={detail} contract={contract} term={term} />
         <Thread container={body} term={term} />

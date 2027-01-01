@@ -2,9 +2,9 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api, type Contract, type Role } from "./api";
 import { Viewer } from "./Viewer";
 
-const GROUPS: { role: Role; title: string; empty: string }[] = [
-  { role: "vendor", title: "Vendors promise you", empty: "No vendor contracts yet." },
-  { role: "customer", title: "You promise customers", empty: "No customer contracts yet." },
+const GROUPS: { role: Role; title: string; note: string; empty: string }[] = [
+  { role: "vendor", title: "Your vendors", note: "what they promise you", empty: "No vendor contracts yet." },
+  { role: "customer", title: "Your customers", note: "what you promise them", empty: "No customer contracts yet." },
 ];
 
 export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: string }) {
@@ -75,15 +75,6 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
 
   return (
     <section className="page">
-      <div className="page-head">
-        {contracts?.length !== 0 && <h1>Contracts</h1>}
-        {!!contracts?.length && (
-          <div className="actions">
-            <a className="button" href="#/map">See the contract map</a>
-            <button onClick={() => dialog.current?.showModal()}>Add contract</button>
-          </div>
-        )}
-      </div>
       {error && <p className="error" role="alert">{error}</p>}
       {!contracts && !error && <>
           <p className="muted">Loading your contracts…</p>
@@ -113,7 +104,7 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
               const items = contracts.filter((item) => item.role === group.role);
               return (
                 <div key={group.role} className={`group ${group.role}`}>
-                  <h2>{group.title}</h2>
+                  <h2>{group.title} <small>{group.note}</small></h2>
                   {!items.length && <p className="muted">{group.empty}</p>}
                   <ul>
                     {items.map((item) => (
@@ -124,7 +115,7 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
                           onClick={() => setSelected(item.id)}
                         >
                           <strong>{item.counterparty}</strong>
-                          <span>{status(item, reading, failed)}</span>
+                          {status(item, reading, failed) && <span>{status(item, reading, failed)}</span>}
                         </button>
                       </li>
                     ))}
@@ -132,6 +123,7 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
                 </div>
               );
             })}
+            <button className="add" onClick={() => dialog.current?.showModal()}>Add contract</button>
           </div>
           {active && <Viewer
               key={`${active.id} ${active.read_by}`}
@@ -163,9 +155,7 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
 function status(item: Contract, reading: string | undefined, failed: string[]) {
   if (item.id === reading) return "Reading…";
   if (failed.includes(item.id)) return "Not read";
-  if (!item.read_by) return "Waiting";
-  if (item.kind === "docx") return "Word file";
-  return `${item.page_count} ${item.page_count === 1 ? "page" : "pages"}`;
+  return item.read_by ? "" : "Waiting";
 }
 
 function AddContract(props: {
