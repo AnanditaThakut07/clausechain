@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "./api";
 import { Audit } from "./Audit";
 import { Contracts } from "./Contracts";
 import { Network } from "./Network";
+import { Light } from "./Light";
 import { Review } from "./Review";
 import { Sign } from "./Sign";
 import { Timeline } from "./Timeline";
@@ -24,23 +25,6 @@ export function App() {
     return () => removeEventListener("hashchange", update);
   }, []);
 
-  const light = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    // Written straight to the element, so moving the mouse never re-renders the page.
-    const move = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse" || !light.current) return;
-      light.current.style.translate = `${event.clientX}px ${event.clientY}px`;
-      light.current.style.opacity = "1";
-    };
-    const leave = () => { if (light.current) light.current.style.opacity = "0"; };
-    addEventListener("pointermove", move, { passive: true });
-    document.documentElement.addEventListener("pointerleave", leave);
-    return () => {
-      removeEventListener("pointermove", move);
-      document.documentElement.removeEventListener("pointerleave", leave);
-    };
-  }, []);
-
   const [counts, setCounts] = useState<Partial<Record<Screen, number>>>({});
   useEffect(() => {
     const load = () =>
@@ -55,7 +39,7 @@ export function App() {
 
   return (
     <div className="app">
-      <div className="light" ref={light} aria-hidden="true" />
+      <Light />
       <header className="rail">
         <a className="brand" href="#/contracts">
           <img src="/favicon.svg" alt="" width="30" height="30" />
