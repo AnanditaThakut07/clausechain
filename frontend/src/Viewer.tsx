@@ -1,25 +1,46 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { api, type Contract, type ContractDetail, type Term } from "./api";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { api, type Contract, type ContractDetail, type Obligation, type Source, type Term } from "./api";
 
 const READERS = { gemini: "Read by Gemini", groq: "Read by Groq", basic: "Basic reading, without AI" };
 
+const WHO = { us: "You must", them: "They must", both: "Both of you must" };
+
+/** A row in either tab. */
+interface Item extends Source {
+  rowId: string;
+  label: string;
+  value?: string;
+}
+
+const termItem = (term: Term): Item => ({ ...term, rowId: `term-${term.id}` });
+const dutyItem = (duty: Obligation): Item => ({
+  ...duty,
+  rowId: `duty-${duty.id}`,
+  label: duty.summary,
+});
+
 interface Props {
   contract: Contract;
+  /** Key of a term to open first, when arriving from the timeline. */
+  openTerm?: string;
   failed: boolean;
   onRead: () => Promise<ContractDetail>;
   onDelete: () => void;
 }
 
-export function Viewer({ contract, failed, onRead, onDelete }: Props) {
+export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) {
   const [detail, setDetail] = useState<ContractDetail>();
-  const [selected, setSelected] = useState<number>();
+  const [tab, setTab] = useState<"terms" | "duties">("terms");
+  const [selected, setSelected] = useState<string>();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const body = useRef<HTMLDivElement>(null);
 
   function show(next: ContractDetail) {
     setDetail(next);
-    setSelected(next.terms.find((term) => !term.review_reason)?.id);
+    const first =
+      next.terms.find((term) => term.key === openTerm) ?? next.terms.find((term) => !term.review_reason);
+    setSelected(first && termItem(first).rowId);
   }
 
   useEffect(() => {
@@ -47,12 +68,30 @@ export function Viewer({ contract, failed, onRead, onDelete }: Props) {
     }
   }
 
-  const term = detail?.terms.find((item) => item.id === selected);
-  const proven = detail?.terms.filter((item) => !item.review_reason) ?? [];
-  const review = detail?.terms.filter((item) => item.review_reason) ?? [];
-  const row = (item: Term) => (
-    <TermRow key={item.id} term={item} open={item.id === selected} onOpen={() => setSelected(item.id)} />
-  );
+  const terms = detail?.terms.map(termItem) ?? [];
+  const duties = detail?.obligations ?? [];
+  const items = tab === "terms" ? terms : duties.map(dutyItem);
+  const term = items.find((item) => item.rowId === selected);
+  const proven = terms.filter((item) => !item.review_reason);
+  const review = items.filter((item) => item.review_reason);
+
+  function open(next: "terms" | "duties") {
+    setTab(next);
+    const first = next === "terms" ? terms[0] : duties[0] && dutyItem(duties[0]);
+    setSelected(first?.rowId);
+  }
+
+  const group = (title: string, rows: Item[]) =>
+    !!rows.length && (
+      <>
+        <h3>{title}</h3>
+        <ul>
+          {rows.map((item) => (
+            <Row key={item.rowId} item={item} open={item.rowId === term?.rowId} onOpen={() => setSelected(item.rowId)} />
+          ))}
+        </ul>
+      </>
+    );
 
   return (
     <article className="viewer">
@@ -73,25 +112,33 @@ export function Viewer({ contract, failed, onRead, onDelete }: Props) {
       </header>
       {error && <p className="error" role="alert">{error}</p>}
       <div className="reader" ref={body}>
-        <section className="terms" aria-label="Key terms">
+        <section className="terms" aria-label="What the contract says">
           {!contract.read_by && (
             <p className="muted">
               {failed ? "This contract could not be read. Choose “Read with AI” to try again." : "Finding the key terms…"}
             </p>
           )}
-          {!!review.length && (
-            <>
-              <h3>Check these yourself</h3>
-              <ul>{review.map(row)}</ul>
-            </>
+          {!!detail?.read_by && (
+            <div className="tabs">
+              <button aria-pressed={tab === "terms"} onClick={() => open("terms")}>Key terms</button>
+              <button aria-pressed={tab === "duties"} onClick={() => open("duties")}>
+                Obligations ({duties.length})
+              </button>
+            </div>
           )}
-          {!!proven.length && (
-            <>
-              <h3>Backed by the contract’s own words</h3>
-              <ul>{proven.map(row)}</ul>
-            </>
-          )}
-          {!!detail?.not_found.length && (
+          {group("Check these yourself", review)}
+          {tab === "terms" && group("Backed by the contract’s own words", proven)}
+          {tab === "duties" &&
+            (["us", "them", "both"] as const).map((who) => (
+              <Fragment key={who}>
+                {group(
+                  WHO[who],
+                  duties.filter((duty) => duty.who === who && !duty.review_reason).map(dutyItem),
+                )}
+              </Fragment>
+            ))}
+          {tab === "duties" && !duties.length && <p className="muted">No obligations were found.</p>}
+          {tab === "terms" && !!detail?.not_found.length && (
             <>
               <h3>Not found in this contract</h3>
               <p className="muted">{detail.not_found.join(", ")}</p>
@@ -105,22 +152,22 @@ export function Viewer({ contract, failed, onRead, onDelete }: Props) {
   );
 }
 
-function TermRow({ term, open, onOpen }: { term: Term; open: boolean; onOpen: () => void }) {
+function Row({ item, open, onOpen }: { item: Item; open: boolean; onOpen: () => void }) {
   return (
-    <li className={open ? "term open" : "term"} data-term={term.id}>
+    <li className={open ? "term open" : "term"}>
       <button onClick={onOpen} aria-expanded={open}>
-        <span>{term.label}</span>
-        <strong>{term.value}</strong>
+        <span className={item.value ? undefined : "sentence"}>{item.label}</span>
+        {item.value && <strong>{item.value}</strong>}
       </button>
       {open && (
         <div className="proof">
-          <blockquote>{term.quote}</blockquote>
-          {term.review_reason ? (
-            <p className="reason">{term.review_reason}</p>
+          <blockquote>{item.quote}</blockquote>
+          {item.review_reason ? (
+            <p className="reason">{item.review_reason}</p>
           ) : (
-            <p className="muted">Exact words found on page {term.page}</p>
+            <p className="muted">Exact words found on page {item.page}</p>
           )}
-          {term.page && (
+          {item.page && (
             <button
               className="jump"
               onClick={() => document.querySelector(".mark")?.scrollIntoView({ block: "center" })}
@@ -134,7 +181,7 @@ function TermRow({ term, open, onOpen }: { term: Term; open: boolean; onOpen: ()
   );
 }
 
-function Pages({ detail, contract, term }: { detail?: ContractDetail; contract: Contract; term?: Term }) {
+function Pages({ detail, contract, term }: { detail?: ContractDetail; contract: Contract; term?: Item }) {
   const scroller = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -144,7 +191,7 @@ function Pages({ detail, contract, term }: { detail?: ContractDetail; contract: 
     const top = mark.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     box.scrollTo({ top: top - box.clientHeight / 3, behavior: calm ? "auto" : "smooth" });
-  }, [term, detail]);
+  }, [term?.rowId, detail]);
 
   return (
     <div
@@ -164,7 +211,7 @@ function Pages({ detail, contract, term }: { detail?: ContractDetail; contract: 
               {here?.boxes.map(([left, top, width, height], index) => (
                 <span
                   className="mark"
-                  key={`${here.id}-${index}`}
+                  key={`${here.rowId}-${index}`}
                   style={{
                     left: `${left * 100}%`,
                     top: `${top * 100}%`,
@@ -193,7 +240,7 @@ function Pages({ detail, contract, term }: { detail?: ContractDetail; contract: 
 }
 
 /** The red thread: joins the selected term to the words in the contract that prove it. */
-function Thread({ container, term }: { container: React.RefObject<HTMLDivElement | null>; term?: Term }) {
+function Thread({ container, term }: { container: React.RefObject<HTMLDivElement | null>; term?: Item }) {
   const line = useRef<SVGPathElement>(null);
   const ends = useRef<SVGGElement>(null);
 
@@ -243,7 +290,7 @@ function Thread({ container, term }: { container: React.RefObject<HTMLDivElement
 
   return (
     <svg className="thread" aria-hidden="true">
-      <path key={term?.id} ref={line} pathLength={1} />
+      <path key={term?.rowId} ref={line} pathLength={1} />
       <g ref={ends}><circle r="5" /><circle r="5" /></g>
     </svg>
   );

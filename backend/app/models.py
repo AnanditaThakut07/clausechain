@@ -38,6 +38,9 @@ class Document(Base):
 
     pages: Mapped[list["Page"]] = relationship(cascade="all, delete-orphan", order_by="Page.number")
     terms: Mapped[list["Term"]] = relationship(cascade="all, delete-orphan", order_by="Term.id")
+    obligations: Mapped[list["Obligation"]] = relationship(
+        cascade="all, delete-orphan", order_by="Obligation.id"
+    )
 
 
 class Page(Base):
@@ -50,27 +53,41 @@ class Page(Base):
     text: Mapped[str] = mapped_column(Text)
 
 
-class Term(Base):
-    """One value found in a contract, with the words that prove it."""
-
-    __tablename__ = "terms"
+class Source:
+    """The words in the contract that prove something, and where they are."""
 
     id: Mapped[int] = mapped_column(primary_key=True)
     document_id: Mapped[str] = mapped_column(
         ForeignKey("documents.id", ondelete="CASCADE"), index=True
     )
-    key: Mapped[str] = mapped_column(String(40))
-    text: Mapped[str | None] = mapped_column(Text)
-    number: Mapped[float | None]
-    date_value: Mapped[date | None]
-    currency: Mapped[str | None] = mapped_column(String(10))
     quote: Mapped[str] = mapped_column(Text)
-    # Where the quote sits: page number, position in the page text, and areas to highlight.
+    # Page number, position in the page text, and areas to highlight.
     page: Mapped[int | None]
     start: Mapped[int | None]
     end: Mapped[int | None]
     boxes: Mapped[list] = mapped_column(JSON, default=list)
     review_reason: Mapped[str | None] = mapped_column(Text)  # empty when the quote proves it
+
+
+class Term(Source, Base):
+    """One value found in a contract."""
+
+    __tablename__ = "terms"
+
+    key: Mapped[str] = mapped_column(String(40))
+    text: Mapped[str | None] = mapped_column(Text)
+    number: Mapped[float | None]
+    date_value: Mapped[date | None]
+    currency: Mapped[str | None] = mapped_column(String(10))
+
+
+class Obligation(Source, Base):
+    """Something a party has to do."""
+
+    __tablename__ = "obligations"
+
+    side: Mapped[str] = mapped_column(String(10))  # supplier | buyer | both
+    summary: Mapped[str] = mapped_column(Text)
 
 
 class SavedReading(Base):
@@ -80,7 +97,7 @@ class SavedReading(Base):
 
     key: Mapped[str] = mapped_column(String(80), primary_key=True)
     reader: Mapped[str] = mapped_column(String(10))
-    claims: Mapped[list] = mapped_column(JSON)
+    answer: Mapped[dict] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 

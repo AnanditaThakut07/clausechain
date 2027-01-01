@@ -8,10 +8,43 @@ from sqlalchemy.orm import Session
 
 from . import ai, basic_reader
 from .documents import record
-from .models import Document, SavedReading, Term
+from .models import Document, Obligation, SavedReading, Term
 from .parsing import quote_boxes
-from .quotes import locate, problem_with
+from .quotes import Found, locate, numbers_in, problem_with
 from .terms import TERMS
+
+NOT_FOUND = "The quoted text was not found in the contract."
+
+
+def _place(found: Found | None) -> dict:
+    if found is None:
+        return {"page": None, "start": None, "end": None}
+    return {"page": found.page, "start": found.start, "end": found.end}
+
+
+def check_duties(duties: list[ai.Duty], pages: list[str]) -> list[Obligation]:
+    checked: list[Obligation] = []
+    seen: set[tuple] = set()
+    for duty in duties:
+        if (duty.side, duty.summary) in seen:
+            continue
+        seen.add((duty.side, duty.summary))
+        found = locate(duty.quote, pages, duty.page)
+        reason = None
+        if found is None:
+            reason = NOT_FOUND
+        elif numbers_in(duty.summary) - numbers_in(duty.quote):
+            reason = "A number in this summary does not appear in the quoted text."
+        checked.append(
+            Obligation(
+                side=duty.side,
+                summary=duty.summary,
+                quote=duty.quote,
+                review_reason=reason,
+                **_place(found),
+            )
+        )
+    return checked
 
 
 def check(claims: list[ai.Claim], pages: list[str]) -> list[Term]:
@@ -26,7 +59,7 @@ def check(claims: list[ai.Claim], pages: list[str]) -> list[Term]:
         seen.add(value)
         found = locate(claim.quote, pages, claim.page)
         if found is None:
-            reason = "The quoted text was not found in the contract."
+            reason = NOT_FOUND
         else:
             reason = problem_with(
                 kind.kind,
@@ -45,10 +78,8 @@ def check(claims: list[ai.Claim], pages: list[str]) -> list[Term]:
                 date_value=claim.date if kind.kind == "date" else None,
                 currency=claim.currency if kind.kind == "money" else None,
                 quote=claim.quote,
-                page=found.page if found else None,
-                start=found.start if found else None,
-                end=found.end if found else None,
                 review_reason=reason,
+                **_place(found),
             )
         )
     for key, kind in TERMS.items():
@@ -62,25 +93,21 @@ def check(claims: list[ai.Claim], pages: list[str]) -> list[Term]:
     return sorted(terms, key=lambda term: order.index(term.key))
 
 
-def _claims(db: Session, document: Document, pages: list[str]) -> tuple[str, list[ai.Claim]]:
+def _answer(db: Session, document: Document, pages: list[str]) -> tuple[str, ai.Answer]:
     """Use a saved AI answer for the same file if there is one, so quota is not wasted."""
     key = f"{ai.PROMPT_VERSION}:{document.sha256}"
     if saved := db.get(SavedReading, key):
-        return saved.reader, [ai.Claim.model_validate(item) for item in saved.claims]
+        return saved.reader, ai.Answer.model_validate(saved.answer)
     try:
-        reader, claims = ai.read(pages)
+        reader, answer = ai.read(pages)
     except ai.AiUnavailable:
-        return "basic", [ai.Claim.model_validate(item) for item in basic_reader.read(pages)]
-    db.add(
-        SavedReading(
-            key=key, reader=reader, claims=[claim.model_dump(mode="json") for claim in claims]
-        )
-    )
+        return "basic", ai.Answer.model_validate(basic_reader.read(pages))
+    db.add(SavedReading(key=key, reader=reader, answer=answer.model_dump(mode="json")))
     try:
         db.commit()
     except IntegrityError:  # another request saved the same file first
         db.rollback()
-    return reader, claims
+    return reader, answer
 
 
 def read_document(db: Session, document: Document) -> None:
@@ -90,12 +117,14 @@ def read_document(db: Session, document: Document) -> None:
     pages = [page.text for page in document.pages]
     # The AI call can take many seconds, so the transaction is closed while it runs.
     db.commit()
-    reader, claims = _claims(db, document, pages)
-    terms = check(claims, pages)
+    reader, answer = _answer(db, document, pages)
+    terms = check(answer.terms, pages)
+    duties = check_duties(answer.obligations, pages)
     if document.kind == "pdf":
-        boxes = quote_boxes(document.content, [(t.page, t.quote) for t in terms if t.page])
-        for term, box in zip((t for t in terms if t.page), boxes, strict=True):
-            term.boxes = box
+        placed = [item for item in (*terms, *duties) if item.page]
+        boxes = quote_boxes(document.content, [(item.page, item.quote) for item in placed])
+        for item, box in zip(placed, boxes, strict=True):
+            item.boxes = box
 
     locked = db.scalar(
         select(Document)
@@ -110,6 +139,7 @@ def read_document(db: Session, document: Document) -> None:
         db.rollback()
         return
     locked.terms = terms
+    locked.obligations = duties
     locked.read_by = reader
     locked.read_at = datetime.now(UTC)
     record(
@@ -119,6 +149,7 @@ def read_document(db: Session, document: Document) -> None:
         locked,
         reader=reader,
         terms=len(terms),
-        to_review=sum(1 for term in terms if term.review_reason),
+        obligations=len(duties),
+        to_review=sum(1 for item in (*terms, *duties) if item.review_reason),
     )
     db.commit()

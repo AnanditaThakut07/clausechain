@@ -7,7 +7,7 @@ const GROUPS: { role: Role; title: string; empty: string }[] = [
   { role: "customer", title: "You promise customers", empty: "No customer contracts yet." },
 ];
 
-export function Contracts() {
+export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: string }) {
   const [contracts, setContracts] = useState<Contract[]>();
   const [selected, setSelected] = useState<string>();
   const [error, setError] = useState("");
@@ -19,7 +19,7 @@ export function Contracts() {
     api.list().then(
       (items) => {
         setContracts(items);
-        setSelected(items[0]?.id);
+        setSelected(items.find((item) => item.id === openId)?.id ?? items[0]?.id);
       },
       (reason: Error) => setError(reason.message),
     );
@@ -122,6 +122,7 @@ export function Contracts() {
           {active && <Viewer
               key={`${active.id} ${active.read_by}`}
               contract={active}
+              openTerm={active.id === openId ? openTerm : undefined}
               failed={failed.includes(active.id)}
               onRead={async () => {
                 const detail = await api.readTerms(active.id);

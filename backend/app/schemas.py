@@ -1,6 +1,6 @@
 """Shapes returned by the API."""
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
@@ -27,11 +27,9 @@ class DocumentOut(BaseModel):
     read_by: Literal["gemini", "groq", "basic"] | None
 
 
-class TermOut(BaseModel):
+class SourceOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     id: int
-    key: str
-    label: str
-    value: str
     quote: str
     page: int | None
     start: int | None
@@ -40,10 +38,38 @@ class TermOut(BaseModel):
     review_reason: str | None
 
 
+class TermOut(SourceOut):
+    key: str
+    label: str
+    value: str
+
+
+class ObligationOut(SourceOut):
+    who: Literal["us", "them", "both"]
+    summary: str
+
+
 class DocumentDetail(DocumentOut):
     pages: list[PageOut]
     terms: list[TermOut]
+    obligations: list[ObligationOut]
     not_found: list[str]
+
+
+class TimelineEvent(BaseModel):
+    document_id: str
+    kind: Literal["start", "notice", "end", "renewal"]
+    date: date
+    title: str
+    why: str
+    term: str  # key of the term that proves this date
+    quote: str
+    page: int
+
+
+class TimelineOut(BaseModel):
+    today: date
+    events: list[TimelineEvent]
 
 
 class AuditOut(BaseModel):

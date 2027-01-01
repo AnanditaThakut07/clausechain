@@ -12,11 +12,9 @@ export interface Contract {
   read_by: "gemini" | "groq" | "basic" | null;
 }
 
-export interface Term {
+/** Something found in a contract, with the words that prove it. */
+export interface Source {
   id: number;
-  key: string;
-  label: string;
-  value: string;
   quote: string;
   page: number | null;
   /** Position of the quote in the page text. */
@@ -24,20 +22,48 @@ export interface Term {
   end: number | null;
   /** Areas to highlight: [left, top, width, height] as fractions of the page. */
   boxes: [number, number, number, number][];
-  /** Why a person should check this term, or null when the quote proves it. */
+  /** Why a person should check this, or null when the quote proves it. */
   review_reason: string | null;
+}
+
+export interface Term extends Source {
+  key: string;
+  label: string;
+  value: string;
+}
+
+export interface Obligation extends Source {
+  who: "us" | "them" | "both";
+  summary: string;
+}
+
+export interface TimelineEvent {
+  document_id: string;
+  kind: "start" | "notice" | "end" | "renewal";
+  date: string;
+  title: string;
+  why: string;
+  term: string;
+  quote: string;
+  page: number;
+}
+
+export interface Timeline {
+  today: string;
+  events: TimelineEvent[];
 }
 
 export interface ContractDetail extends Contract {
   pages: { number: number; text: string }[];
   terms: Term[];
+  obligations: Obligation[];
   not_found: string[];
 }
 
 export interface AuditEvent {
   id: number;
   action: string;
-  detail: { counterparty?: string; filename?: string; pages?: number; reader?: string; terms?: number; to_review?: number };
+  detail: { counterparty?: string; filename?: string; pages?: number; reader?: string; terms?: number; obligations?: number; to_review?: number };
   created_at: string;
 }
 
@@ -76,6 +102,7 @@ export const api = {
   readTerms: (id: string) => request<ContractDetail>(`/documents/${id}/read`, { method: "POST" }),
   remove: (id: string) => request<void>(`/documents/${id}`, { method: "DELETE" }),
   samples: () => request<Contract[]>("/samples", { method: "POST" }),
+  timeline: () => request<Timeline>("/timeline"),
   audit: () => request<AuditEvent[]>("/audit"),
   upload: (file: File, role: Role, counterparty: string) => {
     const body = new FormData();

@@ -13,7 +13,7 @@ const READERS: Record<string, string> = { gemini: "Gemini", groq: "Groq", basic:
 
 function details({ action, detail }: AuditEvent): string {
   if (action !== "contract_read") return "";
-  return `${READERS[detail.reader ?? ""]}: ${detail.terms} terms, ${detail.to_review} to check`;
+  return `${READERS[detail.reader ?? ""]}: ${detail.terms} terms, ${detail.obligations} obligations, ${detail.to_review} to check`;
 }
 
 export function Audit() {

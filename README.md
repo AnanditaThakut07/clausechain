@@ -13,9 +13,11 @@ Agentic AI Hackathon 2027, Problem Statement 4.
 - Click a term to see the exact words behind it highlighted in the original contract
 - Send anything unproven to a person, with the reason
 - List the terms a contract does not mention
+- List what you must do and what the other company must do
+- See every start, notice deadline, renewal and end date on one timeline
 - Keep a history of every contract added, read or deleted
 
-Obligations, renewals and the checks across contracts come next.
+Alerts, a review queue and the checks across contracts come next.
 
 ## How a term is checked
 

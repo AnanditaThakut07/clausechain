@@ -20,10 +20,14 @@ class Settings:
     max_pages: int = int(os.getenv("MAX_PAGES", "80"))
     max_documents: int = int(os.getenv("MAX_DOCUMENTS", "30"))
     gemini_api_key: str = field(default=os.getenv("GEMINI_API_KEY", ""), repr=False)
-    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
+    # Tried in order. In tests on the samples these were the fast and accurate ones.
+    gemini_models: tuple[str, ...] = tuple(
+        os.getenv("GEMINI_MODELS", "gemini-3.1-flash-lite,gemini-3.5-flash-lite").split(",")
+    )
     groq_api_key: str = field(default=os.getenv("GROQ_API_KEY", ""), repr=False)
     groq_model: str = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
-    ai_timeout: float = float(os.getenv("AI_TIMEOUT_SECONDS", "60"))
+    ai_timeout: float = float(os.getenv("AI_TIMEOUT_SECONDS", "25"))
+    ai_retry_wait: float = 2.0
 
 
 settings = Settings()

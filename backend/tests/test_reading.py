@@ -33,6 +33,7 @@ def services(monkeypatch):
         gemini = 500
         groq = 500
         calls: list[str] = []
+        obligations: list[dict] = []
 
     fake = Services()
     fake.calls = []
@@ -44,7 +45,11 @@ def services(monkeypatch):
         request = httpx.Request("POST", url)
         if isinstance(answer, int):
             return httpx.Response(answer, request=request)
-        raw = answer if isinstance(answer, str) else json.dumps({"terms": answer})
+        raw = (
+            answer
+            if isinstance(answer, str)
+            else json.dumps({"terms": answer, "obligations": fake.obligations})
+        )
         body = (
             {"candidates": [{"content": {"parts": [{"text": raw}]}}]}
             if name == "gemini"
@@ -53,7 +58,9 @@ def services(monkeypatch):
         return httpx.Response(200, json=body, request=request)
 
     monkeypatch.setattr(ai.httpx, "post", post)
-    monkeypatch.setattr(ai, "settings", replace(settings, gemini_api_key="x", groq_api_key="y"))
+    monkeypatch.setattr(
+        ai, "settings", replace(settings, gemini_api_key="x", groq_api_key="y", ai_retry_wait=0)
+    )
     return fake
 
 
@@ -152,10 +159,10 @@ def test_conflicting_values_go_to_a_person(client, base, nimbus, services):
 def test_groq_is_used_when_gemini_fails(client, base, nimbus, services):
     services.gemini, services.groq = 429, [GOOD]
     assert read(client, base, nimbus)["read_by"] == "groq"
-    assert services.calls == ["gemini", "groq"]
+    assert services.calls == ["gemini", "gemini", "groq"]  # both Gemini models, then Groq
 
 
-@pytest.mark.parametrize("bad", [503, "not json", "[]", '{"terms": 5}', []])
+@pytest.mark.parametrize("bad", [503, "not json", "[]", '{"terms": 5, "obligations": []}', []])
 def test_basic_reading_when_ai_is_unusable_then_ai_replaces_it(client, base, nimbus, services, bad):
     services.gemini = services.groq = bad
     assert read(client, base, nimbus)["read_by"] == "basic"
@@ -189,3 +196,35 @@ def test_reading_is_recorded_and_private(client, base, nimbus):
     assert event["detail"]["reader"] == "basic"
     other = base[:-1] + ("0" if base[-1] != "0" else "1")
     assert client.post(f"{other}/documents/{nimbus['id']}/read").status_code == 404
+
+
+def test_obligations_are_sorted_by_who_must_act(client, base):
+    found = {}
+    for item in client.post(base + "/samples").json():
+        for duty in read(client, base, item)["obligations"]:
+            assert duty["review_reason"] is None
+            assert duty["boxes"]
+            found.setdefault(item["counterparty"], {}).setdefault(duty["who"], []).append(
+                duty["summary"]
+            )
+    # You pay your vendor, and you host for your customer.
+    assert any("pay each invoice" in text for text in found["Nimbus Hosting"]["us"])
+    assert any("99.5%" in text for text in found["Nimbus Hosting"]["them"])
+    assert any("99.9%" in text for text in found["Meridian Retail"]["us"])
+    assert any("60 days" in text for text in found["Meridian Retail"]["them"])
+
+
+def test_obligation_with_a_changed_number_goes_to_a_person(client, base, nimbus, services):
+    services.gemini = [GOOD]
+    duty = {"side": "supplier", "summary": "Keep servers up 99.5%", "page": 1}
+    duty["quote"] = GOOD["quote"]
+    services.obligations = [duty, duty | {"summary": "Keep servers up 99.9%"}, {"side": "nobody"}]
+    good, bad = read(client, base, nimbus)["obligations"]
+    assert (good["who"], good["review_reason"]) == ("them", None)
+    assert "number in this summary" in bad["review_reason"]
+
+
+def test_busy_model_is_asked_twice_but_a_used_up_quota_is_not(client, base, nimbus, services):
+    services.gemini, services.groq = 503, [GOOD]
+    assert read(client, base, nimbus)["read_by"] == "groq"
+    assert services.calls == ["gemini"] * 4 + ["groq"]

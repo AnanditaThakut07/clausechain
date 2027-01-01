@@ -37,8 +37,23 @@ def _sentences(text: str) -> list[str]:
     return re.split(r"(?<=[.;]) (?=[A-Z])| (?=\d+\.\d+ [A-Z])", flat)
 
 
-def read(pages: list[str]) -> list[dict]:
+_SIDES = {
+    "supplier": "Provider|Supplier|Vendor|Service Provider",
+    "buyer": "Customer|Client|Subscriber",
+    "both": "Each party|Either party|Both parties",
+}
+
+
+def _duty(quote: str) -> dict | None:
+    for side, names in _SIDES.items():
+        if re.match(rf"(?:The )?(?:{names}) (?:shall|must|agrees to|may not)\b", quote):
+            return {"side": side, "summary": quote}
+    return None
+
+
+def read(pages: list[str]) -> dict:
     found: list[dict] = []
+    duties: list[dict] = []
     done: set[str] = set()
     for number, text in enumerate(pages, 1):
         for sentence in _sentences(text):
@@ -52,6 +67,8 @@ def read(pages: list[str]) -> list[dict]:
                     {"key": "party", "text": name, "quote": quote, "page": number}
                     for name in names.groups()
                 ]
+            if duty := _duty(quote):
+                duties.append({**duty, "quote": quote, "page": number})
             for key, pattern in PATTERNS.items():
                 if key in done or not (match := re.search(pattern, quote)):
                     continue
@@ -65,4 +82,4 @@ def read(pages: list[str]) -> list[dict]:
                         item["currency"] = "INR"
                 done.add(key)
                 found.append(item)
-    return found
+    return {"terms": found, "obligations": duties}

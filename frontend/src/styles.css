@@ -76,6 +76,12 @@ button.primary:hover { background: #2a3a49; }
 .term > button > strong { text-align: right; font-variant-numeric: tabular-nums; }
 .term:hover, .term.open { background: #f5f8fa; }
 .term > button { background: none; }
+.term .sentence { color: var(--ink); flex: 1; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--sheet); overflow: hidden; }
+.tabs button { border: 0; border-radius: 0; background: none; }
+.tabs button:focus-visible { outline-offset: -3px; }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; font-weight: 600; }
+.terms .tabs + h3 { margin-top: 0; }
 .proof { padding: 0 0.85rem 0.85rem; display: grid; gap: 0.5rem; font-size: 0.925rem; }
 .proof blockquote { margin: 0; padding: 0.5rem 0.7rem; background: var(--mark); border-radius: 4px; }
 .reason { color: #8f1a20; font-weight: 600; }
@@ -93,6 +99,35 @@ span.mark { position: absolute; background: var(--mark-strong); mix-blend-mode: 
 mark.mark { background: var(--mark); color: inherit; }
 @keyframes swipe { from { scale: 0 1; } }
 .sheet.text { padding: clamp(1.25rem, 5vw, 4rem); white-space: pre-wrap; }
+
+a { color: inherit; text-underline-offset: 3px; }
+.urgent { color: var(--thread); }
+.focus { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.5rem 2rem; min-height: 7.5rem; margin-top: 1rem; }
+.focus .count { font: 700 clamp(2.25rem, 5vw, 3.5rem)/1 "Bricolage Grotesque Variable", system-ui, sans-serif; letter-spacing: -0.02em; }
+.focus h2 { font-size: 1.35rem; margin-bottom: 0.3rem; }
+.chart-wrap { overflow-x: auto; margin-top: 1rem; background: var(--sheet); border-radius: 8px; }
+.chart { --label: 10rem; position: relative; min-width: 56rem; padding: 0.9rem 2rem 1rem 1.25rem; }
+.axis { position: relative; height: 2.6rem; margin-left: var(--label); font-size: 0.8rem; color: var(--muted); }
+.axis span { position: absolute; top: 0; white-space: nowrap; }
+.axis b { color: var(--ink); }
+.today { position: absolute; z-index: 1; top: 1.5rem; height: 100vh; border-left: 2px dashed var(--ink); pointer-events: none; }
+.today em { position: absolute; top: -0.25rem; left: 0.35rem; font-style: normal; font-weight: 600; color: var(--ink); background: var(--sheet); }
+.chart { overflow: clip; }
+.lane strong { position: sticky; left: 0; z-index: 3; height: 100%; display: flex; align-items: center; background: var(--sheet); }
+.lane { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); align-items: center; height: 4rem; border-top: 1px solid #e3e9ec; }
+.track { position: relative; height: 100%; }
+.bar { position: absolute; top: 50%; left: var(--from); right: calc(100% - var(--to)); height: 4px; translate: 0 -50%; border-radius: 2px; background: #a9b8c3; transform-origin: left; animation: swipe 0.6s ease-out backwards; }
+.knot { position: absolute; z-index: 2; top: 50%; translate: -50% -50%; width: 2.75rem; height: 2.75rem; min-height: 0; padding: 0; border: 0; background: none; }
+.knot::before { content: ""; box-sizing: border-box; position: absolute; inset: 0; margin: auto; width: 1.15rem; height: 1.15rem; border: 3px solid var(--ink); border-radius: 50%; background: var(--sheet); }
+.knot.notice::before { border-color: var(--thread); background: var(--thread); }
+.knot[aria-pressed="true"]::before { box-shadow: 0 0 0 3px var(--sheet), 0 0 0 6px var(--mark-strong); }
+.knot span { position: absolute; left: 50%; top: -0.5rem; translate: -50% 0; font-size: 0.8rem; white-space: nowrap; }
+.knot.notice span { color: var(--thread); font-weight: 600; }
+.list-title { margin: 1.5rem 0 0.6rem; }
+.upcoming { list-style: none; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.upcoming button { width: 100%; display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto; gap: 0.25rem 1rem; align-items: center; padding: 0.6rem 1rem; border: 0; border-radius: 0; text-align: left; }
+.upcoming button:focus-visible { outline-offset: -3px; }
+.upcoming button[aria-pressed="true"] { background: var(--mark); }
 
 .table-wrap { overflow-x: auto; margin-top: 1.25rem; }
 table { width: 100%; border-collapse: collapse; background: var(--sheet); }
@@ -122,6 +157,10 @@ dialog .choice { display: flex; align-items: center; gap: 0.5rem; min-height: 2.
   .terms { overflow: visible; }
   .sheets { max-height: 85dvh; padding: 0.6rem; }
   .thread { display: none; }
+  .focus { grid-template-columns: minmax(0, 1fr); }
+  .upcoming button { grid-template-columns: minmax(0, 1fr) auto; }
+  .upcoming strong { grid-row: 2; grid-column: 1 / -1; }
+  .chart { --label: 7.5rem; }
   .jump { display: block; justify-self: start; }
 }
 

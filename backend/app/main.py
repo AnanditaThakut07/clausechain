@@ -12,11 +12,21 @@ from sqlalchemy.orm import Session, selectinload
 from .config import settings
 from .db import Base, engine, get_db
 from .documents import DuplicateDocument, add_document, load_samples, record
-from .models import AuditEvent, Document
+from .models import AuditEvent, Document, Obligation, Term
 from .parsing import UnreadableFile, render_page
 from .reading import read_document as read_terms
-from .schemas import AuditOut, DocumentDetail, DocumentOut, Role, TermOut
+from .schemas import (
+    AuditOut,
+    DocumentDetail,
+    DocumentOut,
+    ObligationOut,
+    Role,
+    SourceOut,
+    TermOut,
+    TimelineOut,
+)
 from .terms import TERMS, display
+from .timeline import events_for, today_in_india
 
 
 @asynccontextmanager
@@ -37,10 +47,22 @@ def to_out(document: Document) -> DocumentOut:
     return DocumentOut(**fields, page_count=len(document.pages))
 
 
+def source(item: Term | Obligation) -> dict:
+    return SourceOut.model_validate(item).model_dump()
+
+
+def who(document: Document, side: str) -> str:
+    """Your company buys from vendors and supplies customers."""
+    if side == "both":
+        return "both"
+    ours = "buyer" if document.role == "vendor" else "supplier"
+    return "us" if side == ours else "them"
+
+
 def to_detail(document: Document) -> DocumentDetail:
     terms = [
         TermOut(
-            id=term.id,
+            **source(term),
             key=term.key,
             label=TERMS[term.key].label,
             value=display(
@@ -50,23 +72,20 @@ def to_detail(document: Document) -> DocumentDetail:
                 date_value=term.date_value,
                 currency=term.currency,
             ),
-            quote=term.quote,
-            page=term.page,
-            start=term.start,
-            end=term.end,
-            boxes=term.boxes,
-            review_reason=term.review_reason,
         )
         for term in document.terms
     ]
     found = {term.key for term in document.terms}
+    missing = [term.label for key, term in TERMS.items() if key not in found]
     return DocumentDetail(
         **to_out(document).model_dump(),
         pages=document.pages,
         terms=terms,
-        not_found=[t.label for key, t in TERMS.items() if key not in found]
-        if document.read_by
-        else [],
+        obligations=[
+            ObligationOut(**source(duty), who=who(document, duty.side), summary=duty.summary)
+            for duty in document.obligations
+        ],
+        not_found=missing if document.read_by else [],
     )
 
 
@@ -170,6 +189,18 @@ def delete_document(workspace: UUID, document_id: UUID, db: Db) -> None:
     record(db, str(workspace), "contract_deleted", document)
     db.delete(document)
     db.commit()
+
+
+@app.get(BASE + "/timeline")
+def timeline(workspace: UUID, db: Db) -> TimelineOut:
+    today = today_in_india()
+    documents = db.scalars(
+        select(Document)
+        .where(Document.workspace_id == str(workspace))
+        .options(selectinload(Document.terms))
+    )
+    events = [event for document in documents for event in events_for(document, today)]
+    return TimelineOut(today=today, events=sorted(events, key=lambda event: event.date))
 
 
 @app.get(BASE + "/audit")
