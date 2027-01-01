@@ -1,0 +1,6 @@
+line-length = 100
+[lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[lint.per-file-ignores]
+"samples/*" = ["E501"]  # contract wording reads better unbroken

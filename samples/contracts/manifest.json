@@ -1,0 +1,27 @@
+[
+  {
+    "filename": "nimbus-hosting-agreement.pdf",
+    "role": "vendor",
+    "counterparty": "Nimbus Hosting"
+  },
+  {
+    "filename": "orbit-helpdesk-subscription.pdf",
+    "role": "vendor",
+    "counterparty": "Orbit Helpdesk"
+  },
+  {
+    "filename": "meridian-retail-draft.pdf",
+    "role": "customer",
+    "counterparty": "Meridian Retail"
+  },
+  {
+    "filename": "kavya-foods-agreement.pdf",
+    "role": "customer",
+    "counterparty": "Kavya Foods"
+  },
+  {
+    "filename": "lumen-clinics-agreement.pdf",
+    "role": "customer",
+    "counterparty": "Lumen Clinics"
+  }
+]
