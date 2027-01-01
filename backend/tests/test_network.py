@@ -43,7 +43,7 @@ def test_map_has_every_contract_and_only_confirmed_links(client, base, contracts
     meridian = next(i for i in after["links"] if i["customer_id"] == contracts["Meridian Retail"])
     assert len(meridian["gaps"]) == 5
     assert client.put(base + "/map/links", json={"links": []}).json()["links"] == []
-    event = client.get(base + "/audit").json()[1]
+    event = client.get(base + "/audit").json()["events"][1]
     assert (event["action"], event["detail"]["connections"]) == ("connections_confirmed", 3)
 
 

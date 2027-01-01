@@ -64,7 +64,7 @@ export function Timeline() {
           {selected && <Focus event={selected} today={data.today} onChoose={choose} />}
           <Chart data={data} contracts={contracts} selected={selected} onSelect={setSelected} />
           <p className="legend">
-            <span className="dot-red">Last day to say no</span>
+            <span className="dot-red">Last day to act</span>
             <span className="dot-white">Starts, ends or renews</span>
             <a href={api.calendarUrl} download>Add these dates to my calendar</a>
           </p>
@@ -91,7 +91,7 @@ function Focus({ event, today, onChoose }: FocusProps) {
   const days = Math.round((at(event.date) - at(today)) / DAY);
   return (
     <div className="focus" aria-live="polite">
-      <p className={event.kind === "notice" && days >= 0 && !event.choice ? "count urgent" : "count"}>
+      <p className={(event.kind === "notice" || event.kind === "claim") && days >= 0 && !event.choice ? "count urgent" : "count"}>
         {days >= 0 ? wait(days) : `${-days} days ago`}
       </p>
       <div>
@@ -100,6 +100,7 @@ function Focus({ event, today, onChoose }: FocusProps) {
         <p>
           <a href={`#/contracts/${event.document_id}/${event.term}`}>See the words in the contract</a>
         </p>
+        {event.claim_id && <div className="actions decide"><a className="button primary" href={`#/claim/${event.document_id}/${event.claim_id}`}>Open the claim</a></div>}
         {event.kind === "notice" && days >= 0 && (
           <div className="actions decide">
             {event.choice ? (
@@ -184,7 +185,7 @@ function Chart({ data, contracts, selected, onSelect }: ChartProps) {
                   .filter((event) => at(event.date) >= first && at(event.date) < last)
                   .map((event) => (
                     <button
-                      key={event.kind}
+                      key={`${event.kind} ${event.claim_id}`}
                       className={`knot ${event.kind}`}
                       style={{ left: place(at(event.date)) }}
                       aria-pressed={event === selected}
@@ -210,10 +211,10 @@ function Upcoming({ data, selected, onSelect }: Omit<ChartProps, "contracts">) {
     <div className="dates">
       <ul className="upcoming">
         {coming.map((event) => (
-          <li key={`${event.document_id} ${event.kind}`}>
+          <li key={`${event.document_id} ${event.kind} ${event.claim_id}`}>
             <button aria-pressed={event === selected} onClick={() => onSelect(event)}>
               <span className="when">{full(at(event.date))}</span>
-              <strong className={event.kind === "notice" && !event.choice ? "urgent" : undefined}>
+              <strong className={(event.kind === "notice" || event.kind === "claim") && !event.choice ? "urgent" : undefined}>
                 {event.title}
               </strong>
               <span className="muted">

@@ -191,7 +191,7 @@ def test_same_file_is_only_sent_to_ai_once(client, base, nimbus, services):
 
 def test_reading_is_recorded_and_private(client, base, nimbus):
     read(client, base, nimbus)
-    event = client.get(base + "/audit").json()[0]
+    event = client.get(base + "/audit").json()["events"][0]
     assert event["action"] == "contract_read"
     assert event["detail"]["reader"] == "basic"
     other = base[:-1] + ("0" if base[-1] != "0" else "1")

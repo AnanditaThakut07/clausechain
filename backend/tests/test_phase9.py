@@ -109,7 +109,7 @@ def test_accepting_a_version_replaces_the_contract_everywhere(client, base, ids)
     links = client.get(base + "/map").json()["links"]
     assert len(next(item for item in links if item["customer_id"] == meridian)["gaps"]) == 3
     assert client.get(f"{base}/checks/{check['id']}/fixes").status_code == 200
-    actions = [event["action"] for event in client.get(base + "/audit").json()]
+    actions = [event["action"] for event in client.get(base + "/audit").json()["events"]]
     assert "version_accepted" in actions and "version_compared" in actions
 
 

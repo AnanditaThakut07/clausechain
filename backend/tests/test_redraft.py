@@ -99,7 +99,7 @@ def test_from_draft_to_agreed(client, base, url, contracts):  # noqa: F811
     assert [f["state"] for f in sent["fixes"]].count("sent") == 2
     change(client, url, one(client, url), state="agreed")
     assert one(client, url)["state"] == "agreed"
-    event = client.get(base + "/audit").json()[0]
+    event = client.get(base + "/audit").json()["events"][0]
     assert (event["action"], event["detail"]["decision"]) == ("fix_changed", "agreed")
     # Writing again leaves finished work alone.
     client.post(url + "/fixes")

@@ -182,6 +182,9 @@ export function Network() {
                 </div>
               )}
               <p key={`${vendorName} ${step.after_minutes} ${!!minutes}`} className={step.broken.length ? "hit" : undefined} aria-live="polite">{news()}</p>
+              {outage.promise_minutes !== null && (
+                <a className="really" href={`#/claim/${outage.vendor_id}`}>Did this really happen? <b>Claim your money back</b></a>
+              )}
             </div>
           )}
           <div className="stage-wrap">

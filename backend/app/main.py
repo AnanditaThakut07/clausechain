@@ -21,13 +21,15 @@ from fastapi import (
 from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session, selectinload, sessionmaker
 
-from . import agent, ai, network, questions, redraft, review, versions
+from . import agent, ai, approvals, claims, network, questions, redraft, review, versions
+from . import audit as history
 from .compare import money
 from .config import settings
 from .db import engine, get_db, prepare
 from .documents import DuplicateDocument, add_document, load_samples, record
 from .models import (
     AuditEvent,
+    Claim,
     Document,
     Fix,
     Obligation,
@@ -42,8 +44,12 @@ from .reading import read_document as read_terms
 from .reading import source_at
 from .schemas import (
     AnswerOut,
+    Approval,
+    AuditLog,
     AuditOut,
     ChoiceIn,
+    ClaimChange,
+    ClaimOut,
     Decision,
     DocumentDetail,
     DocumentOut,
@@ -53,7 +59,10 @@ from .schemas import (
     Gist,
     LinksIn,
     MapOut,
+    NoticeIn,
+    NoticeOut,
     ObligationOut,
+    OutageIn,
     Question,
     ReviewItem,
     Role,
@@ -375,6 +384,7 @@ def all_events(db: Session, workspace: UUID) -> TimelineOut:
         .options(selectinload(Document.terms), selectinload(Document.renewal_choices))
     )
     events = [event for document in documents for event in events_for(document, today)]
+    events += claims.deadlines(db, str(workspace), today)
     return TimelineOut(today=today, events=sorted(events, key=lambda event: event.date))
 
 
@@ -483,6 +493,7 @@ def summary(workspace: UUID, db: Db) -> Summary:
 
     return Summary(
         to_check=len(review.queue(db, str(workspace))),
+        waiting=len(approvals.waiting(db, str(workspace))),
         alerts=sum(event.alert for event in all_events(db, workspace).events),
         recorded=db.scalar(
             select(func.count())
@@ -582,10 +593,73 @@ def letter_sent(workspace: UUID, check_id: UUID, document_id: UUID, db: Db) -> F
 
 
 @app.get(BASE + "/audit")
-def audit(workspace: UUID, db: Db) -> list[AuditOut]:
-    return db.scalars(
-        select(AuditEvent)
-        .where(AuditEvent.workspace_id == str(workspace))
-        .order_by(AuditEvent.id.desc())
-        .limit(200)
-    ).all()
+def audit_log(workspace: UUID, db: Db) -> AuditLog:
+    events = history.history(db, str(workspace))
+    fields = ("id", "document_id", "action", "detail", "created_at")
+    shown = [
+        AuditOut(who=history.who(event), **{name: getattr(event, name) for name in fields})
+        for event in events[:-501:-1]
+    ]
+    return AuditLog(
+        events=shown,
+        sealed=sum(event.seal is not None for event in events),
+        broken=history.broken(events),
+    )
+
+
+@app.get(BASE + "/audit.csv")
+def audit_file(workspace: UUID, db: Db) -> Response:
+    return Response(
+        history.as_csv(history.history(db, str(workspace))),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="clausechain-audit-log.csv"'},
+    )
+
+
+@app.get(BASE + "/approvals")
+def list_approvals(workspace: UUID, db: Db) -> list[Approval]:
+    return approvals.waiting(db, str(workspace))
+
+
+def find_claim(db: Session, workspace: UUID, claim_id: UUID) -> Claim:
+    claim = db.get(Claim, str(claim_id))
+    if claim is None or db.get(Document, claim.vendor_id).workspace_id != str(workspace):
+        raise HTTPException(404, "This claim was not found in your workspace.")
+    return claim
+
+
+@app.get(BASE + "/claims")
+def list_claims(workspace: UUID, db: Db) -> list[ClaimOut]:
+    return [claims.show_claim(db, claim) for claim in claims.mine(db, str(workspace))]
+
+
+@app.post(BASE + "/documents/{document_id}/notice")
+def read_notice(workspace: UUID, document_id: UUID, body: NoticeIn, db: Db) -> NoticeOut:
+    try:
+        return claims.read_notice(db, find(db, workspace, document_id), body.text)
+    except ai.AiUnavailable as error:
+        raise HTTPException(503, "The AI is busy right now. Enter the times below.") from error
+
+
+@app.post(BASE + "/documents/{document_id}/claims", status_code=201)
+def add_claim(workspace: UUID, document_id: UUID, body: OutageIn, db: Db) -> ClaimOut:
+    try:
+        claim = claims.add(db, find(db, workspace, document_id), body.start, body.end)
+    except claims.CannotClaim as error:
+        raise HTTPException(422, str(error)) from error
+    return claims.show_claim(db, claim)
+
+
+@app.patch(BASE + "/claims/{claim_id}")
+def change_claim(workspace: UUID, claim_id: UUID, body: ClaimChange, db: Db) -> ClaimOut:
+    claim = find_claim(db, workspace, claim_id)
+    try:
+        claims.change(db, claim, body=body.body, state=body.state)
+    except claims.CannotClaim as error:
+        raise HTTPException(422, str(error)) from error
+    return claims.show_claim(db, claim)
+
+
+@app.delete(BASE + "/claims/{claim_id}", status_code=204)
+def drop_claim(workspace: UUID, claim_id: UUID, db: Db) -> None:
+    claims.drop(db, find_claim(db, workspace, claim_id))

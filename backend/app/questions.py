@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
-from . import ai
+from . import ai, claims
 from .compare import CHECKS, compare, money, monthly_fee, proven
 from .documents import record
 from .models import Document, SupportLink
@@ -87,8 +87,10 @@ class NothingToAsk(ValueError):
 def _facts(db: Session, documents: list[Document]) -> dict[str, Fact]:
     today = today_in_india()
     found = [Fact(f"Today is {show(today)}.", [])]
+    claimed = claims.deadlines(db, documents[0].workspace_id, today)
     for document in documents:
-        for event in events_for(document, today):
+        mine = [event for event in claimed if event.document_id == document.id]
+        for event in [*events_for(document, today), *mine]:
             if event.date >= today:
                 days = (event.date - today).days
                 found.append(

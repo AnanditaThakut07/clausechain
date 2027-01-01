@@ -14,7 +14,7 @@ def test_steps_are_ticked_by_what_the_user_has_done(client, base):
     assert (summary["contracts"], summary["unread"]) == (5, 5) and done() == []
 
     recorded = summary["recorded"]
-    assert recorded == len(client.get(base + "/audit").json()) > 0
+    assert recorded == len(client.get(base + "/audit").json()["events"]) > 0
     client.post(f"{base}/documents/{found['Nimbus Hosting']}/read")
     assert client.get(base + "/summary").json()["recorded"] == recorded + 1
     assert done() == []  # one side of a promise is not enough

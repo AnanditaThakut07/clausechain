@@ -139,7 +139,7 @@ class AnswerOut(BaseModel):
 
 class TimelineEvent(BaseModel):
     document_id: str
-    kind: Literal["start", "notice", "end", "renewal"]
+    kind: Literal["start", "notice", "end", "renewal", "claim"]
     date: date
     title: str
     why: str
@@ -148,6 +148,7 @@ class TimelineEvent(BaseModel):
     page: int | None
     choice: Literal["renew", "notice_sent"] | None = None
     alert: bool = False
+    claim_id: str | None = None
 
 
 class TimelineOut(BaseModel):
@@ -183,6 +184,7 @@ class ChoiceIn(BaseModel):
 
 class Summary(BaseModel):
     to_check: int
+    waiting: int  # ready, and waiting for a yes
     alerts: int
     recorded: int  # entries in the audit log
     contracts: int
@@ -349,10 +351,90 @@ class LinksIn(BaseModel):
     links: list[LinkIn] = Field(max_length=400)
 
 
+class Approval(BaseModel):
+    """Something that is ready and waits for the user's yes."""
+
+    kind: Literal["wording", "email", "version", "claim"]
+    title: str
+    company: str
+    ask: str
+    button: str
+    link: str
+
+
+class OutageIn(BaseModel):
+    start: datetime
+    end: datetime
+
+
+class NoticeIn(BaseModel):
+    text: str = Field(min_length=10, max_length=8000)
+
+
+class NoticeOut(BaseModel):
+    start: datetime | None
+    end: datetime | None
+    quote: str | None
+    problem: str | None
+
+
+class ClaimPromise(BaseModel):
+    """A promise to a customer in the same month."""
+
+    document_id: str
+    company: str
+    broken: bool
+    allowed_minutes: float
+    owed: str | None
+
+
+class ClaimSource(Proof):
+    term: str
+
+
+class OutageSpan(OutageIn):
+    text: str
+
+
+class ClaimOut(BaseModel):
+    id: str
+    vendor_id: str
+    company: str
+    month: str
+    outages: list[OutageSpan]
+    status: Literal["owed", "kept", "late", "unclear"]
+    minutes: float
+    down: str
+    allowed_minutes: float | None
+    allowed: str | None
+    uptime: str
+    promised: str | None
+    amount: str | None
+    last_day: date | None
+    days_left: int | None
+    customers: list[ClaimPromise]
+    sources: list[ClaimSource]
+    state: Literal["draft", "approved", "sent", "paid", "refused"]
+    subject: str
+    body: str | None
+
+
+class ClaimChange(BaseModel):
+    body: str | None = Field(None, max_length=8000)
+    state: Literal["draft", "approved", "sent", "paid", "refused"] | None = None
+
+
 class AuditOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
+    who: Literal["you", "ai", "code"]
     document_id: str | None
     action: str
     detail: dict
     created_at: datetime
+
+
+class AuditLog(BaseModel):
+    events: list[AuditOut]
+    sealed: int  # how many entries carry a seal
+    broken: list[int]  # entries that were changed after they were written

@@ -8,6 +8,7 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from . import audit
 from .config import settings
 from .models import AuditEvent, Document, Page
 from .parsing import UnreadableFile, detect_kind, parse
@@ -22,13 +23,14 @@ class DuplicateDocument(ValueError):
 def record(db: Session, workspace: str, action: str, document: Document | None, **detail) -> None:
     if document:
         detail = {"counterparty": document.counterparty, "filename": document.filename, **detail}
-    db.add(
+    audit.add(
+        db,
         AuditEvent(
             workspace_id=workspace,
             document_id=document.id if document else None,
             action=action,
             detail=detail,
-        )
+        ),
     )
 
 

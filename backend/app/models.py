@@ -3,7 +3,7 @@
 import uuid
 from datetime import UTC, date, datetime
 
-from sqlalchemy import JSON, DateTime, ForeignKey, LargeBinary, String, Text, UniqueConstraint
+from sqlalchemy import JSON, Date, DateTime, ForeignKey, LargeBinary, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .db import Base
@@ -202,6 +202,22 @@ class SavedReading(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
+class Claim(Base):
+    """What one vendor owes for its outages in one calendar month."""
+
+    __tablename__ = "claims"
+    __table_args__ = (UniqueConstraint("vendor_id", "month"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    vendor_id: Mapped[str] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"))
+    month: Mapped[date] = mapped_column(Date)  # its first day
+    outages: Mapped[list] = mapped_column(JSON, default=list)  # start and end, in India time
+    body: Mapped[str | None] = mapped_column(Text)
+    facts: Mapped[dict | None] = mapped_column(JSON(none_as_null=True))  # as approved
+    state: Mapped[str] = mapped_column(String(10), default="draft")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
 class AuditEvent(Base):
     """Append-only history. Document details are copied in so they outlive a deletion."""
 
@@ -213,3 +229,5 @@ class AuditEvent(Base):
     action: Mapped[str] = mapped_column(String(40))
     detail: Mapped[dict] = mapped_column(JSON, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    after_id: Mapped[int | None] = mapped_column()  # the entry this one is sealed to
+    seal: Mapped[str | None] = mapped_column(String(64))

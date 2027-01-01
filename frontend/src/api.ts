@@ -96,7 +96,7 @@ export interface Obligation extends Source {
 
 export interface TimelineEvent {
   document_id: string;
-  kind: "start" | "notice" | "end" | "renewal";
+  kind: "start" | "notice" | "end" | "renewal" | "claim";
   date: string;
   title: string;
   why: string;
@@ -105,6 +105,7 @@ export interface TimelineEvent {
   page: number | null;
   choice: RenewalChoice;
   alert: boolean;
+  claim_id: string | null;
 }
 
 export type RenewalChoice = "renew" | "notice_sent" | null;
@@ -246,10 +247,53 @@ export interface ContractDetail extends Contract {
   not_found: string[];
 }
 
+export type ClaimState = "draft" | "approved" | "sent" | "paid" | "refused";
+
+/** What one vendor owes for its outages in one month. */
+export interface Claim {
+  id: string;
+  vendor_id: string;
+  company: string;
+  month: string;
+  outages: { start: string; end: string; text: string }[];
+  status: "owed" | "kept" | "late" | "unclear";
+  minutes: number;
+  down: string;
+  allowed_minutes: number | null;
+  allowed: string | null;
+  amount: string | null;
+  last_day: string | null;
+  days_left: number | null;
+  customers: { document_id: string; company: string; broken: boolean; owed: string | null }[];
+  sources: (Proof & { term: string })[];
+  state: ClaimState;
+  subject: string;
+  body: string | null;
+}
+
+/** Something that is ready and waits for the user's yes. */
+export interface Approval {
+  kind: "wording" | "email" | "version" | "claim";
+  title: string;
+  company: string;
+  ask: string;
+  button: string;
+  link: string;
+}
+
+export interface AuditLog {
+  /** Newest first. */
+  events: AuditEvent[];
+  sealed: number;
+  broken: number[];
+}
+
 export interface AuditEvent {
   id: number;
+  who: "you" | "ai" | "code";
   action: string;
   detail: {
+    month?: string; down?: string; amount?: string | null; proven?: boolean;
     question?: string; sources?: number; status?: string; new_file?: string; changes?: number;
     item?: string; decision?: string; before?: string | null; after?: string | null; choice?: string;
     counterparty?: string; filename?: string; pages?: number; reader?: string; terms?: number; obligations?: number; to_review?: number; gaps?: number; connections?: number; fixes?: number };
@@ -308,6 +352,8 @@ async function send(method: string, path: string, body: unknown): Promise<void> 
 
 export interface Summary {
   to_check: number;
+  /** Ready, and waiting for a yes. */
+  waiting: number;
   alerts: number;
   /** Entries in the audit log. */
   recorded: number;
@@ -359,7 +405,15 @@ export const api = {
   remove: (id: string) => request<void>(`/documents/${id}`, { method: "DELETE" }),
   samples: () => request<Contract[]>("/samples", { method: "POST" }),
   timeline: () => request<Timeline>("/timeline"),
-  audit: () => request<AuditEvent[]>("/audit"),
+  audit: () => request<AuditLog>("/audit"),
+  auditUrl: `${base}/audit.csv`,
+  approvals: () => request<Approval[]>("/approvals"),
+  claims: () => request<Claim[]>("/claims"),
+  readNotice: (vendor: string, text: string) =>
+    request<{ start: string | null; end: string | null; quote: string | null; problem: string | null }>(`/documents/${vendor}/notice`, { method: "POST", ...json({ text }) }),
+  addClaim: (vendor: string, start: string, end: string) => request<Claim>(`/documents/${vendor}/claims`, { method: "POST", ...json({ start, end }) }),
+  changeClaim: (id: string, change: { body?: string; state?: ClaimState }) => request<Claim>(`/claims/${id}`, { method: "PATCH", ...json(change) }),
+  dropClaim: (id: string) => request<void>(`/claims/${id}`, { method: "DELETE" }),
   upload: (file: File, role: Role, counterparty: string) => {
     const body = new FormData();
     body.append("file", file);

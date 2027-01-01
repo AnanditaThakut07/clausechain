@@ -86,7 +86,7 @@ def test_agent_run(client, base, contracts, model):
     assert done["used_ai"]
     assert done["summary"] == "The uptime promise of 99.9% is not backed."
     assert len(done["findings"]) == 5
-    event = client.get(base + "/audit").json()[0]
+    event = client.get(base + "/audit").json()["events"][0]
     assert (event["action"], event["detail"]["gaps"]) == ("contract_checked", 5)
 
 

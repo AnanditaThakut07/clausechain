@@ -47,7 +47,7 @@ def test_confirm(client, base, queued):
 def test_correct_is_recorded(client, base, queued):
     assert send(client, base, queued, action="correct", value="99.5 %").status_code == 204
     assert term(client, base, queued)["value"] == "99.5%"
-    detail = client.get(base + "/audit").json()[0]["detail"]
+    detail = client.get(base + "/audit").json()["events"][0]["detail"]
     assert (detail["before"], detail["after"]) == ("99.9%", "99.5%")
 
 

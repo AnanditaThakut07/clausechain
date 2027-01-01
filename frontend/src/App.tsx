@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Ask } from "./Ask";
 import { Audit } from "./Audit";
+import { Claim } from "./Claim";
 import { Contracts } from "./Contracts";
 import { Front } from "./Front";
 import { Head, Menu, useProgress } from "./Guide";
@@ -11,7 +12,7 @@ import { Sign } from "./Sign";
 import { Start } from "./Start";
 import { Timeline } from "./Timeline";
 
-const SCREENS = ["start", "contracts", "sign", "map", "timeline", "review", "audit"] as const;
+const SCREENS = ["start", "contracts", "sign", "map", "claim", "timeline", "review", "audit"] as const;
 type Screen = (typeof SCREENS)[number];
 
 /** The plain address is the front page. Others look like #/timeline or #/contracts/<contract id>/<term key>. */
@@ -54,6 +55,7 @@ export function App() {
         {screen === "start" && <Start now={now} />}
         {screen === "contracts" && <Contracts openId={contract} openTerm={term} />}
         {screen === "map" && <Network />}
+        {screen === "claim" && <Claim key={contract} vendorId={contract} claimId={term} />}
         {screen === "sign" && <Sign openId={contract} />}
         {screen === "timeline" && <Timeline />}
         {screen === "review" && <Review />}

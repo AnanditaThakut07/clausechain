@@ -33,7 +33,9 @@ Agentic AI Hackathon 2027, Problem Statement 4.
 - Get alerts 30 days before a notice deadline, mark what you decided, and export every date to your
   calendar with reminders at 30, 14, 7 and 1 days
 - Confirm, correct or remove anything the contract did not prove, in one queue
-- Keep a history of every contract and every decision
+- Turn a real outage into an exact credit claim, with the last day to send it and a ready email
+- See everything that waits for your yes in one list. Nothing is used or sent before you approve it
+- Keep a sealed history of every step, showing whether you, the AI or code did it, and download it
 
 ## How a term is checked
 
@@ -78,6 +80,24 @@ A missing or unproven term is shown as not settled, never as safe.
   sentence, and compares every number and date in the answer with them. If a number does not match, the
   answer is not shown. Deadlines, credits and gaps are worked out by code and given to the AI as facts.
 - **Advice:** ClauseChain does not say whether to sign. It shows what the contracts say.
+
+## How an outage becomes a claim
+
+1. Paste the vendor's message. The AI finds when the outage started and ended, and code accepts a date
+   or a time only if it is written in that message. You can also type the times.
+2. Code adds up the outages of that calendar month, without counting any minute twice, and compares them
+   with the uptime the vendor promised.
+3. If the promise was broken, code works out the credit and the last day to claim it. That day joins
+   your other deadlines. The email quotes the vendor's own clauses.
+4. You approve the email, then send it yourself. ClauseChain never sends anything.
+
+The same page shows which of your own customers had a running contract that month and what you owe them.
+
+## How the audit log is sealed
+
+Each entry stores a fingerprint of its own content and of the entry before it. If an entry is edited, or
+removed from the middle, the fingerprints no longer match and the log shows where. Removing the newest
+entries cannot be seen this way, and someone with full access to the database could seal it again.
 
 ## How the contract map works
 

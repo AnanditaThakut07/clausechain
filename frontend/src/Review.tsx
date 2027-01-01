@@ -1,23 +1,45 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { api, type Decision, type ReviewItem } from "./api";
+import { api, type Approval, type Decision, type ReviewItem } from "./api";
 
 const HINTS = { text: "", date: "Such as 9 January 2027", number: "", money: "Such as ₹5,00,000" };
 
 export function Review() {
   const [items, setItems] = useState<ReviewItem[]>();
+  const [ready, setReady] = useState<Approval[]>([]);
   const [error, setError] = useState("");
-  const load = () => api.review().then(setItems, (reason: Error) => setError(reason.message));
+  const load = () => Promise.all([api.review(), api.approvals()]).then(
+    ([facts, approvals]) => { setItems(facts); setReady(approvals); },
+    (reason: Error) => setError(reason.message),
+  );
   useEffect(() => void load(), []);
 
   return (
     <section className="page">
       {error && <p className="error" role="alert">{error}</p>}
       {!items && !error && <p className="muted">Loading…</p>}
-      {items?.length === 0 && (
-        <p className="muted">Nothing to check. Every value in use is backed by its contract or by a person.</p>
+      {items?.length === 0 && !ready.length && (
+        <p className="muted">Nothing is waiting. Every value in use is backed by its contract or by you.</p>
+      )}
+      {!!ready.length && (
+        <>
+          <h2 className="list-title">Ready for your yes</h2>
+          <ul className="ready">
+            {ready.map((item) => (
+              <li key={`${item.kind} ${item.link} ${item.company}`}>
+                <a href={item.link}>
+                  <small>{item.company}</small>
+                  <strong>{item.title}</strong>
+                  <span>{item.ask}</span>
+                  <b>{item.button} →</b>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
       {!!items?.length && (
         <>
+          <h2 className="list-title">AI is not sure about {items.length === 1 ? "this" : "these"}</h2>
           <ul className="checks">
             {items.map((item) => <Check key={`${item.type}-${item.id}`} item={item} onDone={load} />)}
           </ul>

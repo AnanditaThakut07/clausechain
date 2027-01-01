@@ -120,12 +120,12 @@ def test_workspaces_cannot_see_each_other(client, base):
     assert client.get(path).status_code == 404
     assert client.get(f"{path}/pages/1.webp").status_code == 404
     assert client.delete(path).status_code == 404
-    assert client.get(f"{other}/audit").json() == []
+    assert client.get(f"{other}/audit").json()["events"] == []
 
 
 def test_audit_survives_deletion(client, base):
     document = upload(client, base).json()
     assert client.delete(f"{base}/documents/{document['id']}").status_code == 204
-    events = client.get(f"{base}/audit").json()
+    events = client.get(f"{base}/audit").json()["events"]
     assert [event["action"] for event in events] == ["contract_deleted", "contract_added"]
     assert events[0]["detail"]["counterparty"] == "Meridian"

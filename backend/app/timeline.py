@@ -27,7 +27,7 @@ def show(day: date) -> str:
 
 
 def needs_attention(kind: str, day: date, today: date) -> bool:
-    return kind in ("notice", "end") and 0 <= (day - today).days <= max(ALERT_DAYS)
+    return kind in ("notice", "end", "claim") and 0 <= (day - today).days <= max(ALERT_DAYS)
 
 
 def events_for(document: Document, today: date) -> list[TimelineEvent]:
@@ -131,7 +131,7 @@ def calendar_file(events: list[TimelineEvent]) -> str:
     for event in events:
         lines += [
             "BEGIN:VEVENT",
-            f"UID:{event.document_id}-{event.kind}@clausechain",
+            f"UID:{event.claim_id or event.document_id}-{event.kind}@clausechain",
             f"DTSTAMP:{stamp}",
             f"DTSTART;VALUE=DATE:{event.date:%Y%m%d}",
             f"DTEND;VALUE=DATE:{event.date + ONE_DAY:%Y%m%d}",
@@ -139,7 +139,7 @@ def calendar_file(events: list[TimelineEvent]) -> str:
             f"DESCRIPTION:{_escape(f'{event.why} Contract wording: {event.quote}')}",
             "TRANSP:TRANSPARENT",
         ]
-        if event.kind in ("notice", "end") and not event.choice:
+        if event.kind in ("notice", "end", "claim") and not event.choice:
             for days in ALERT_DAYS:
                 lines += [
                     "BEGIN:VALARM",
