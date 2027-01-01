@@ -38,6 +38,7 @@ class Document(Base):
 
     pages: Mapped[list["Page"]] = relationship(cascade="all, delete-orphan", order_by="Page.number")
     terms: Mapped[list["Term"]] = relationship(cascade="all, delete-orphan", order_by="Term.id")
+    renewal_choices: Mapped[list["RenewalChoice"]] = relationship(cascade="all, delete-orphan")
     obligations: Mapped[list["Obligation"]] = relationship(
         cascade="all, delete-orphan", order_by="Obligation.id"
     )
@@ -67,6 +68,7 @@ class Source:
     end: Mapped[int | None]
     boxes: Mapped[list] = mapped_column(JSON, default=list)
     review_reason: Mapped[str | None] = mapped_column(Text)  # empty when the quote proves it
+    checked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # by a person
 
 
 class Term(Source, Base):
@@ -88,6 +90,18 @@ class Obligation(Source, Base):
 
     side: Mapped[str] = mapped_column(String(10))  # supplier | buyer | both
     summary: Mapped[str] = mapped_column(Text)
+
+
+class RenewalChoice(Base):
+    """What the user decided about one renewal, so its alert stops."""
+
+    __tablename__ = "renewal_choices"
+    __table_args__ = (UniqueConstraint("document_id", "deadline"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    document_id: Mapped[str] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"))
+    deadline: Mapped[date]
+    choice: Mapped[str] = mapped_column(String(12))  # renew | notice_sent
 
 
 class SavedReading(Base):

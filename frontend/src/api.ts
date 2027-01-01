@@ -24,6 +24,8 @@ export interface Source {
   boxes: [number, number, number, number][];
   /** Why a person should check this, or null when the quote proves it. */
   review_reason: string | null;
+  /** When a person settled it, if the contract alone did not prove it. */
+  checked_at: string | null;
 }
 
 export interface Term extends Source {
@@ -45,8 +47,28 @@ export interface TimelineEvent {
   why: string;
   term: string;
   quote: string;
-  page: number;
+  page: number | null;
+  choice: RenewalChoice;
+  alert: boolean;
 }
+
+export type RenewalChoice = "renew" | "notice_sent" | null;
+
+export interface ReviewItem {
+  document_id: string;
+  counterparty: string;
+  type: "term" | "obligation";
+  id: number;
+  kind: "text" | "date" | "number" | "money";
+  unit: string;
+  label: string;
+  value: string | null;
+  quote: string;
+  quote_found: boolean;
+  reason: string;
+}
+
+export type Decision = { action: "confirm" | "remove" } | { action: "correct"; value: string };
 
 export interface Timeline {
   today: string;
@@ -63,7 +85,9 @@ export interface ContractDetail extends Contract {
 export interface AuditEvent {
   id: number;
   action: string;
-  detail: { counterparty?: string; filename?: string; pages?: number; reader?: string; terms?: number; obligations?: number; to_review?: number };
+  detail: {
+    item?: string; decision?: string; before?: string | null; after?: string | null; choice?: string;
+    counterparty?: string; filename?: string; pages?: number; reader?: string; terms?: number; obligations?: number; to_review?: number };
   created_at: string;
 }
 
@@ -96,7 +120,24 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return response.status === 204 ? (undefined as T) : response.json();
 }
 
+/** Send JSON, then tell the menu that its counts may have changed. */
+async function send(method: string, path: string, body: unknown): Promise<void> {
+  await request<void>(path, {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  dispatchEvent(new Event("clausechain:changed"));
+}
+
 export const api = {
+  summary: () => request<{ to_check: number; alerts: number }>("/summary"),
+  review: () => request<ReviewItem[]>("/review"),
+  decide: (item: ReviewItem, decision: Decision) =>
+    send("POST", `/documents/${item.document_id}/review/${item.type}/${item.id}`, decision),
+  chooseRenewal: (event: TimelineEvent, choice: RenewalChoice) =>
+    send("PUT", `/documents/${event.document_id}/renewal`, { deadline: event.date, choice }),
+  calendarUrl: `${base}/timeline.ics`,
   list: () => request<Contract[]>("/documents"),
   read: (id: string) => request<ContractDetail>(`/documents/${id}`),
   readTerms: (id: string) => request<ContractDetail>(`/documents/${id}/read`, { method: "POST" }),

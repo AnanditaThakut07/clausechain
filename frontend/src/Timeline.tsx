@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { api, type Contract, type Timeline as Data, type TimelineEvent } from "./api";
+import { api, type Contract, type RenewalChoice, type Timeline as Data, type TimelineEvent } from "./api";
 
 const DAY = 86_400_000;
 const at = (date: string) => Date.parse(`${date}T00:00:00Z`);
@@ -36,11 +36,28 @@ export function Timeline() {
     );
   }, []);
 
+  async function choose(event: TimelineEvent, choice: RenewalChoice) {
+    setError("");
+    try {
+      await api.chooseRenewal(event, choice);
+      const timeline = await api.timeline();
+      setData(timeline);
+      setSelected(timeline.events.find((e) => e.document_id === event.document_id && e.kind === event.kind));
+    } catch (reason) {
+      setError((reason as Error).message);
+    }
+  }
+
   const unread = contracts.filter((item) => !item.read_by).length;
 
   return (
     <section className="page">
-      <div className="page-head"><h1>Timeline</h1></div>
+      <div className="page-head">
+        <h1>Timeline</h1>
+        {!!data?.events.length && (
+          <a className="button" href={api.calendarUrl} download>Add to my calendar</a>
+        )}
+      </div>
       {error && <p className="error" role="alert">{error}</p>}
       {!data && !error && <p className="muted">Loading your dates…</p>}
       {data && !data.events.length && (
@@ -50,7 +67,7 @@ export function Timeline() {
       )}
       {data && !!data.events.length && (
         <>
-          {selected && <Focus event={selected} today={data.today} />}
+          {selected && <Focus event={selected} today={data.today} onChoose={choose} />}
           <Chart data={data} contracts={contracts} selected={selected} onSelect={setSelected} />
           {!!unread && (
             <p className="muted">
@@ -65,11 +82,17 @@ export function Timeline() {
   );
 }
 
-function Focus({ event, today }: { event: TimelineEvent; today: string }) {
+interface FocusProps {
+  event: TimelineEvent;
+  today: string;
+  onChoose: (event: TimelineEvent, choice: RenewalChoice) => void;
+}
+
+function Focus({ event, today, onChoose }: FocusProps) {
   const days = Math.round((at(event.date) - at(today)) / DAY);
   return (
     <div className="focus" aria-live="polite">
-      <p className={event.kind === "notice" && days >= 0 ? "count urgent" : "count"}>
+      <p className={event.kind === "notice" && days >= 0 && !event.choice ? "count urgent" : "count"}>
         {days >= 0 ? wait(days) : `${-days} days ago`}
       </p>
       <div>
@@ -78,6 +101,21 @@ function Focus({ event, today }: { event: TimelineEvent; today: string }) {
         <p>
           <a href={`#/contracts/${event.document_id}/${event.term}`}>See the words in the contract</a>
         </p>
+        {event.kind === "notice" && days >= 0 && (
+          <div className="actions decide">
+            {event.choice ? (
+              <>
+                <strong>{event.choice === "renew" ? "You chose to let it renew." : "You sent the notice."}</strong>
+                <button onClick={() => onChoose(event, null)}>Change</button>
+              </>
+            ) : (
+              <>
+                <button className="primary" onClick={() => onChoose(event, "notice_sent")}>I sent the notice</button>
+                <button onClick={() => onChoose(event, "renew")}>Let it renew</button>
+              </>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -177,8 +215,14 @@ function Upcoming({ data, selected, onSelect }: Omit<ChartProps, "contracts">) {
           <li key={`${event.document_id} ${event.kind}`}>
             <button aria-pressed={event === selected} onClick={() => onSelect(event)}>
               <span className="when">{full(at(event.date))}</span>
-              <strong className={event.kind === "notice" ? "urgent" : undefined}>{event.title}</strong>
-              <span className="muted">{wait(Math.round((at(event.date) - at(data.today)) / DAY))}</span>
+              <strong className={event.kind === "notice" && !event.choice ? "urgent" : undefined}>
+                {event.title}
+              </strong>
+              <span className="muted">
+                {event.choice === "renew" && "Renewing. "}
+                {event.choice === "notice_sent" && "Notice sent. "}
+                {wait(Math.round((at(event.date) - at(data.today)) / DAY))}
+              </span>
             </button>
           </li>
         ))}

@@ -12,7 +12,7 @@ interface Item extends Source {
   value?: string;
 }
 
-const termItem = (term: Term): Item => ({ ...term, rowId: `term-${term.id}` });
+const termItem = (term: Term): Item & { key: string } => ({ ...term, rowId: `term-${term.id}` });
 const dutyItem = (duty: Obligation): Item => ({
   ...duty,
   rowId: `duty-${duty.id}`,
@@ -38,9 +38,14 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
 
   function show(next: ContractDetail) {
     setDetail(next);
+    const all: (Item & { key?: string })[] = [
+      ...next.terms.map(termItem),
+      ...next.obligations.map(dutyItem),
+    ];
     const first =
-      next.terms.find((term) => term.key === openTerm) ?? next.terms.find((term) => !term.review_reason);
-    setSelected(first && termItem(first).rowId);
+      all.find((item) => item.rowId === openTerm || item.key === openTerm) ?? all.find((item) => !item.review_reason);
+    setSelected(first?.rowId);
+    setTab(first?.rowId.startsWith("duty") ? "duties" : "terms");
   }
 
   useEffect(() => {
@@ -163,9 +168,11 @@ function Row({ item, open, onOpen }: { item: Item; open: boolean; onOpen: () => 
         <div className="proof">
           <blockquote>{item.quote}</blockquote>
           {item.review_reason ? (
-            <p className="reason">{item.review_reason}</p>
+            <p className="reason">{item.review_reason} <a href="#/review">Settle it in To check</a></p>
           ) : (
-            <p className="muted">Exact words found on page {item.page}</p>
+            <p className="muted">
+              {item.checked_at ? "Checked by a person" : `Exact words found on page ${item.page}`}
+            </p>
           )}
           {item.page && (
             <button

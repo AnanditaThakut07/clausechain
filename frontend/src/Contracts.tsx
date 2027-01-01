@@ -47,6 +47,7 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
       const rest = (contracts ?? []).filter((item) => item.id !== contract.id);
       setContracts(rest);
       setSelected(rest[0]?.id);
+      dispatchEvent(new Event("clausechain:changed"));
     } catch (reason) {
       setError((reason as Error).message);
     }
@@ -60,6 +61,7 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
   }, [reading]);
 
   function update(changed: Contract) {
+    dispatchEvent(new Event("clausechain:changed"));
     setContracts((items) => items?.map((item) => (item.id === changed.id ? changed : item)));
   }
 
@@ -74,7 +76,10 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
         )}
       </div>
       {error && <p className="error" role="alert">{error}</p>}
-      {!contracts && !error && <p className="muted">Loading your contracts…</p>}
+      {!contracts && !error && <>
+          <p className="muted">Loading your contracts…</p>
+          <p className="muted late">The free server sleeps when nobody uses it. Waking it can take a minute.</p>
+        </>}
 
       {contracts?.length === 0 && (
         <div className="empty">

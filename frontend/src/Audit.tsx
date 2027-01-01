@@ -3,6 +3,8 @@ import { api, type AuditEvent } from "./api";
 
 const LABELS: Record<string, string> = {
   contract_added: "Contract added",
+  item_checked: "Checked by a person",
+  renewal_decided: "Renewal decided",
   contract_read: "Contract read",
   contract_deleted: "Contract deleted",
 };
@@ -12,6 +14,15 @@ const time = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: 
 const READERS: Record<string, string> = { gemini: "Gemini", groq: "Groq", basic: "Basic reading" };
 
 function details({ action, detail }: AuditEvent): string {
+  if (action === "item_checked") {
+    const from = `${detail.item}: ${detail.before ?? "no value"}`;
+    if (detail.decision === "confirm") return `${from}, confirmed`;
+    if (detail.decision === "remove") return `${from}, removed`;
+    return `${from} changed to ${detail.after}`;
+  }
+  if (action === "renewal_decided") {
+    return { renew: "Let it renew", notice_sent: "Notice sent", undecided: "Decision cleared" }[detail.choice ?? ""] ?? "";
+  }
   if (action !== "contract_read") return "";
   return `${READERS[detail.reader ?? ""]}: ${detail.terms} terms, ${detail.obligations} obligations, ${detail.to_review} to check`;
 }

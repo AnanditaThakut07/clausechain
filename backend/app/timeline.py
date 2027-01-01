@@ -7,6 +7,8 @@ from datetime import UTC, date, datetime, timedelta, timezone
 from .models import Document, Term
 from .schemas import TimelineEvent
 
+ALERT_DAYS = (30, 14, 7, 1)
+
 ONE_DAY = timedelta(days=1)
 
 
@@ -24,12 +26,15 @@ def show(day: date) -> str:
     return f"{day.day} {day:%B %Y}"
 
 
+def needs_attention(kind: str, day: date, today: date) -> bool:
+    return kind in ("notice", "end") and 0 <= (day - today).days <= max(ALERT_DAYS)
+
+
 def events_for(document: Document, today: date) -> list[TimelineEvent]:
     # A term that still needs a person to check it must not drive a deadline.
-    terms: dict[str, Term] = {
-        term.key: term for term in document.terms if not term.review_reason and term.page
-    }
+    terms: dict[str, Term] = {term.key: term for term in document.terms if not term.review_reason}
     name = document.counterparty
+    choices = {choice.deadline: choice.choice for choice in document.renewal_choices}
     events: list[TimelineEvent] = []
 
     def add(kind: str, day: date, title: str, why: str, source: Term) -> None:
@@ -43,6 +48,9 @@ def events_for(document: Document, today: date) -> list[TimelineEvent]:
                 term=source.key,
                 quote=source.quote,
                 page=source.page,
+                choice=choices.get(day) if kind == "notice" else None,
+                alert=needs_attention(kind, day, today)
+                and not (kind == "notice" and day in choices),
             )
         )
 
@@ -99,3 +107,48 @@ def events_for(document: Document, today: date) -> list[TimelineEvent]:
         renewal or period,
     )
     return events
+
+
+def _escape(text: str) -> str:
+    return re.sub(r"([\\\\;,])", r"\\\1", text).replace("\n", "\\n")
+
+
+def _fold(line: str) -> str:
+    """Calendar files limit lines to 75 bytes; longer ones continue after a space."""
+    parts, current = [], ""
+    for char in line:
+        if len((current + char).encode()) > 73:
+            parts.append(current)
+            current = ""
+        current += char
+    return "\r\n ".join([*parts, current])
+
+
+def calendar_file(events: list[TimelineEvent]) -> str:
+    """An .ics file with reminders, so alerts arrive even when ClauseChain is closed."""
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ClauseChain//Contract dates//EN"]
+    for event in events:
+        lines += [
+            "BEGIN:VEVENT",
+            f"UID:{event.document_id}-{event.kind}@clausechain",
+            f"DTSTAMP:{stamp}",
+            f"DTSTART;VALUE=DATE:{event.date:%Y%m%d}",
+            f"DTEND;VALUE=DATE:{event.date + ONE_DAY:%Y%m%d}",
+            f"SUMMARY:{_escape(event.title)}",
+            f"DESCRIPTION:{_escape(f'{event.why} Contract wording: {event.quote}')}",
+            "TRANSP:TRANSPARENT",
+        ]
+        if event.kind in ("notice", "end") and not event.choice:
+            for days in ALERT_DAYS:
+                lines += [
+                    "BEGIN:VALARM",
+                    "ACTION:DISPLAY",
+                    f"DESCRIPTION:{_escape(event.title)}",
+                    # 9 AM, this many days before. The event itself starts at midnight.
+                    f"TRIGGER:-P{days - 1}DT15H",
+                    "END:VALARM",
+                ]
+        lines.append("END:VEVENT")
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(map(_fold, lines)) + "\r\n"

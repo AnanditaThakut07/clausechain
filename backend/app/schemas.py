@@ -3,7 +3,7 @@
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 Role = Literal["vendor", "customer"]
 
@@ -36,6 +36,7 @@ class SourceOut(BaseModel):
     end: int | None
     boxes: list[list[float]]
     review_reason: str | None
+    checked_at: datetime | None
 
 
 class TermOut(SourceOut):
@@ -64,12 +65,45 @@ class TimelineEvent(BaseModel):
     why: str
     term: str  # key of the term that proves this date
     quote: str
-    page: int
+    page: int | None
+    choice: Literal["renew", "notice_sent"] | None = None
+    alert: bool = False
 
 
 class TimelineOut(BaseModel):
     today: date
     events: list[TimelineEvent]
+
+
+class ReviewItem(BaseModel):
+    """A term or obligation that a person must check."""
+
+    document_id: str
+    counterparty: str
+    type: Literal["term", "obligation"]
+    id: int
+    kind: Literal["text", "date", "number", "money"]
+    unit: str
+    label: str
+    value: str | None
+    quote: str
+    quote_found: bool
+    reason: str
+
+
+class Decision(BaseModel):
+    action: Literal["confirm", "correct", "remove"]
+    value: str | None = Field(default=None, max_length=300)
+
+
+class ChoiceIn(BaseModel):
+    deadline: date
+    choice: Literal["renew", "notice_sent"] | None
+
+
+class Summary(BaseModel):
+    to_check: int
+    alerts: int
 
 
 class AuditOut(BaseModel):

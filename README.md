@@ -6,6 +6,8 @@ ClauseChain will check a new customer contract against your existing vendor cont
 sign it, so you do not promise something your vendors do not back up. Built for the Product Space
 Agentic AI Hackathon 2027, Problem Statement 4.
 
+**Live demo:** https://clausechain.vercel.app
+
 ## What works today
 
 - Add vendor and customer contracts as PDF or Word files, or load five fictional samples
@@ -15,9 +17,12 @@ Agentic AI Hackathon 2027, Problem Statement 4.
 - List the terms a contract does not mention
 - List what you must do and what the other company must do
 - See every start, notice deadline, renewal and end date on one timeline
-- Keep a history of every contract added, read or deleted
+- Get alerts 30 days before a notice deadline, mark what you decided, and export every date to your
+  calendar with reminders at 30, 14, 7 and 1 days
+- Confirm, correct or remove anything the contract did not prove, in one queue
+- Keep a history of every contract and every decision
 
-Alerts, a review queue and the checks across contracts come next.
+The checks across contracts come next.
 
 ## How a term is checked
 

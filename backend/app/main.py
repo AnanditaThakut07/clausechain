@@ -2,36 +2,41 @@
 
 from contextlib import asynccontextmanager
 from pathlib import PurePosixPath
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Response, UploadFile
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session, selectinload
 
+from . import review
 from .config import settings
-from .db import Base, engine, get_db
+from .db import engine, get_db, prepare
 from .documents import DuplicateDocument, add_document, load_samples, record
-from .models import AuditEvent, Document, Obligation, Term
+from .models import AuditEvent, Document, Obligation, RenewalChoice, Term
 from .parsing import UnreadableFile, render_page
 from .reading import read_document as read_terms
 from .schemas import (
     AuditOut,
+    ChoiceIn,
+    Decision,
     DocumentDetail,
     DocumentOut,
     ObligationOut,
+    ReviewItem,
     Role,
     SourceOut,
+    Summary,
     TermOut,
     TimelineOut,
 )
 from .terms import TERMS, display
-from .timeline import events_for, today_in_india
+from .timeline import calendar_file, events_for, today_in_india
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    Base.metadata.create_all(engine)
+    prepare(engine)
     yield
 
 
@@ -191,16 +196,83 @@ def delete_document(workspace: UUID, document_id: UUID, db: Db) -> None:
     db.commit()
 
 
-@app.get(BASE + "/timeline")
-def timeline(workspace: UUID, db: Db) -> TimelineOut:
+def all_events(db: Session, workspace: UUID) -> TimelineOut:
     today = today_in_india()
     documents = db.scalars(
         select(Document)
         .where(Document.workspace_id == str(workspace))
-        .options(selectinload(Document.terms))
+        .options(selectinload(Document.terms), selectinload(Document.renewal_choices))
     )
     events = [event for document in documents for event in events_for(document, today)]
     return TimelineOut(today=today, events=sorted(events, key=lambda event: event.date))
+
+
+@app.get(BASE + "/timeline")
+def timeline(workspace: UUID, db: Db) -> TimelineOut:
+    return all_events(db, workspace)
+
+
+@app.get(BASE + "/timeline.ics")
+def timeline_calendar(workspace: UUID, db: Db) -> Response:
+    found = all_events(db, workspace)
+    coming = [event for event in found.events if event.date >= found.today]
+    return Response(
+        calendar_file(coming),
+        media_type="text/calendar; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="clausechain-dates.ics"'},
+    )
+
+
+@app.put(BASE + "/documents/{document_id}/renewal", status_code=204)
+def choose_renewal(workspace: UUID, document_id: UUID, body: ChoiceIn, db: Db) -> None:
+    document = find(db, workspace, document_id)
+    deadlines = [e.date for e in events_for(document, today_in_india()) if e.kind == "notice"]
+    if body.deadline not in deadlines:
+        raise HTTPException(422, "This deadline has changed. Reload the page and try again.")
+    for old in [c for c in document.renewal_choices if c.deadline == body.deadline]:
+        document.renewal_choices.remove(old)
+    db.flush()
+    if body.choice:
+        document.renewal_choices.append(RenewalChoice(deadline=body.deadline, choice=body.choice))
+    record(
+        db,
+        str(workspace),
+        "renewal_decided",
+        document,
+        choice=body.choice or "undecided",
+        deadline=body.deadline.isoformat(),
+    )
+    db.commit()
+
+
+@app.get(BASE + "/review")
+def review_queue(workspace: UUID, db: Db) -> list[ReviewItem]:
+    return review.queue(db, str(workspace))
+
+
+@app.post(BASE + "/documents/{document_id}/review/{kind}/{item_id}", status_code=204)
+def decide(
+    workspace: UUID,
+    document_id: UUID,
+    kind: Literal["term", "obligation"],
+    item_id: int,
+    decision: Decision,
+    db: Db,
+) -> None:
+    try:
+        review.decide(db, find(db, workspace, document_id), kind, item_id, decision)
+    except review.NothingToReview as error:
+        raise HTTPException(404, str(error)) from error
+    except ValueError as error:
+        raise HTTPException(422, str(error)) from error
+
+
+@app.get(BASE + "/summary")
+def summary(workspace: UUID, db: Db) -> Summary:
+    return Summary(
+        to_check=len(review.queue(db, str(workspace))),
+        alerts=sum(event.alert for event in all_events(db, workspace).events),
+    )
 
 
 @app.get(BASE + "/audit")

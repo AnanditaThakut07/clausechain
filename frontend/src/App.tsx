@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
+import { api } from "./api";
 import { Audit } from "./Audit";
 import { Contracts } from "./Contracts";
+import { Review } from "./Review";
 import { Timeline } from "./Timeline";
 
-const SCREENS = { contracts: "Contracts", timeline: "Timeline", audit: "Audit log" } as const;
+const SCREENS = { contracts: "Contracts", timeline: "Timeline", review: "To check", audit: "Audit log" } as const;
 type Screen = keyof typeof SCREENS;
 
 /** Addresses look like #/timeline or #/contracts/<contract id>/<term key>. */
@@ -20,6 +22,18 @@ export function App() {
     return () => removeEventListener("hashchange", update);
   }, []);
 
+  const [counts, setCounts] = useState<Partial<Record<Screen, number>>>({});
+  useEffect(() => {
+    const load = () =>
+      api.summary().then(
+        (found) => setCounts({ timeline: found.alerts, review: found.to_check }),
+        () => undefined, // the badges are extra, so a failure here stays quiet
+      );
+    load();
+    addEventListener("clausechain:changed", load);
+    return () => removeEventListener("clausechain:changed", load);
+  }, []);
+
   return (
     <div className="app">
       <header className="rail">
@@ -31,6 +45,7 @@ export function App() {
           {(Object.keys(SCREENS) as Screen[]).map((name) => (
             <a key={name} href={`#/${name}`} aria-current={screen === name ? "page" : undefined}>
               {SCREENS[name]}
+              {!!counts[name] && <b className="count-badge">{counts[name]}</b>}
             </a>
           ))}
         </nav>
@@ -39,6 +54,7 @@ export function App() {
       <main>
         {screen === "contracts" && <Contracts openId={contract} openTerm={term} />}
         {screen === "timeline" && <Timeline />}
+        {screen === "review" && <Review />}
         {screen === "audit" && <Audit />}
       </main>
     </div>
