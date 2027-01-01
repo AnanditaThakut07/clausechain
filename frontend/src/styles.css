@@ -1,0 +1,90 @@
+:root {
+  --ink: #17212b;
+  --muted: #55636f;
+  --desk: #e6ebee;
+  --sheet: #ffffff;
+  --line: #c6d0d6;
+  --thread: #cf2f36; /* the chain, and later anything that does not hold */
+  --focus: #1f6feb;
+  color: var(--ink);
+  background: var(--desk);
+  font: 400 1rem/1.5 "Instrument Sans Variable", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p, ul, figure, fieldset { margin: 0; padding: 0; }
+h1, h2, .brand { font-family: "Bricolage Grotesque Variable", system-ui, sans-serif; line-height: 1.15; letter-spacing: -0.01em; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.15rem; }
+button, input { font: inherit; color: inherit; }
+button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--sheet); cursor: pointer; }
+button:hover { border-color: var(--ink); }
+button:disabled { opacity: 0.6; cursor: progress; }
+button.primary { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+button.primary:hover { background: #2a3a49; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.muted { color: var(--muted); }
+.error { margin: 1rem 0; padding: 0.7rem 1rem; background: #fdecec; color: #8f1a20; border-radius: 6px; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.app { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); min-height: 100dvh; }
+.rail { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; gap: 2rem; padding: 1.5rem 1rem; background: var(--ink); color: #fff; }
+.brand { display: flex; align-items: center; gap: 0.6rem; color: inherit; text-decoration: none; font-size: 1.2rem; font-weight: 700; }
+.brand img { border: 1px solid #40505e; border-radius: 7px; }
+.rail nav { display: grid; gap: 0.25rem; }
+.rail nav a { padding: 0.6rem 0.75rem; border-radius: 6px; color: #c8d3db; text-decoration: none; }
+.rail nav a:hover { color: #fff; }
+.rail nav a[aria-current] { background: #2a3a49; color: #fff; font-weight: 600; }
+.rail-note { margin-top: auto; color: #a9b8c3; font-size: 0.85rem; }
+
+.page { max-width: 88rem; padding: 1.75rem 2rem 2rem; }
+.page-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.75rem; }
+.empty { max-width: 38rem; padding: 14vh 0; display: grid; gap: 1.25rem; }
+.empty h2 { font-size: clamp(2rem, 5vw, 3.4rem); text-wrap: balance; }
+
+.desk { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 2rem; margin-top: 1.25rem; align-items: start; }
+/* One thread runs through both groups: what vendors promise carries what you promise. */
+.chain { position: relative; display: grid; gap: 1.75rem; padding-left: 1.6rem; }
+.chain::before { content: ""; position: absolute; left: 0.4rem; top: 0.6rem; bottom: 1.5rem; width: 2px; background: var(--thread); }
+.group h2 { font-size: 1rem; margin-bottom: 0.6rem; }
+.group ul { list-style: none; display: grid; gap: 0.5rem; }
+.group li { position: relative; }
+.group li::before { content: ""; position: absolute; left: -1.6rem; top: 50%; width: 0.95rem; height: 0.95rem; translate: 0 -50%; border: 3px solid var(--thread); border-radius: 50%; background: var(--desk); }
+.contract { width: 100%; min-height: 3.5rem; padding: 0.55rem 0.8rem; display: grid; text-align: left; }
+.contract span { color: var(--muted); font-size: 0.875rem; }
+.contract[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+
+.viewer { min-width: 0; }
+.viewer header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin-bottom: 0.9rem; }
+.viewer header p { font-size: 0.9rem; overflow-wrap: anywhere; }
+.sheets { height: calc(100dvh - 11.5rem); overflow: auto; display: grid; gap: 1.25rem; justify-items: center; align-content: start; padding: 1.25rem; background: #cfd8dd; border-radius: 6px; }
+.sheet { position: relative; width: min(100%, 52rem); background: var(--sheet); box-shadow: 0 1px 4px rgb(23 33 43 / 0.22); }
+.sheet img { display: block; width: 100%; height: auto; }
+.sheet.text { padding: clamp(1.25rem, 5vw, 4rem); white-space: pre-wrap; }
+
+.table-wrap { overflow-x: auto; margin-top: 1.25rem; }
+table { width: 100%; border-collapse: collapse; background: var(--sheet); }
+th, td { padding: 0.7rem 1rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; }
+
+dialog { width: min(30rem, calc(100vw - 2rem)); padding: 1.5rem; border: 0; border-radius: 8px; color: inherit; }
+dialog::backdrop { background: rgb(23 33 43 / 0.55); }
+dialog form { display: grid; gap: 1.1rem; }
+dialog h2 { font-size: 1.4rem; }
+dialog label { display: grid; gap: 0.35rem; font-weight: 600; }
+dialog small { font-weight: 400; color: var(--muted); }
+dialog input:not([type="radio"]) { width: 100%; min-height: 2.75rem; padding: 0.5rem 0.7rem; border: 1px solid var(--line); border-radius: 6px; font-weight: 400; }
+fieldset { border: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+legend { font-weight: 600; margin-bottom: 0.25rem; }
+dialog .choice { display: flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; font-weight: 400; }
+
+@media (max-width: 860px) {
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .rail { position: static; height: auto; flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.75rem 1rem; }
+  .rail nav { display: flex; }
+  .rail-note { display: none; }
+  .page { padding: 1.25rem 1rem; }
+  .empty { padding: 3rem 0; }
+  .desk { grid-template-columns: minmax(0, 1fr); }
+  .sheets { height: auto; max-height: 85dvh; padding: 0.6rem; }
+}

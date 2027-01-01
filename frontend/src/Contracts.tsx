@@ -1,0 +1,182 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { api, type Contract, type Role } from "./api";
+import { Viewer } from "./Viewer";
+
+const GROUPS: { role: Role; title: string; empty: string }[] = [
+  { role: "vendor", title: "Vendors promise you", empty: "No vendor contracts yet." },
+  { role: "customer", title: "You promise customers", empty: "No customer contracts yet." },
+];
+
+export function Contracts() {
+  const [contracts, setContracts] = useState<Contract[]>();
+  const [selected, setSelected] = useState<string>();
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    api.list().then(
+      (items) => {
+        setContracts(items);
+        setSelected(items[0]?.id);
+      },
+      (reason: Error) => setError(reason.message),
+    );
+  }, []);
+
+  async function loadSamples() {
+    setBusy(true);
+    setError("");
+    try {
+      const items = await api.samples();
+      setContracts(items);
+      setSelected(items[0]?.id);
+    } catch (reason) {
+      setError((reason as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function remove(contract: Contract) {
+    if (!confirm(`Delete the ${contract.counterparty} contract? This cannot be undone.`)) return;
+    setError("");
+    try {
+      await api.remove(contract.id);
+      const rest = (contracts ?? []).filter((item) => item.id !== contract.id);
+      setContracts(rest);
+      setSelected(rest[0]?.id);
+    } catch (reason) {
+      setError((reason as Error).message);
+    }
+  }
+
+  const active = contracts?.find((item) => item.id === selected);
+
+  return (
+    <section className="page">
+      <div className="page-head">
+        <h1>Contracts</h1>
+        {!!contracts?.length && (
+          <button className="primary" onClick={() => dialog.current?.showModal()}>Add contract</button>
+        )}
+      </div>
+      {error && <p className="error" role="alert">{error}</p>}
+      {!contracts && !error && <p className="muted">Loading your contracts…</p>}
+
+      {contracts?.length === 0 && (
+        <div className="empty">
+          <h2>Before you promise it, check you can keep it.</h2>
+          <p>
+            Add what your vendors promise you, then what you promise your customers. ClauseChain keeps
+            both sides in one place, next to the original documents.
+          </p>
+          <div className="actions">
+            <button className="primary" onClick={() => dialog.current?.showModal()}>Add contract</button>
+            <button onClick={loadSamples} disabled={busy}>
+              {busy ? "Loading samples…" : "Try 5 sample contracts"}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {!!contracts?.length && (
+        <div className="desk">
+          <div className="chain">
+            {GROUPS.map((group) => {
+              const items = contracts.filter((item) => item.role === group.role);
+              return (
+                <div key={group.role} className={`group ${group.role}`}>
+                  <h2>{group.title}</h2>
+                  {!items.length && <p className="muted">{group.empty}</p>}
+                  <ul>
+                    {items.map((item) => (
+                      <li key={item.id}>
+                        <button
+                          className="contract"
+                          aria-pressed={item.id === selected}
+                          onClick={() => setSelected(item.id)}
+                        >
+                          <strong>{item.counterparty}</strong>
+                          <span>
+                            {item.kind === "pdf"
+                              ? `${item.page_count} ${item.page_count === 1 ? "page" : "pages"}`
+                              : "Word file"}
+                            {item.is_sample && ", sample"}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+          {active && <Viewer key={active.id} contract={active} onDelete={() => remove(active)} />}
+        </div>
+      )}
+
+      <AddContract
+        dialog={dialog}
+        onAdded={(contract) => {
+          setContracts((items) => [...(items ?? []), contract]);
+          setSelected(contract.id);
+        }}
+      />
+    </section>
+  );
+}
+
+function AddContract(props: {
+  dialog: React.RefObject<HTMLDialogElement | null>;
+  onAdded: (contract: Contract) => void;
+}) {
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setBusy(true);
+    setError("");
+    try {
+      props.onAdded(
+        await api.upload(data.get("file") as File, data.get("role") as Role, String(data.get("counterparty"))),
+      );
+      form.reset();
+      props.dialog.current?.close();
+    } catch (reason) {
+      setError((reason as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <dialog ref={props.dialog} aria-labelledby="add-title">
+      <form onSubmit={submit}>
+        <h2 id="add-title">Add contract</h2>
+        <fieldset>
+          <legend>Who is this contract with?</legend>
+          <label className="choice"><input type="radio" name="role" value="customer" defaultChecked /> A customer</label>
+          <label className="choice"><input type="radio" name="role" value="vendor" /> A vendor</label>
+        </fieldset>
+        <label>
+          Company name
+          <input name="counterparty" required maxLength={120} autoComplete="off" />
+        </label>
+        <label>
+          Contract file
+          <input name="file" type="file" required accept=".pdf,.docx" />
+          <small>PDF or Word, up to 10 MB. This is a public demo, so do not upload confidential contracts.</small>
+        </label>
+        {error && <p className="error" role="alert">{error}</p>}
+        <div className="actions">
+          <button className="primary" disabled={busy}>{busy ? "Adding…" : "Add contract"}</button>
+          <button type="button" onClick={() => props.dialog.current?.close()}>Cancel</button>
+        </div>
+      </form>
+    </dialog>
+  );
+}
