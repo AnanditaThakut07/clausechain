@@ -43,6 +43,7 @@ def read(pages: list[str]) -> list[dict]:
     for number, text in enumerate(pages, 1):
         for sentence in _sentences(text):
             quote = re.sub(r"^(?:\d+\.\d* ?)+", "", sentence).strip()
+            quote = re.sub(r"(?<=[.;]) \d+\.$", "", quote)  # the next heading's number
             # Drop the title and any page footer that run into the opening sentence.
             quote = re.sub(r"^.*?(?=This [A-Z][\w ]* is made )", "", quote)
             if (names := _PARTIES.search(quote)) and "party" not in done:
