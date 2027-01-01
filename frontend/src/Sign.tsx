@@ -204,15 +204,14 @@ function Result({ check, busy, onAgain }: { check: SignCheck; busy: boolean; onA
         return (
           <section key={id} className="board">
             <div className="heads">
-              <h3><small>You promise</small>{items[0]?.yours.company}</h3>
-              <h3><small>What backs it</small>{items[0]?.theirs.company}</h3>
+              <h3>Customer contract<small>{items[0]?.yours.company}</small></h3>
+              <h3>Vendor contract<small>{items[0]?.theirs.company}</small></h3>
             </div>
             <ul>
               {items.map((item, index) => (
                 <Link key={item.check} finding={item} place={index} open={open === keyOf(item)} onToggle={(next) => setPicked(next ? keyOf(item) : "none")} />
               ))}
             </ul>
-            <div className="feet" aria-hidden="true"><span /><span /></div>
           </section>
         );
       })}
@@ -220,31 +219,78 @@ function Result({ check, busy, onAgain }: { check: SignCheck; busy: boolean; onA
   );
 }
 
-const MEANS = { gap: "Does not hold.", holds: "Holds.", unknown: "Not settled." };
+type Words = { yours: (name: string) => string; theirs: (name: string) => string; gap: string; holds: string };
 
-/** One promise and what stands behind it. The thread snaps where it does not hold. */
+/** Each check in everyday words, so a number always says who owes what to whom. */
+const PLAIN: Record<string, Words> = {
+  uptime: {
+    yours: (name) => `You promise ${name}`,
+    theirs: (name) => `${name} promises you`,
+    gap: "You promise more than your vendor does",
+    holds: "Your vendor promises enough",
+  },
+  breach: {
+    yours: (name) => `You must tell ${name} within`,
+    theirs: (name) => `${name} must tell you within`,
+    gap: "Your vendor can tell you too late",
+    holds: "Your vendor must tell you in time",
+  },
+  payment: {
+    yours: (name) => `${name} pays you within`,
+    theirs: (name) => `You pay ${name} within`,
+    gap: "You pay before you get paid",
+    holds: "You get paid in time",
+  },
+  exit: {
+    yours: (name) => `${name} can leave you with notice of`,
+    theirs: (name) => `You can leave ${name} with notice of`,
+    gap: "Your customer can leave sooner than you can",
+    holds: "You can leave as fast as your customer",
+  },
+  liability: {
+    yours: (name) => `You could owe ${name} up to`,
+    theirs: (name) => `${name} could owe you up to`,
+    gap: "You could owe more than you can recover",
+    holds: "Your vendor’s limit covers yours",
+  },
+};
+
+function headline({ check, status, yours, theirs }: Finding): string {
+  if (status === "unknown") {
+    if (!yours.quote) return "Your customer’s contract does not seem to say";
+    if (!theirs.quote) return "Your vendor’s contract does not seem to say";
+    return "A person needs to check this";
+  }
+  if (status === "holds" && !yours.value) return "You did not promise this";
+  return PLAIN[check]![status];
+}
+
+/** One check, read left to right: what is wrong, what you promised, what your vendor promised. */
 function Link(props: { finding: Finding; place: number; open: boolean; onToggle: (open: boolean) => void }) {
   const { finding, open } = props;
+  const plain = PLAIN[finding.check]!;
   return (
     <li className={`link ${finding.status} ${open ? "open" : ""}`} style={{ "--wait": `${props.place * 0.16}s` } as CSSProperties}>
       <button className="ends" aria-expanded={open} onClick={() => props.onToggle(!open)}>
-        <span className="end"><small>{finding.title}</small><strong>{valueOf(finding.yours)}</strong></span>
-        <span className="between">
-          <Wire broken={finding.status === "gap"} live={finding.status === "holds"} />
-          <span className="sr-only">{MEANS[finding.status]}</span>
-          {finding.amount && <span className="amount"><CountUp value={finding.amount} wait={props.place * 160 + 400} />{finding.amount_label}</span>}
+        <span className="point">
+          <small>{finding.title}</small>
+          <b>{headline(finding)}</b>
+          {finding.amount && <span className="amount"><CountUp value={finding.amount} wait={props.place * 160 + 400} /> {finding.amount_label}</span>}
         </span>
-        <span className="end"><small>{finding.title}</small><strong>{valueOf(finding.theirs)}</strong></span>
+        <span className="end"><small>{plain.yours(finding.yours.company)}</small><strong>{valueOf(finding.yours)}</strong></span>
+        <span className="between"><Wire broken={finding.status === "gap"} live={finding.status === "holds"} /></span>
+        <span className="end"><small>{plain.theirs(finding.theirs.company)}</small><strong>{valueOf(finding.theirs)}</strong></span>
+        <span className="more">{open ? "Hide details" : finding.fix ? "See the exact words and the fix" : "See the exact words"}</span>
       </button>
       {open && (
         <div className="proofs">
-          <Proof side={finding.yours} />
           <div className="meaning">
             <p>{finding.impact}</p>
-            {finding.fix && <p><b>Fix:</b> {finding.fix}</p>}
             {finding.impact.includes("To check") && <p><a href="#/review">Open To check</a></p>}
           </div>
+          <Proof side={finding.yours} />
           <Proof side={finding.theirs} />
+          {finding.fix && <p className="fix"><b>How to fix it</b>{finding.fix}</p>}
         </div>
       )}
     </li>
@@ -290,7 +336,7 @@ function Proof({ side }: { side: Side }) {
   return (
     <div className="words">
       <p><mark>{side.quote}</mark></p>
-      <a href={`#/contracts/${side.document_id}/${side.term}`}>Open the contract</a>
+      <a href={`#/contracts/${side.document_id}/${side.term}`}>Open the contract{side.page ? ` at page ${side.page}` : ""}</a>
     </div>
   );
 }
