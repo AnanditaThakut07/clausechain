@@ -20,15 +20,17 @@ const RESULT: SignCheck = {
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function Front() {
+  // The small name in the bar takes over when the large one scrolls away.
+  const [named, setNamed] = useState(true);
   return (
     <div className="front">
-      <header className="front-bar">
-        <a className="brand" href="#/"><img src="/favicon.svg" alt="" width="30" height="30" />ClauseChain</a>
+      <header className={named ? "front-bar named" : "front-bar"}>
+        <a className="brand" href="#/"><img src="/favicon.svg" alt="" width="30" height="30" /><span>ClauseChain</span></a>
         <a className="button" href="#/contracts">Open the app</a>
       </header>
       <main>
-        <Opening />
-        <Problem />
+        <Opening onName={setNamed} />
+        <Gap />
         <Outage />
         <Repair />
         <section className="band">
@@ -62,21 +64,26 @@ const LINES: Record<Moment, string> = {
   thread: "And your promise hangs by a thread.",
 };
 
-/** Words rise into place one after another. */
-function Rise({ text, from = 0 }: { text: string; from?: number }) {
-  return text.split(" ").map((word, index) => (
-    <span className="rise" key={index}><span style={{ "--i": index + from } as CSSProperties}>{word}</span>{" "}</span>
-  ));
+/** A word that rises into place. */
+function Rise({ children, after = 0 }: { children: string; after?: number }) {
+  return <span className="rise"><span style={{ animationDelay: `${0.1 + after}s` }}>{children}</span></span>;
 }
 
 /** What the vendor promised on the left, what you promised on the right, and the rope between them. */
-function Opening() {
+function Opening({ onName }: { onName: (shown: boolean) => void }) {
+  const name = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const watch = new IntersectionObserver(([entry]) => onName(entry!.isIntersecting), { rootMargin: "-70px 0px 0px" });
+    watch.observe(name.current!);
+    return () => watch.disconnect();
+  }, [onName]);
   const [moment, setMoment] = useState<Moment>("whole");
   const story = () => document.getElementById("outage")?.scrollIntoView({ behavior: calm() ? "auto" : "smooth" });
 
   return (
     <section className={`opening ${moment}`}>
-      <h1><Rise text="Before you promise it," /> <em><Rise text="check you can keep it." from={4} /></em></h1>
+      <h1 ref={name} aria-label="ClauseChain"><Rise>Clause</Rise><em><Rise after={0.15}>Chain</Rise></em></h1>
+      <p className="tagline">Before you promise it, <em>check you can keep it.</em></p>
       <div className="rope-wrap">
         <Rope onMoment={setMoment} />
         <p className="tag"><strong>99.5%</strong> your vendor promises you</p>
@@ -94,18 +101,47 @@ function Opening() {
   );
 }
 
-const PROBLEM = "Your hosting company promises you 99.5%. You promise your customer 99.9%. It looks like nothing. It can be almost three hours a month, and every minute of it is yours to pay for.".split(" ");
+const ALLOWED = { customer: 43, vendor: 216 }; // minutes of downtime in a 30-day month
 
-/** The problem in one breath. Each word lights up as the page moves. */
-function Problem() {
-  const section = useRef<HTMLElement>(null);
-  const text = useRef<HTMLParagraphElement>(null);
-  useScrolled(section, (part) => text.current!.style.setProperty("--lit", String(Math.min(part * 1.15, 1) * (PROBLEM.length + 3))));
+/** The gap between two promises, drawn to scale. It plays by itself when it comes into view. */
+function Gap() {
+  const box = useRef<HTMLElement>(null);
+  const [part, setPart] = useState(calm() ? 1 : 0);
+  useEffect(() => {
+    if (calm()) return;
+    let frame = 0;
+    const watch = new IntersectionObserver(([entry]) => {
+      if (!entry!.isIntersecting) return;
+      watch.disconnect();
+      const began = performance.now();
+      const count = (now: number) => {
+        const done = Math.min(Math.max((now - began - 700) / 1500, 0), 1);
+        setPart(1 - (1 - done) ** 3);
+        if (done < 1) frame = requestAnimationFrame(count);
+      };
+      frame = requestAnimationFrame(count);
+      box.current!.classList.add("seen");
+    }, { threshold: 0.45 });
+    watch.observe(box.current!);
+    return () => {
+      watch.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+  const gap = Math.round((ALLOWED.vendor - ALLOWED.customer) * part);
+
   return (
-    <section className="problem" ref={section}>
-      <p ref={text}>
-        {PROBLEM.map((word, index) => <span key={index} style={{ "--i": index } as CSSProperties}>{word} </span>)}
-      </p>
+    <section className={calm() ? "gap-view seen" : "gap-view"} ref={box} style={{ "--share": ALLOWED.customer / ALLOWED.vendor } as CSSProperties}>
+      <h2>99.9% and 99.5% look the same. <em>They are not.</em></h2>
+      <div className="cords">
+        <p>Your customer allows <strong>43 minutes</strong> of downtime a month</p>
+        <div className="cord short" aria-hidden="true" />
+        <p>Your vendor allows itself <strong>3 hours 36 minutes</strong></p>
+        <div className="cord long" aria-hidden="true"><i /></div>
+        <div className="yours">
+          <p><strong>{Math.floor(gap / 60)} h {String(gap % 60).padStart(2, "0")} min</strong> is yours to pay for</p>
+        </div>
+      </div>
     </section>
   );
 }
@@ -147,7 +183,7 @@ function useScrolled(section: RefObject<HTMLElement | null>, onChange: (part: nu
 function Outage() {
   const section = useRef<HTMLElement>(null);
   const [minutes, setMinutes] = useState(0);
-  useScrolled(section, (part) => setMinutes(Math.round(Math.min(Math.max((part - 0.12) / 0.7, 0), 1) * LENGTH)));
+  useScrolled(section, (part) => setMinutes(Math.round(Math.min(Math.max((part - 0.06) / 0.8, 0), 1) * LENGTH)));
 
   const beat = BEATS.findLast((item) => minutes >= item.from)!;
   const broken = CUSTOMERS.filter((customer) => minutes > customer.limit);
