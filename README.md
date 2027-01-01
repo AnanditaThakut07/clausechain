@@ -15,6 +15,7 @@ Agentic AI Hackathon 2027, Problem Statement 4.
 - Add vendor and customer contracts as PDF or Word files, or load five fictional samples
 - See every contract on a living map, play a vendor outage, and watch which customer promises snap,
   when, and what you would owe and could claim back
+- Trace any verdict in an evidence graph, from the exact contract words through each check to the result
 - Find 16 key terms, such as dates, fees, uptime, credits, notice periods and liability limits
 - Click a term to see the exact words behind it highlighted in the original contract
 - Send anything unproven to a person, with the reason

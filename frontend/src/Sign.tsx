@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { api, type Contract, type Finding, type Side, type SignCheck } from "./api";
+import { Evidence } from "./Evidence";
 import { Wire } from "./Wire";
 
 const POLL = 600;
@@ -171,6 +172,7 @@ function Result({ check, busy, onAgain }: { check: SignCheck; busy: boolean; onA
   // Rows keep their place while results arrive, then the gaps move to the top.
   const findings = running ? check.findings : [...check.findings].sort((a, b) => ORDER[a.status] - ORDER[b.status]);
   const companies = [...new Set(check.findings.map((item) => item.theirs.document_id))];
+  const [view, setView] = useState<"pages" | "graph">("pages");
   const [picked, setPicked] = useState<string>();
   const first = findings.find((item) => item.theirs.document_id === companies[0]);
   const open = picked ?? (!running && first ? keyOf(first) : "");
@@ -190,7 +192,14 @@ function Result({ check, busy, onAgain }: { check: SignCheck; busy: boolean; onA
           {!running && <button onClick={onAgain} disabled={busy}>{busy ? "Starting…" : "Check again"}</button>}
         </div>
       </div>
-      {companies.map((id) => {
+      {!running && !!findings.length && (
+        <div className="tabs views">
+          <button aria-pressed={view === "pages"} onClick={() => setView("pages")}>Side by side</button>
+          <button aria-pressed={view === "graph"} onClick={() => setView("graph")}>Evidence graph</button>
+        </div>
+      )}
+      {view === "graph" && !running && <Evidence check={check} title={verdict(findings)} />}
+      {(view === "pages" || running) && companies.map((id) => {
         const items = findings.filter((item) => item.theirs.document_id === id);
         return (
           <section key={id} className="board">
