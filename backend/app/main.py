@@ -2,6 +2,7 @@
 
 from contextlib import asynccontextmanager
 from pathlib import PurePosixPath
+from threading import Thread
 from typing import Annotated, Literal
 from uuid import UUID
 
@@ -59,10 +60,14 @@ from .schemas import (
 from .terms import TERMS, display
 from .timeline import calendar_file, events_for, today_in_india
 
+backup = {"state": "checking"}
+
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     prepare(engine)
+    # In the background, so that the first visitor does not wait for it.
+    Thread(target=lambda: backup.update(state=ai.try_backup()), daemon=True).start()
     yield
 
 
@@ -134,7 +139,7 @@ def find(db: Session, workspace: UUID, document_id: UUID) -> Document:
 @app.get("/api/health")
 def health(db: Db) -> dict:
     db.execute(text("SELECT 1"))
-    return {"status": "ok", "version": app.version}
+    return {"status": "ok", "version": app.version, "backup_ai": backup["state"]}
 
 
 @app.get(BASE + "/documents")

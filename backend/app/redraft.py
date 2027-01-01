@@ -280,7 +280,7 @@ def _write(gaps: dict[str, dict[str, Ask]]) -> dict[str, Draft]:
         if not left:
             break
         try:
-            reply = ai.ask_gemini(_WRITE, _question(left), _schema(left))
+            reply = ai.ask(_WRITE, _question(left), _schema(left))
         except ai.AiUnavailable:
             break
         for item in reply.get("fixes") or []:

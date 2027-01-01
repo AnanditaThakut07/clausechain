@@ -228,3 +228,35 @@ def test_busy_model_is_asked_twice_but_a_used_up_quota_is_not(client, base, nimb
     services.gemini, services.groq = 503, [GOOD]
     assert read(client, base, nimbus)["read_by"] == "groq"
     assert services.calls == ["gemini"] * 4 + ["groq"]
+
+
+def test_groq_also_backs_up_the_other_questions(monkeypatch):
+    sent = []
+
+    def post(url, json, **_):
+        sent.append((url, json))
+        request = httpx.Request("POST", url)
+        if "googleapis" in url:
+            return httpx.Response(429, request=request)
+        message = {"message": {"content": '{"links": []}'}}
+        return httpx.Response(200, json={"choices": [message]}, request=request)
+
+    monkeypatch.setattr(ai.httpx, "post", post)
+    monkeypatch.setattr(ai, "settings", replace(settings, gemini_api_key="x", groq_api_key="y"))
+    pair = {"type": "object", "properties": {"id": {"type": "string"}}, "required": ["id"]}
+    links = {"type": "array", "items": pair}
+    schema = {"type": "object", "properties": {"links": links}, "required": ["links"]}
+    assert ai.ask("Link them.", "{}", schema) == {"links": []}
+    asked = sent[-1][1]["response_format"]["json_schema"]["schema"]
+    assert asked["additionalProperties"] is False
+    assert asked["properties"]["links"]["items"]["additionalProperties"] is False
+
+
+@pytest.mark.parametrize("groq, state", [([GOOD], "ready"), ([], "wrong answer"), (401, "refused")])
+def test_backup_is_tried_before_it_is_needed(services, groq, state):
+    services.groq = groq
+    assert ai.try_backup().startswith(state)
+
+
+def test_missing_backup_key_is_reported():
+    assert ai.try_backup() == "not set"

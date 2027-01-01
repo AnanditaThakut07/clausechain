@@ -94,7 +94,7 @@ def begin(db: Session, customer: Document) -> SignCheck:
     workspace, customer_id = customer.workspace_id, customer.id
     db.commit()  # do not hold a transaction open while the AI answers
     try:
-        reply = ai.ask_gemini(_SUGGEST, json.dumps(question, ensure_ascii=False), _SUGGEST_SCHEMA)
+        reply = ai.ask(_SUGGEST, json.dumps(question, ensure_ascii=False), _SUGGEST_SCHEMA)
         answers = {str(item["id"]): item for item in reply["vendors"]}
     except (ai.AiUnavailable, LookupError, TypeError):
         log.warning("No vendor suggestions")

@@ -168,7 +168,7 @@ def suggest(db: Session, workspace: str) -> list[SuggestedLink]:
     if not question["customers"] or not question["vendors"]:
         return []
     ids = [[item["id"] for item in question[side]] for side in ("customers", "vendors")]
-    reply = ai.ask_gemini(_SUGGEST, json.dumps(question, ensure_ascii=False), _schema(*ids))
+    reply = ai.ask(_SUGGEST, json.dumps(question, ensure_ascii=False), _schema(*ids))
     found: dict[tuple[str, str], SuggestedLink] = {}
     for item in reply.get("links") or []:
         if not isinstance(item, dict):

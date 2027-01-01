@@ -175,7 +175,17 @@ def _gemini(pages: list[str], model: str) -> str:
     return _gemini_json(model, INSTRUCTIONS, _prompt(pages), SCHEMA)
 
 
-def _groq(pages: list[str], model: str) -> str:
+def _closed(schema):
+    """Groq only accepts schemas that forbid extra fields on every object."""
+    if isinstance(schema, list):
+        return [_closed(item) for item in schema]
+    if not isinstance(schema, dict):
+        return schema
+    closed = {key: _closed(value) for key, value in schema.items()}
+    return closed | {"additionalProperties": False} if schema.get("type") == "object" else closed
+
+
+def _groq_json(model: str, instructions: str, prompt: str, schema: dict) -> str:
     response = httpx.post(
         "https://api.groq.com/openai/v1/chat/completions",
         headers={"Authorization": f"Bearer {settings.groq_api_key}"},
@@ -183,18 +193,22 @@ def _groq(pages: list[str], model: str) -> str:
             "model": model,
             "temperature": 0,
             "messages": [
-                {"role": "system", "content": INSTRUCTIONS},
-                {"role": "user", "content": _prompt(pages)},
+                {"role": "system", "content": instructions},
+                {"role": "user", "content": prompt},
             ],
             "response_format": {
                 "type": "json_schema",
-                "json_schema": {"name": "contract_terms", "strict": True, "schema": SCHEMA},
+                "json_schema": {"name": "answer", "strict": True, "schema": _closed(schema)},
             },
         },
         timeout=settings.ai_timeout,
     )
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"]
+
+
+def _groq(pages: list[str], model: str) -> str:
+    return _groq_json(model, INSTRUCTIONS, _prompt(pages), SCHEMA)
 
 
 def _valid(model: type[BaseModel], items: list) -> list:
@@ -248,16 +262,35 @@ def read(pages: list[str]) -> tuple[str, Answer]:
     raise AiUnavailable
 
 
-def ask_gemini(instructions: str, prompt: str, schema: dict) -> dict:
-    """Ask for JSON, trying each Gemini model in turn."""
-    for model in settings.gemini_models if settings.gemini_api_key else ():
+def ask(instructions: str, prompt: str, schema: dict) -> dict:
+    """Ask for JSON, trying each Gemini model in turn and then Groq."""
+    attempts = []
+    if settings.gemini_api_key:
+        attempts += [(_gemini_json, model) for model in settings.gemini_models]
+    if settings.groq_api_key:
+        attempts.append((_groq_json, settings.groq_model))
+    for call, model in attempts:
         try:
-            answer = json.loads(patiently(_gemini_json, model, instructions, prompt, schema))
+            answer = json.loads(patiently(call, model, instructions, prompt, schema))
             if isinstance(answer, dict):
                 return answer
         except (httpx.HTTPError, LookupError, TypeError, ValueError) as error:
             log.warning("%s gave no usable answer: %s", model, type(error).__name__)
     raise AiUnavailable
+
+
+def try_backup() -> str:
+    """Ask Groq to read one sentence, to know that it works before it is needed."""
+    if not settings.groq_api_key:
+        return "not set"
+    sentence = "4.1 The Supplier shall keep each server available for at least 99.5% of each month."
+    try:
+        claims = parse_answer(_groq([sentence], settings.groq_model)).terms
+    except httpx.HTTPStatusError as error:
+        return f"refused: HTTP {error.response.status_code}"
+    except (httpx.HTTPError, LookupError, TypeError, ValueError) as error:
+        return f"failed: {type(error).__name__}"
+    return "ready" if any(claim.number == 99.5 for claim in claims) else "wrong answer"
 
 
 def look_again(pages: list[str], key: str) -> list[Claim]:
@@ -268,6 +301,6 @@ The first reading found nothing for "{key}". Report only this term now, and no o
 Look for indirect wording too. A liability limit may be written as "fees paid in the previous
 12 months": quote it and leave the number null. If the contract truly says nothing, return
 empty lists."""
-    data = ask_gemini(INSTRUCTIONS + focus, _prompt(pages), SCHEMA)
+    data = ask(INSTRUCTIONS + focus, _prompt(pages), SCHEMA)
     items = data.get("terms")
     return [c for c in _valid(Claim, items if isinstance(items, list) else []) if c.key == key]
