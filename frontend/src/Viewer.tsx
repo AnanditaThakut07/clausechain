@@ -43,7 +43,7 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
       ...next.obligations.map(dutyItem),
     ];
     const first =
-      all.find((item) => item.rowId === openTerm || item.key === openTerm) ?? all.find((item) => !item.review_reason);
+      (openTerm && all.find((item) => item.rowId === openTerm || item.key === openTerm)) || all.find((item) => !item.review_reason);
     setSelected(first?.rowId);
     setTab(first?.rowId.startsWith("duty") ? "duties" : "terms");
   }

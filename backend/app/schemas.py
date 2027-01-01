@@ -104,6 +104,14 @@ class ChoiceIn(BaseModel):
 class Summary(BaseModel):
     to_check: int
     alerts: int
+    contracts: int
+    unread: int
+    unlinked: int  # customers with no vendor on the map
+    # How far the user has got with each step of the guide.
+    read: bool
+    checked: bool
+    fixed: bool
+    decided: bool
 
 
 class Side(BaseModel):

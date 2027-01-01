@@ -10,7 +10,7 @@ import { Stage, type StageLink } from "./Stage";
  * Every value on it comes from the sample contracts, and the graph is a saved result of a real check.
  */
 
-const TRY = "#/contracts/samples";
+const TRY = "#/start";
 const RESULT: SignCheck = {
   id: "example", document_id: "meridian", status: "done", used_ai: true, vendors: [], steps: [], outdated: false,
   findings: example as Finding[],
@@ -26,7 +26,7 @@ export function Front() {
     <div className="front">
       <header className={named ? "front-bar named" : "front-bar"}>
         <a className="brand" href="#/"><img src="/favicon.svg" alt="" width="30" height="30" /><span>ClauseChain</span></a>
-        <a className="button" href="#/contracts">Open the app</a>
+        <a className="button" href="#/start">Open the app</a>
       </header>
       <main>
         <Opening onName={setNamed} />

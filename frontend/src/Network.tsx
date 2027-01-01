@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { api, type ContractMap, type MapNode, type OutageStep, type Pair, type VendorOutage } from "./api";
+import { markPlayed } from "./Guide";
 import { Stage, type StageLink } from "./Stage";
 
 const keyOf = (pair: Pair) => `${pair.customer_id} ${pair.vendor_id}`;
@@ -53,6 +54,9 @@ export function Network() {
     return () => cancelAnimationFrame(frame);
   }, [playing, outage]);
 
+  const broke = !!step?.broken.length;
+  useEffect(() => { if (broke) markPlayed(); }, [broke]);
+
   function play() {
     if (playing) return setPlaying(false);
     position.current = outage && minutes < outage.max_minutes ? minutes : 0;
@@ -63,10 +67,12 @@ export function Network() {
     setBusy("suggest");
     setError("");
     try {
-      setDraft(await api.suggestLinks());
+      const kept = (map?.links ?? []).map(({ customer_id, vendor_id }) => ({ customer_id, vendor_id }));
+      const known = new Set(kept.map(keyOf));
+      setDraft([...kept, ...(await api.suggestLinks()).filter((pair) => !known.has(keyOf(pair)))]);
     } catch (reason) {
       setError((reason as Error).message);
-      setDraft([]);
+      setDraft(map?.links ?? []);
     } finally {
       setBusy("");
     }
@@ -109,6 +115,7 @@ export function Network() {
   const vendors = map?.nodes.filter((node) => node.role === "vendor") ?? [];
   const customers = map?.nodes.filter((node) => node.role === "customer") ?? [];
   const ready = !!vendors.length && !!customers.length;
+  const unlinked = customers.some((node) => !map?.links.some((link) => link.customer_id === node.id));
   const unread = map?.nodes.some((node) => !node.read);
 
   const links: StageLink[] = draft
@@ -126,9 +133,16 @@ export function Network() {
       <div className="page-head">
         <h1>Contract map</h1>
         {!!map?.links.length && !draft && (
-          <button onClick={() => setDraft(map.links.map(({ customer_id, vendor_id }) => ({ customer_id, vendor_id })))}>
-            Change connections
-          </button>
+          <div className="actions">
+            {unlinked && (
+              <button className="primary" onClick={connect} disabled={!!busy || unread}>
+                {busy ? "Reading your contracts…" : "Connect my contracts"}
+              </button>
+            )}
+            <button onClick={() => setDraft(map.links.map(({ customer_id, vendor_id }) => ({ customer_id, vendor_id })))}>
+              Change connections
+            </button>
+          </div>
         )}
       </div>
       {error && <p className="error" role="alert">{error}</p>}
@@ -190,7 +204,7 @@ export function Network() {
                   <strong>{duration(minutes)}</strong>
                 </label>
                 <div className="slide">
-                  <button className="primary" onClick={play}>{playing ? "Pause" : "Play the outage"}</button>
+                  <button className={unlinked ? undefined : "primary"} onClick={play}>{playing ? "Pause" : "Play the outage"}</button>
                   <div>
                     <input
                       id="minutes" type="range" min={0} max={outage.max_minutes} value={minutes}

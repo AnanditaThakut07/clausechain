@@ -414,7 +414,82 @@ fieldset { border: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
 legend { font-weight: 600; margin-bottom: 0.25rem; }
 dialog .choice { display: flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; font-weight: 400; }
 
+/* The guide: five beads on the thread, and what to do on this page. */
+.guide { display: grid; gap: 0.75rem; max-width: 84rem; margin: 1.25rem 2rem 0; padding: 0.9rem 1.1rem; background: linear-gradient(150deg, #18232d, #121a22); border: 1px solid #22303c; border-radius: 10px; }
+.guide ol, .path { list-style: none; margin: 0; padding: 0; }
+.guide ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.guide li { position: relative; }
+.guide li + li::before { content: ""; position: absolute; top: 50%; right: calc(100% + 0.5rem); width: calc(100% - 7rem); height: 2px; background: var(--line); }
+.guide li.done + li::before { background: var(--hold); }
+.guide li a { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.2rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.guide li a:hover, .guide [aria-current] { color: var(--ink); }
+.guide [aria-current] { font-weight: 650; }
+.guide i, .path i { flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 2px solid #41566a; border-radius: 50%; font: 600 0.9rem/1 "Instrument Sans Variable", sans-serif; }
+.guide [aria-current] i, .path .next i { border-color: transparent; background: var(--warm); color: #1c0f0c; box-shadow: 0 0 18px -2px rgb(255 125 95 / 0.8); }
+.guide .done i, .path .done i { border-color: var(--hold); color: var(--hold); }
+.guide .done [aria-current] i { background: var(--hold); color: #06281d; box-shadow: none; }
+.guide-now { display: flex; align-items: center; gap: 0.75rem 1rem; }
+.guide-now p { flex: 1; color: #c6d2dc; text-wrap: pretty; }
+.guide-now strong, .guide-now b { color: var(--ink); }
+.guide-now strong { font: 480 1.15em/1.3 var(--serif); margin-right: 0.35em; }
+.guide .button { text-decoration: none; white-space: nowrap; }
+.guide-hide, .guide-show { border: 0; background: none; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.guide-hide { padding: 0 0.25rem; }
+.guide-next { position: fixed; z-index: 20; right: 1.5rem; bottom: 1.5rem; box-shadow: 0 10px 36px -4px #000; animation: rise 0.35s ease-out; }
+.guide-show { margin: 0.75rem 1.1rem -1rem; }
+
+/* Start here */
+.begin { display: grid; gap: clamp(2.5rem, 6vh, 4rem); }
+.story { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; gap: 2rem clamp(2rem, 6vw, 6rem); }
+.story > div:first-child { display: grid; gap: 1.4rem; }
+.story h1 { font-size: clamp(2.5rem, 5.4vw, 5rem); font-weight: 340; line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
+.story h1 em { color: transparent; background: var(--warm); background-clip: text; padding: 0 0.08em 0.1em; margin-left: -0.08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.story p:not(.muted) { max-width: 36rem; font-size: 1.2rem; color: #c6d2dc; }
+.story .picture p { font-size: 1rem; }
+.story .button { text-decoration: none; }
+.picture { display: grid; justify-items: center; }
+.who { display: grid; width: min(100%, 17rem); padding: 0.8rem 1.1rem; background: linear-gradient(160deg, #1b2732, #121a22); border: 1px solid var(--line); border-radius: 10px; }
+.who small { color: var(--muted); }
+.who strong { font: 480 1.35rem/1.25 var(--serif); }
+.who.you { border-color: transparent; background: linear-gradient(var(--raised), var(--raised)) padding-box, var(--warm) border-box; }
+.cable { display: grid; grid-template-columns: 1fr 1.25rem 1fr; align-items: center; gap: 0.9rem; width: 100%; height: 5.2rem; }
+.cable svg { grid-column: 2; width: 100%; height: 100%; overflow: visible; }
+.cable path { fill: none; stroke: #d9c49a; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.cable p { max-width: 9rem; color: var(--muted); line-height: 1.3; }
+.cable b { color: var(--ink); }
+.cable.weak b { color: var(--thread); }
+.cable.weak path { stroke: var(--thread); stroke-dasharray: 0.07 0.05; filter: drop-shadow(0 0 5px rgb(255 97 104 / 0.8)); animation: strain 2.4s ease-in-out infinite alternate; }
+@keyframes strain { to { stroke-dasharray: 0.045 0.075; opacity: 0.65; } }
+.path.path { position: relative; display: grid; margin: 0 -1rem; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.path li { position: relative; }
+.path li + li::before { content: ""; position: absolute; top: 1.9rem; right: calc(100% - 1rem); width: calc(100% - 3.9rem); height: 2px; background: linear-gradient(90deg, var(--thread), var(--glow)); opacity: 0.55; }
+.path li.done + li::before { background: var(--hold); opacity: 1; }
+.path a { display: grid; align-content: start; gap: 0.55rem; height: 100%; padding: 1rem; border-radius: 10px; text-decoration: none; transition: background 0.2s; }
+.path a:hover { background: #16202a; }
+.path i { background: var(--desk); }
+.path h2 { font-size: 1.7rem; }
+.path p, .notes p, .notes dd { color: var(--muted); }
+.notes { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2rem clamp(2rem, 6vw, 6rem); padding: 1.75rem 0 0; border-top: 1px solid var(--line); }
+.notes section { display: grid; gap: 0.75rem; align-content: start; }
+.notes a { color: var(--ink); font-weight: 600; }
+.notes dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; margin: 0; }
+.notes dt { font-weight: 600; }
+.notes dd { margin: 0; }
+
 @media (max-width: 860px) {
+  .guide { margin: 0.9rem 1rem 0; }
+  .guide li a { display: grid; justify-items: center; gap: 0.2rem; font-size: 0.85rem; }
+  .guide li + li::before { top: 0.95rem; right: calc(50% + 1.2rem); width: calc(100% - 2.4rem); }
+  .guide-now { flex-wrap: wrap; }
+  .guide-now p { flex-basis: 100%; }
+  .guide-hide { margin-left: auto; }
+  .story, .notes, .notes dl, .path.path { grid-template-columns: minmax(0, 1fr); }
+  .path.path { margin: 0; }
+  .path a { grid-template-columns: auto minmax(0, 1fr); gap: 0.2rem 1rem; padding: 0.9rem 0; }
+  .path p { grid-column: 2; }
+  .path h2 { align-self: center; }
+  .path li + li::before { top: auto; bottom: calc(100% - 0.9rem); left: calc(0.95rem - 1px); right: auto; width: 2px; height: calc(100% - 3.7rem); }
+  .notes { padding: 1.5rem 0 0; }
   .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .rail { position: static; height: auto; flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.75rem 1rem; }
   .rail nav { display: flex; width: 100%; overflow-x: auto; }

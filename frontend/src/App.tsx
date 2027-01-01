@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
-import { api } from "./api";
 import { Audit } from "./Audit";
 import { Contracts } from "./Contracts";
 import { Front } from "./Front";
+import { Guide, useProgress } from "./Guide";
 import { Network } from "./Network";
 import { Light } from "./Light";
 import { Review } from "./Review";
 import { Sign } from "./Sign";
+import { Start } from "./Start";
 import { Timeline } from "./Timeline";
 
-const SCREENS = { contracts: "Contracts", map: "Contract map", sign: "Can I sign?", timeline: "Timeline", review: "To check", audit: "Audit log" } as const;
+const SCREENS = { start: "Start here", contracts: "Contracts", sign: "Can I sign?", map: "Contract map", timeline: "Timeline", review: "To check", audit: "Audit log" } as const;
 type Screen = keyof typeof SCREENS;
 
 /** The plain address is the front page. Others look like #/timeline or #/contracts/<contract id>/<term key>. */
@@ -24,24 +25,15 @@ export function App() {
   useEffect(() => {
     const update = () => setRoute((old) => {
       const next = route();
-      if ((next.screen === "front") !== (old.screen === "front")) scrollTo(0, 0);
+      if (next.screen !== old.screen) scrollTo(0, 0);
       return next;
     });
     addEventListener("hashchange", update);
     return () => removeEventListener("hashchange", update);
   }, []);
 
-  const [counts, setCounts] = useState<Partial<Record<Screen, number>>>({});
-  useEffect(() => {
-    const load = () =>
-      api.summary().then(
-        (found) => setCounts({ timeline: found.alerts, review: found.to_check }),
-        () => undefined, // the badges are extra, so a failure here stays quiet
-      );
-    load();
-    addEventListener("clausechain:changed", load);
-    return () => removeEventListener("clausechain:changed", load);
-  }, []);
+  const now = useProgress();
+  const counts: Partial<Record<Screen, number>> = { timeline: now?.alerts, review: now?.to_check };
 
   if (screen === "front") return <><Light /><Front /></>;
 
@@ -64,6 +56,8 @@ export function App() {
         <p className="rail-note">Supports your decisions. Does not give legal advice.</p>
       </header>
       <main>
+        {screen !== "start" && <Guide screen={screen} now={now} />}
+        {screen === "start" && <Start now={now} />}
         {screen === "contracts" && <Contracts openId={contract} openTerm={term} />}
         {screen === "map" && <Network />}
         {screen === "sign" && <Sign openId={contract} />}

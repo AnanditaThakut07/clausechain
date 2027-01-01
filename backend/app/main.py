@@ -22,7 +22,16 @@ from . import agent, ai, network, redraft, review
 from .config import settings
 from .db import engine, get_db, prepare
 from .documents import DuplicateDocument, add_document, load_samples, record
-from .models import AuditEvent, Document, Obligation, RenewalChoice, SignCheck, Term
+from .models import (
+    AuditEvent,
+    Document,
+    Fix,
+    Obligation,
+    RenewalChoice,
+    SignCheck,
+    SupportLink,
+    Term,
+)
 from .parsing import UnreadableFile, render_page
 from .reading import read_document as read_terms
 from .schemas import (
@@ -312,9 +321,31 @@ def decide(
 
 @app.get(BASE + "/summary")
 def summary(workspace: UUID, db: Db) -> Summary:
+    mine = Document.workspace_id == str(workspace)
+    documents = db.execute(select(Document.id, Document.role, Document.read_by).where(mine)).all()
+
+    linked = set(
+        db.scalars(
+            select(SupportLink.customer_id)
+            .join(Document, Document.id == SupportLink.customer_id)
+            .where(mine)
+        )
+    )
+
+    def some(key, *conditions) -> bool:
+        query = select(key).join(Document, Document.id == key).where(mine, *conditions)
+        return db.scalar(query.limit(1)) is not None
+
     return Summary(
         to_check=len(review.queue(db, str(workspace))),
         alerts=sum(event.alert for event in all_events(db, workspace).events),
+        contracts=len(documents),
+        unread=sum(not read_by for *_, read_by in documents),
+        unlinked=sum(r == "customer" and key not in linked for key, r, _ in documents),
+        read={role for _, role, read_by in documents if read_by} == {"vendor", "customer"},
+        checked=some(SignCheck.document_id, SignCheck.status == "done"),
+        fixed=some(Fix.customer_id, Fix.state != "draft"),
+        decided=some(RenewalChoice.document_id),
     )
 
 

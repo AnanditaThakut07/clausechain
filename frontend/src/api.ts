@@ -229,6 +229,8 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
         : "The server did not respond properly. Try again in a minute.",
     );
   }
+  // Tell the menu and the guide that their counts may have changed.
+  if (init?.method) dispatchEvent(new Event("clausechain:changed"));
   return response.status === 204 ? (undefined as T) : response.json();
 }
 
@@ -237,18 +239,30 @@ const json = (body: unknown) => ({
   body: JSON.stringify(body),
 });
 
-/** Send JSON, then tell the menu that its counts may have changed. */
+/** Send JSON when no answer is needed. */
 async function send(method: string, path: string, body: unknown): Promise<void> {
   await request<void>(path, {
     method,
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
-  dispatchEvent(new Event("clausechain:changed"));
+}
+
+export interface Summary {
+  to_check: number;
+  alerts: number;
+  contracts: number;
+  unread: number;
+  /** Customers with no vendor on the map. */
+  unlinked: number;
+  read: boolean;
+  checked: boolean;
+  fixed: boolean;
+  decided: boolean;
 }
 
 export const api = {
-  summary: () => request<{ to_check: number; alerts: number }>("/summary"),
+  summary: () => request<Summary>("/summary"),
   review: () => request<ReviewItem[]>("/review"),
   decide: (item: ReviewItem, decision: Decision) =>
     send("POST", `/documents/${item.document_id}/review/${item.type}/${item.id}`, decision),

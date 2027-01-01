@@ -55,7 +55,6 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
       const rest = (contracts ?? []).filter((item) => item.id !== contract.id);
       setContracts(rest);
       setSelected(rest[0]?.id);
-      dispatchEvent(new Event("clausechain:changed"));
     } catch (reason) {
       setError((reason as Error).message);
     }
@@ -69,7 +68,6 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
   }, [reading]);
 
   function update(changed: Contract) {
-    dispatchEvent(new Event("clausechain:changed"));
     setContracts((items) => items?.map((item) => (item.id === changed.id ? changed : item)));
   }
 
@@ -82,7 +80,7 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
         {!!contracts?.length && (
           <div className="actions">
             <a className="button" href="#/map">See the contract map</a>
-            <button className="primary" onClick={() => dialog.current?.showModal()}>Add contract</button>
+            <button onClick={() => dialog.current?.showModal()}>Add contract</button>
           </div>
         )}
       </div>
