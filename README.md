@@ -12,6 +12,8 @@ Agentic AI Hackathon 2027, Problem Statement 4.
 
 - Ask "Can I sign this?" and an agent compares uptime, breach notice, payment, exit notice and
   liability with the vendors behind the service, and shows each gap in rupees with a fix
+- Let the agent write safer wording for every gap, approve or edit each clause, and get one ready email
+  for each company to ask
 - Add vendor and customer contracts as PDF or Word files, or load five fictional samples
 - See every contract on a living map, play a vendor outage, and watch which customer promises snap,
   when, and what you would owe and could claim back
@@ -48,6 +50,18 @@ file's AI answer is saved, so the same contract is never sent twice.
 
 The agent cannot finish early: if it stops or cannot be reached, code runs the checks that are left.
 A missing or unproven term is shown as not settled, never as safe.
+
+## How a gap gets fixed
+
+1. Plain code works out the value that would close the gap.
+2. The AI chooses which company to ask, says why, and rewrites the clause. It may only give that company
+   a true reason, and may not name your other company.
+3. Plain code checks the new clause the way it checks a contract: it must state the new value, must not
+   state the old one and may not add any other number. Wording that fails goes back to the AI once, and
+   is then replaced by a standard clause.
+4. You switch company, edit or approve. Your own edits go through the same check.
+5. Approved clauses become one email per company. ClauseChain never sends it. You do.
+6. The gap closes only when you record that they agreed.
 
 ## How the contract map works
 

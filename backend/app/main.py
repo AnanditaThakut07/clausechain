@@ -18,7 +18,7 @@ from fastapi import (
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session, selectinload, sessionmaker
 
-from . import agent, ai, network, review
+from . import agent, ai, network, redraft, review
 from .config import settings
 from .db import engine, get_db, prepare
 from .documents import DuplicateDocument, add_document, load_samples, record
@@ -31,6 +31,9 @@ from .schemas import (
     Decision,
     DocumentDetail,
     DocumentOut,
+    FixChange,
+    FixesOut,
+    FixWanted,
     LinksIn,
     MapOut,
     ObligationOut,
@@ -360,6 +363,41 @@ def run_check(
 @app.get(BASE + "/checks/{check_id}")
 def read_check(workspace: UUID, check_id: UUID, db: Db) -> SignCheckOut:
     return agent.rescue(db, find_check(db, workspace, check_id))
+
+
+@app.get(BASE + "/checks/{check_id}/fixes")
+def list_fixes(workspace: UUID, check_id: UUID, db: Db) -> FixesOut:
+    return redraft.listing(db, find_check(db, workspace, check_id))
+
+
+@app.post(BASE + "/checks/{check_id}/fixes")
+def write_fixes(workspace: UUID, check_id: UUID, db: Db, body: FixWanted | None = None) -> FixesOut:
+    check = find_check(db, workspace, check_id)
+    try:
+        redraft.write(db, check, (body.check, body.vendor_id, body.side) if body else None)
+    except redraft.CannotFix as error:
+        raise HTTPException(422, str(error)) from error
+    return redraft.listing(db, check)
+
+
+@app.patch(BASE + "/checks/{check_id}/fixes/{fix_id}")
+def change_fix(workspace: UUID, check_id: UUID, fix_id: int, body: FixChange, db: Db) -> FixesOut:
+    check = find_check(db, workspace, check_id)
+    try:
+        redraft.change(db, check, fix_id, body.clause, body.state)
+    except redraft.CannotFix as error:
+        raise HTTPException(422, str(error)) from error
+    return redraft.listing(db, check)
+
+
+@app.post(BASE + "/checks/{check_id}/letters/{document_id}/sent")
+def letter_sent(workspace: UUID, check_id: UUID, document_id: UUID, db: Db) -> FixesOut:
+    check = find_check(db, workspace, check_id)
+    try:
+        redraft.mark_sent(db, check, str(document_id))
+    except redraft.CannotFix as error:
+        raise HTTPException(422, str(error)) from error
+    return redraft.listing(db, check)
 
 
 @app.get(BASE + "/audit")

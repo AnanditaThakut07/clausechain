@@ -139,6 +139,32 @@ class SignCheck(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now, onupdate=now)
 
 
+class Fix(Base):
+    """New wording that would close one gap, and how far it has got."""
+
+    __tablename__ = "fixes"
+    __table_args__ = (UniqueConstraint("customer_id", "vendor_id", "topic"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    customer_id: Mapped[str] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), index=True
+    )
+    vendor_id: Mapped[str] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), index=True
+    )
+    topic: Mapped[str] = mapped_column(String(12))  # a key of compare.CHECKS
+    side: Mapped[str] = mapped_column(String(10))  # customer | vendor: whose contract changes
+    old_quote: Mapped[str] = mapped_column(Text)
+    target: Mapped[float]
+    clause: Mapped[str] = mapped_column(Text)
+    reason: Mapped[str] = mapped_column(Text)  # told to the other company
+    why: Mapped[str | None] = mapped_column(Text)  # told to the user
+    written_by: Mapped[str] = mapped_column(String(10))  # ai | template | person
+    tries: Mapped[int]
+    state: Mapped[str] = mapped_column(String(10))  # draft | approved | sent | agreed
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
 class SavedReading(Base):
     """An AI answer kept by file fingerprint, so the same file is never paid for twice."""
 

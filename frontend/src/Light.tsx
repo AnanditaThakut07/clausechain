@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 /** The boxes that light up. Empty space around them stays dark. */
-const BOXES = ".check, .link, .stage, .stage-wrap, .graph-wrap, .contract, .term, .chart-wrap, .upcoming li, .vendors label, tbody tr";
+const BOXES = ".check, .link, .stage, .stage-wrap, .graph-wrap, .letter, .contract, .term, .chart-wrap, .upcoming li, .vendors label, tbody tr";
 
 /** A warm light inside the box under the mouse. It stops at that box's edges. */
 export function Light() {

@@ -159,6 +159,51 @@ class VendorsIn(BaseModel):
     vendor_ids: list[str] = Field(min_length=1, max_length=5)
 
 
+class FixOut(BaseModel):
+    id: int
+    check: str
+    vendor_id: str
+    side: Literal["customer", "vendor"]
+    company: str
+    old_value: str
+    new_value: str
+    old_quote: str
+    clause: str
+    reason: str
+    why: str | None
+    written_by: Literal["ai", "template", "person"]
+    tries: int
+    state: Literal["draft", "approved", "sent", "agreed"]
+    proof: list[str]
+
+
+class Letter(BaseModel):
+    """One email to one company, with every approved change for it."""
+
+    document_id: str
+    company: str
+    side: Literal["customer", "vendor"]
+    subject: str
+    body: str
+    changes: int
+
+
+class FixesOut(BaseModel):
+    fixes: list[FixOut]
+    letters: list[Letter]
+
+
+class FixWanted(BaseModel):
+    check: Literal["uptime", "breach", "payment", "exit", "liability"]
+    vendor_id: str
+    side: Literal["customer", "vendor"]
+
+
+class FixChange(BaseModel):
+    clause: str | None = Field(default=None, min_length=1, max_length=2000)
+    state: Literal["draft", "approved", "agreed", "sent"] | None = None
+
+
 class MapNode(BaseModel):
     id: str
     name: str

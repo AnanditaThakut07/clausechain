@@ -229,3 +229,8 @@ _RULES = {
     "exit": _exit,
     "liability": _liability,
 }
+
+
+def holds(check: str, customer: Document, vendor: Document, yours: Term, theirs: Term) -> bool:
+    """Would this check pass with these two values?"""
+    return _RULES[check](customer, vendor, yours, theirs)["status"] == "holds"

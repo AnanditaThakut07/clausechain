@@ -262,8 +262,39 @@ a { color: inherit; text-underline-offset: 3px; }
 .proofs { padding: 0 1.25rem 1.25rem; animation: rise 0.35s ease-out; }
 .proofs .words { padding: 0.25rem 1rem 0; grid-column: 2; }
 .proofs .words + .words { grid-column: 4; }
-.fix { grid-column: 1 / -1; margin: 1.1rem 0 0; padding: 0.8rem 1rem; border-radius: 10px; background: rgb(69 214 168 / 0.1); border: 1px solid rgb(69 214 168 / 0.35); }
-.fix b { display: block; color: var(--hold); }
+.fix { grid-column: 1 / -1; display: grid; gap: 0.8rem; justify-items: start; margin: 1.1rem 0 0; padding: 1rem; border-radius: 10px; background: rgb(69 214 168 / 0.08); border: 1px solid rgb(69 214 168 / 0.35); animation: rise 0.35s ease-out; }
+.fix b { display: block; color: var(--hold); font-size: 1.1rem; }
+.fix > .muted, .letter .muted { font-size: 0.9rem; }
+.fix-head { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 0.75rem 2rem; }
+.fix-head > p { flex: 1 1 22rem; }
+.fix-head .tabs { flex: 0 1 26rem; margin: 0; }
+.fix .tabs button { font-size: 0.9rem; }
+.fix blockquote, .redline { width: 100%; margin: 0; padding: 0.9rem 1.1rem; border-radius: 6px; background: var(--paper); color: var(--paper-ink); line-height: 1.65; }
+.redline del { color: #a3222c; text-decoration-color: #d8303c; background: #ffe3e4; }
+.redline ins { margin-right: 0.15em; padding: 0.05rem 0.2rem; border-radius: 3px; text-decoration: none; font-weight: 650; color: #04503a; background: linear-gradient(#b5f2dc, #b5f2dc) no-repeat 0 / 100% 100%; animation: write 0.7s 0.25s ease-out backwards; }
+@keyframes write { from { background-size: 0 100%; color: transparent; } }
+.fix .proof-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; font-size: 0.9rem; }
+.proof-list li { animation: appear 0.3s 0.6s ease-out backwards; }
+.proof-list li::before { content: "✓"; margin-right: 0.4rem; font-weight: 700; color: var(--hold); }
+.fix textarea, .letter textarea { width: 100%; padding: 0.9rem 1.1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--paper-ink); font: inherit; line-height: 1.6; resize: vertical; field-sizing: content; }
+.stage-of { justify-self: start; margin-top: 0.3rem; font-size: 0.9rem; font-weight: 600; color: var(--hold); }
+.asked .stage-of { color: var(--glow); }
+.asked .wire path { stroke: var(--glow); stroke-dasharray: 3 8; animation: march 1s linear infinite; }
+.mended .wire path { stroke-dasharray: 100; animation: mend 0.9s ease-out; }
+@keyframes mend { from { stroke: var(--thread); stroke-dashoffset: 100; } }
+.mended .wire::after { content: ""; position: absolute; left: 50%; top: 1.25rem; width: 8rem; height: 8rem; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, #eafff8, rgb(69 214 168 / 0.6) 22%, transparent 65%); opacity: 0; animation: spark 1s 0.5s ease-out; }
+.end del { font-size: 0.7em; font-weight: 500; color: var(--muted); }
+.end .now { color: var(--hold); }
+.verdict .settled { color: var(--hold); animation: rise 0.5s ease-out; }
+.letters { display: grid; gap: 1rem; scroll-margin-top: 1rem; animation: rise 0.45s ease-out; }
+.letters h2 { font-size: 1.9rem; }
+.letters > .muted { margin-top: -0.7rem; }
+.letter { display: grid; gap: 0.9rem; padding: 1.25rem; border: 1px solid #22303c; border-radius: 12px; background: var(--sheet); }
+.letter header { display: grid; gap: 0.25rem; }
+.letter header p { font-weight: 600; }
+.letter header span { display: inline-block; width: 4.5rem; font-weight: 400; color: var(--muted); }
+.letter .actions { align-items: center; }
+.before-graph { margin: -0.5rem 0 0.8rem; }
 .words { display: grid; gap: 0.5rem; align-content: start; }
 .words mark { background: linear-gradient(var(--mark-strong), var(--mark-strong)) no-repeat 0 / 100% 100%; animation: ink 0.6s ease-out; color: var(--paper-ink); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0.1rem 0.15rem; }
 @keyframes ink { from { background-size: 0 100%; color: var(--ink); } }

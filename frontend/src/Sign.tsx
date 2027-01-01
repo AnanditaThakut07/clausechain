@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
-import { api, type Contract, type Finding, type Side, type SignCheck } from "./api";
+import { api, type Contract, type Finding, type Fix, type Fixes, type Side, type SignCheck } from "./api";
+import { FixBox, Letters, type FixActions } from "./Fixes";
 import { Evidence } from "./Evidence";
 import { Wire } from "./Wire";
 
@@ -155,20 +156,82 @@ function Vendors(props: { check: SignCheck; name: string; busy: boolean; onRun: 
   );
 }
 
-function verdict(findings: Finding[]): string {
+function verdict(findings: Finding[], agreed: number): string {
   const count = (status: Finding["status"]) => findings.filter((item) => item.status === status).length;
-  const gaps = count("gap");
+  const gaps = count("gap") - agreed;
   const open = count("unknown");
   if (gaps) return `${gaps} ${gaps === 1 ? "promise is" : "promises are"} not backed`;
   if (open) return `${open} ${open === 1 ? "check needs" : "checks need"} you`;
-  return "Your vendors back every promise checked";
+  return agreed ? "Every gap has an agreed fix" : "Your vendors back every promise checked";
 }
 
 const ORDER = { gap: 0, unknown: 1, holds: 2 };
 const keyOf = (item: Finding) => `${item.theirs.document_id} ${item.check}`;
 
+/** Saved wording for each gap, and everything the user can do with it. */
+function useFixes(check: SignCheck) {
+  const [found, setFound] = useState<Fixes>({ fixes: [], letters: [] });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const ready = check.status === "done";
+
+  useEffect(() => {
+    if (ready) api.fixes(check.id).then(setFound, (reason: Error) => setError(reason.message));
+    else setFound({ fixes: [], letters: [] });
+  }, [check.id, ready]);
+
+  async function act(action: () => Promise<Fixes>): Promise<boolean> {
+    setBusy(true);
+    setError("");
+    try {
+      setFound(await action());
+      return true;
+    } catch (reason) {
+      setError((reason as Error).message);
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const actions: FixActions = {
+    busy,
+    write: (one) => void act(() => api.writeFixes(check.id, one)),
+    change: (fix, change) => act(() => api.changeFix(check.id, fix.id, change)),
+    sent: (letter) => act(() => api.letterSent(check.id, letter.document_id)),
+  };
+  return { ...found, error, actions };
+}
+
 function Result({ check, busy, onAgain }: { check: SignCheck; busy: boolean; onAgain: () => void }) {
   const running = check.status === "running";
+  const { fixes, letters, error, actions } = useFixes(check);
+  const fixOf = (item: Finding) => item.status === "gap" ? fixes.find((fix) => fix.check === item.check && fix.vendor_id === item.theirs.document_id) : undefined;
+  /** Approving one clause opens the next one, and the last one leads to the emails. */
+  const inOrder: FixActions = {
+    ...actions,
+    change: async (fix, change) => {
+      const done = await actions.change(fix, change);
+      if (done && change.state === "approved") {
+        const next = findings.find((item) => { const other = fixOf(item); return other && other.id !== fix.id && other.state === "draft"; });
+        setPicked(next ? keyOf(next) : "none");
+        if (!next) setTimeout(() => document.getElementById("letters")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+      }
+      return done;
+    },
+    sent: async (letter) => {
+      const done = await actions.sent(letter);
+      const first = findings.find((item) => { const fix = fixOf(item); return fix?.company === letter.company && fix.state === "approved"; });
+      if (done && first) {
+        setPicked(keyOf(first));
+        document.querySelector(".views")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      return done;
+    },
+  };
+  const agreed = fixes.filter((fix) => fix.state === "agreed").length;
+  const settled = agreed > 0 && agreed === check.findings.filter((item) => item.status === "gap").length;
+  const gaps = check.findings.filter((item) => item.status === "gap").length;
   // Rows keep their place while results arrive, then the gaps move to the top.
   const findings = running ? check.findings : [...check.findings].sort((a, b) => ORDER[a.status] - ORDER[b.status]);
   const companies = [...new Set(check.findings.map((item) => item.theirs.document_id))];
@@ -180,16 +243,26 @@ function Result({ check, busy, onAgain }: { check: SignCheck; busy: boolean; onA
   return (
     <>
       <div className="verdict" aria-live="polite">
-        <h2 className={!running && findings.some((item) => item.status === "gap") ? "urgent" : undefined}>
-          {running ? "Checking…" : verdict(findings)}
+        <h2 key={agreed} className={!running && gaps > agreed ? "urgent" : !running && agreed ? "settled" : undefined}>
+          {running ? "Checking…" : verdict(findings, agreed)}
         </h2>
         <div>
           {running && <Beads check={check} />}
-          {check.summary && <p>{check.summary}</p>}
+          {settled ? <p>Put the agreed wording into your contracts before you sign. Then add the new versions and check again.</p> : check.summary && <p>{check.summary}</p>}
           {check.outdated && (
             <p className="reason">A contract has changed since this check, so these results may be wrong.</p>
           )}
-          {!running && <button onClick={onAgain} disabled={busy}>{busy ? "Starting…" : "Check again"}</button>}
+          {!running && (
+            <div className="actions">
+              {gaps > fixes.length && !check.outdated && (
+                <button className="primary" onClick={() => actions.write()} disabled={actions.busy}>
+                  {actions.busy ? "Writing and checking…" : "Write the fixes for me"}
+                </button>
+              )}
+              <button onClick={onAgain} disabled={busy}>{busy ? "Starting…" : "Check again"}</button>
+            </div>
+          )}
+          {error && <p className="error" role="alert">{error}</p>}
         </div>
       </div>
       {!running && !!findings.length && (
@@ -198,7 +271,8 @@ function Result({ check, busy, onAgain }: { check: SignCheck; busy: boolean; onA
           <button aria-pressed={view === "graph"} onClick={() => setView("graph")}>Evidence graph</button>
         </div>
       )}
-      {view === "graph" && !running && <Evidence check={check} title={verdict(findings)} />}
+      {view === "graph" && !running && agreed > 0 && <p className="muted before-graph">This graph shows the contracts as they are today, before the agreed changes.</p>}
+      {view === "graph" && !running && <Evidence check={check} title={verdict(findings, 0)} />}
       {(view === "pages" || running) && companies.map((id) => {
         const items = findings.filter((item) => item.theirs.document_id === id);
         return (
@@ -209,12 +283,13 @@ function Result({ check, busy, onAgain }: { check: SignCheck; busy: boolean; onA
             </div>
             <ul>
               {items.map((item, index) => (
-                <Link key={item.check} finding={item} place={index} open={open === keyOf(item)} onToggle={(next) => setPicked(next ? keyOf(item) : "none")} />
+                <Link key={item.check} finding={item} fix={fixOf(item)} actions={inOrder} place={index} open={open === keyOf(item)} onToggle={(next) => setPicked(next ? keyOf(item) : "none")} />
               ))}
             </ul>
           </section>
         );
       })}
+      {!running && <Letters letters={letters} actions={inOrder} />}
     </>
   );
 }
@@ -266,21 +341,23 @@ function headline({ check, status, yours, theirs }: Finding): string {
 }
 
 /** One check, read left to right: what is wrong, what you promised, what your vendor promised. */
-function Link(props: { finding: Finding; place: number; open: boolean; onToggle: (open: boolean) => void }) {
-  const { finding, open } = props;
+function Link(props: { finding: Finding; fix?: Fix; actions: FixActions; place: number; open: boolean; onToggle: (open: boolean) => void }) {
+  const { finding, fix, open } = props;
+  const mended = fix?.state === "agreed";
   const plain = PLAIN[finding.check]!;
   return (
-    <li className={`link ${finding.status} ${open ? "open" : ""}`} style={{ "--wait": `${props.place * 0.16}s` } as CSSProperties}>
+    <li className={`link ${mended ? "holds mended" : fix?.state === "sent" ? "asked" : finding.status} ${open ? "open" : ""}`} style={{ "--wait": `${props.place * 0.16}s` } as CSSProperties}>
       <button className="ends" aria-expanded={open} onClick={() => props.onToggle(!open)}>
         <span className="point">
           <small>{finding.title}</small>
-          <b>{headline(finding)}</b>
-          {finding.amount && <span className="amount"><CountUp value={finding.amount} wait={props.place * 160 + 400} /> {finding.amount_label}</span>}
+          <b>{mended ? `Fixed: ${fix.company} agreed` : headline(finding)}</b>
+          {fix && !mended && <span className="stage-of">{STAGE[fix.state]}</span>}
+          {finding.amount && !mended && <span className="amount"><CountUp value={finding.amount} wait={props.place * 160 + 400} /> {finding.amount_label}</span>}
         </span>
-        <span className="end"><small>{plain.yours(finding.yours.company)}</small><strong>{valueOf(finding.yours)}</strong></span>
-        <span className="between"><Wire broken={finding.status === "gap"} live={finding.status === "holds"} /></span>
-        <span className="end"><small>{plain.theirs(finding.theirs.company)}</small><strong>{valueOf(finding.theirs)}</strong></span>
-        <span className="more">{open ? "Hide details" : finding.fix ? "See the exact words and the fix" : "See the exact words"}</span>
+        <span className="end"><small>{plain.yours(finding.yours.company)}</small><strong><Value side={finding.yours} now={mended && fix.side === "customer" ? fix.new_value : undefined} /></strong></span>
+        <span className="between"><Wire key={fix?.state} broken={finding.status === "gap" && !mended && fix?.state !== "sent"} live={finding.status === "holds" || mended} /></span>
+        <span className="end"><small>{plain.theirs(finding.theirs.company)}</small><strong><Value side={finding.theirs} now={mended && fix.side === "vendor" ? fix.new_value : undefined} /></strong></span>
+        <span className="more">{open ? "Hide details" : fix ? "See the new wording" : finding.fix ? "See the exact words and the fix" : "See the exact words"}</span>
       </button>
       {open && (
         <div className="proofs">
@@ -290,7 +367,7 @@ function Link(props: { finding: Finding; place: number; open: boolean; onToggle:
           </div>
           <Proof side={finding.yours} />
           <Proof side={finding.theirs} />
-          {finding.fix && <p className="fix"><b>How to fix it</b>{finding.fix}</p>}
+          {finding.status === "gap" && <FixBox finding={finding} fix={fix} actions={props.actions} />}
         </div>
       )}
     </li>
@@ -327,6 +404,12 @@ function Beads({ check }: { check: SignCheck }) {
       </div>
     );
   });
+}
+
+const STAGE = { draft: "New wording ready", approved: "In your email", sent: "Waiting for their answer", agreed: "" };
+
+function Value({ side, now }: { side: Side; now?: string }) {
+  return now ? <><del>{valueOf(side)}</del> <span className="now">{now}</span></> : valueOf(side);
 }
 
 const valueOf = (side: Side) => side.value ?? (side.quote ? "Unclear" : "Not found");

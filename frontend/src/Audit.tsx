@@ -8,6 +8,8 @@ const LABELS: Record<string, string> = {
   contract_read: "Contract read",
   connections_confirmed: "Connections confirmed",
   contract_checked: "Checked before signing",
+  fixes_written: "Safer wording written",
+  fix_changed: "Wording updated",
   contract_deleted: "Contract deleted",
 };
 
@@ -26,6 +28,11 @@ function details({ action, detail }: AuditEvent): string {
     return { renew: "Let it renew", notice_sent: "Notice sent", undecided: "Decision cleared" }[detail.choice ?? ""] ?? "";
   }
   if (action === "connections_confirmed") return `${detail.connections} on the map`;
+  if (action === "fixes_written") return detail.fixes === 1 ? "1 clause" : `${detail.fixes} clauses`;
+  if (action === "fix_changed") {
+    const now = { draft: "back to draft", approved: "approved by you", sent: "email sent by you", agreed: "agreed" }[detail.decision ?? ""];
+    return `${detail.item}: ${detail.before} to ${detail.after}, ${now}`;
+  }
   if (action === "contract_checked") return detail.gaps === 1 ? "1 gap found" : `${detail.gaps} gaps found`;
   if (action !== "contract_read") return "";
   return `${READERS[detail.reader ?? ""]}: ${detail.terms} terms, ${detail.obligations} obligations, ${detail.to_review} to check`;

@@ -102,6 +102,40 @@ export interface SignCheck {
   outdated: boolean;
 }
 
+export type FixState = "draft" | "approved" | "sent" | "agreed";
+
+/** New wording that would close one gap. */
+export interface Fix {
+  id: number;
+  check: string;
+  vendor_id: string;
+  side: Role;
+  company: string;
+  old_value: string;
+  new_value: string;
+  old_quote: string;
+  clause: string;
+  reason: string;
+  why: string | null;
+  written_by: "ai" | "template" | "person";
+  tries: number;
+  state: FixState;
+  proof: string[];
+}
+
+export interface Letter {
+  document_id: string;
+  company: string;
+  subject: string;
+  body: string;
+  changes: number;
+}
+
+export interface Fixes {
+  fixes: Fix[];
+  letters: Letter[];
+}
+
 export interface MapNode {
   id: string;
   name: string;
@@ -160,7 +194,7 @@ export interface AuditEvent {
   action: string;
   detail: {
     item?: string; decision?: string; before?: string | null; after?: string | null; choice?: string;
-    counterparty?: string; filename?: string; pages?: number; reader?: string; terms?: number; obligations?: number; to_review?: number; gaps?: number; connections?: number };
+    counterparty?: string; filename?: string; pages?: number; reader?: string; terms?: number; obligations?: number; to_review?: number; gaps?: number; connections?: number; fixes?: number };
   created_at: string;
 }
 
@@ -193,6 +227,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return response.status === 204 ? (undefined as T) : response.json();
 }
 
+const json = (body: unknown) => ({
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(body),
+});
+
 /** Send JSON, then tell the menu that its counts may have changed. */
 async function send(method: string, path: string, body: unknown): Promise<void> {
   await request<void>(path, {
@@ -219,6 +258,13 @@ export const api = {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ vendor_ids }),
     }),
+  fixes: (check: string) => request<Fixes>(`/checks/${check}/fixes`),
+  writeFixes: (check: string, one?: { check: string; vendor_id: string; side: Role }) =>
+    request<Fixes>(`/checks/${check}/fixes`, one ? { method: "POST", ...json(one) } : { method: "POST" }),
+  changeFix: (check: string, id: number, change: { clause?: string; state?: FixState }) =>
+    request<Fixes>(`/checks/${check}/fixes/${id}`, { method: "PATCH", ...json(change) }),
+  letterSent: (check: string, company: string) =>
+    request<Fixes>(`/checks/${check}/letters/${company}/sent`, { method: "POST" }),
   map: () => request<ContractMap>("/map"),
   suggestLinks: () => request<Pair[]>("/map/suggest", { method: "POST" }),
   confirmLinks: (links: Pair[]) =>
