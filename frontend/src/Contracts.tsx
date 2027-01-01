@@ -60,6 +60,21 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
     }
   }
 
+  // First pages are fetched ahead, one by one, so a contract is there as soon as it is opened.
+  const files = contracts?.filter((item) => item.kind === "pdf").map((item) => item.id).join(" ");
+  useEffect(() => {
+    let left = false;
+    void (async () => {
+      for (const id of files?.split(" ") ?? []) {
+        if (left || !id) return;
+        const page = new Image();
+        page.src = api.pageUrl(id, 1);
+        await page.decode().catch(() => undefined);
+      }
+    })();
+    return () => { left = true; };
+  }, [files]);
+
   // Contracts are read one at a time, so a free AI plan's rate limit is not hit at once.
   const reading = contracts?.find((item) => !item.read_by && !failed.includes(item.id))?.id;
   useEffect(() => {

@@ -200,12 +200,20 @@ def read_contract_terms(workspace: UUID, document_id: UUID, db: Db) -> DocumentD
     return to_detail(find(db, workspace, document_id))
 
 
+sample_pages: dict[tuple[str, int], bytes] = {}
+
+
 @app.get(BASE + "/documents/{document_id}/pages/{number}.webp")
 def page_image(workspace: UUID, document_id: UUID, number: int, db: Db) -> Response:
     document = find(db, workspace, document_id)
     if document.kind != "pdf" or not 1 <= number <= len(document.pages):
         raise HTTPException(404, "This page does not exist.")
-    image = render_page(document.content, number)
+    # Drawing a page is slow on a small server. Everyone gets the same samples, so those
+    # pages are kept. A user's own contract is never kept here, so deleting it is final.
+    key = (document.sha256, number)
+    image = sample_pages.get(key) or render_page(document.content, number)
+    if document.is_sample:
+        sample_pages[key] = image
     # A stored contract never changes, so the browser can keep the image.
     return Response(
         image,

@@ -3,6 +3,7 @@ import uuid
 import zipfile
 
 import pytest
+from app import main
 from app.documents import SAMPLES
 from docx import Document as new_docx
 
@@ -57,6 +58,18 @@ def test_page_image(client, base):
     assert image.headers["content-type"] == "image/webp" and image.content[:4] == b"RIFF"
     assert client.get(f"{base}/documents/{document['id']}/pages/99.webp").status_code == 404
     assert client.get(f"{base}/documents/{document['id']}/pages/0.webp").status_code == 404
+
+
+def test_only_sample_pages_are_kept(client, base, monkeypatch):
+    drawn = []
+    monkeypatch.setattr(main, "sample_pages", {})
+    monkeypatch.setattr(main, "render_page", lambda data, number: drawn.append(number) or b"RIFF")
+    own = upload(client, base).json()["id"]
+    samples = client.post(f"{base}/samples").json()
+    sample = next(d["id"] for d in samples if d["is_sample"])
+    for document in (own, own, sample, sample):
+        assert client.get(f"{base}/documents/{document}/pages/1.webp").content == b"RIFF"
+    assert len(drawn) == 3 and len(main.sample_pages) == 1
 
 
 def fake_zip():

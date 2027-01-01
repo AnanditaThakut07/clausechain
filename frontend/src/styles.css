@@ -166,6 +166,8 @@ body::before { content: ""; position: fixed; z-index: -1; inset: -20%; backgroun
 
 .sheets { position: relative; overflow: auto; display: grid; gap: 1.25rem; justify-items: center; align-content: start; padding: 1.25rem; background: #0f171e; border: 1px solid #1c2833; border-radius: 8px; }
 .sheet { position: relative; width: min(100%, 52rem); background: var(--paper); color: var(--paper-ink); box-shadow: 0 10px 40px rgb(0 0 0 / 0.5); }
+.sheet.waiting { background: linear-gradient(100deg, #f4efe6 35%, #fff 50%, #f4efe6 65%) 0 / 300% 100%; animation: shimmer 1.5s linear infinite; }
+.sheet.waiting img { opacity: 0; }
 .sheet img { display: block; width: 100%; height: auto; }
 span.mark { position: absolute; background: var(--mark-strong); mix-blend-mode: multiply; transform-origin: left; animation: swipe 0.35s ease-out backwards; }
 mark.mark { background: var(--mark); color: inherit; }

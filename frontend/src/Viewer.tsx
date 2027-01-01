@@ -46,6 +46,7 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
   const [tab, setTab] = useState<"terms" | "duties">("terms");
   const [selected, setSelected] = useState<string>();
   const [full, setFull] = useState(false);
+  const [drawn, setDrawn] = useState<string[]>([]); // pages whose picture has arrived
   const [near, setNear] = useState<string>(); // the one under the mouse
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -181,7 +182,7 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
             <button onClick={onDelete}>Delete contract</button>
           </details>
         </section>
-        <Pages detail={detail} contract={contract} term={term} items={shown} near={near} scanning={!contract.read_by && !failed} onPick={setSelected} />
+        <Pages detail={detail} contract={contract} term={term} items={shown} near={near} scanning={!contract.read_by && !failed} onPick={setSelected} drawn={drawn} onDrawn={(page) => setDrawn((pages) => [...pages, page])} />
         <Threads container={body} items={shown} selected={term?.rowId} near={near} />
       </div>
     </article>
@@ -220,9 +221,11 @@ interface PagesProps {
   near?: string;
   scanning: boolean;
   onPick: (rowId: string) => void;
+  drawn: string[];
+  onDrawn: (page: string) => void;
 }
 
-function Pages({ detail, contract, term, items, near, scanning, onPick }: PagesProps) {
+function Pages({ detail, contract, term, items, near, scanning, onPick, drawn, onDrawn }: PagesProps) {
   const scroller = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -232,7 +235,7 @@ function Pages({ detail, contract, term, items, near, scanning, onPick }: PagesP
     const top = mark.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     box.scrollTo({ top: top - box.clientHeight / 3, behavior: calm ? "auto" : "smooth" });
-  }, [term?.rowId, detail]);
+  }, [term?.rowId, detail, drawn.length]);
 
   return (
     <div
@@ -245,13 +248,18 @@ function Pages({ detail, contract, term, items, near, scanning, onPick }: PagesP
       {detail?.pages.map((page) => {
         const here = term?.page === page.number ? term : undefined;
         if (contract.kind === "pdf") {
+          const url = api.pageUrl(contract.id, page.number);
+          const ready = drawn.includes(url);
           return (
-            <figure className="sheet" key={page.number}>
+            <figure className={ready ? "sheet" : "sheet waiting"} key={page.number}>
               {/* The page is a picture, so screen readers get the extracted text below. */}
-              <img src={api.pageUrl(contract.id, page.number)} alt="" loading="lazy" width="1400" height="1980" />
+              <img
+                src={url} alt="" width="1400" height="1980" onLoad={() => onDrawn(url)}
+                onError={({ currentTarget: image }) => setTimeout(() => { image.src = `${url}?again=${Date.now()}`; }, 3000)}
+              />
               {/* The proof of every fact on screen. Each can also be picked from its row, so this is for the mouse. */}
               {/* A string is tied to the line that starts furthest left, so it does not run over the text. */}
-              {[...items.filter((item) => item !== term && item.rowId !== here?.rowId), ...(here ? [here] : [])].filter((item) => item.page === page.number).map((item) =>
+              {ready && [...items.filter((item) => item !== term && item.rowId !== here?.rowId), ...(here ? [here] : [])].filter((item) => item.page === page.number).map((item) =>
                 item.boxes.map(([left, top, width, height], index) => (
                   <span
                     className={item.rowId === here?.rowId ? "mark" : item.rowId === near ? "hint near" : "hint"}
