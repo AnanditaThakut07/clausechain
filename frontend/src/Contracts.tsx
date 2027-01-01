@@ -11,6 +11,7 @@ export function Contracts() {
   const [contracts, setContracts] = useState<Contract[]>();
   const [selected, setSelected] = useState<string>();
   const [error, setError] = useState("");
+  const [failed, setFailed] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -51,6 +52,17 @@ export function Contracts() {
     }
   }
 
+  // Contracts are read one at a time, so a free AI plan's rate limit is not hit at once.
+  const reading = contracts?.find((item) => !item.read_by && !failed.includes(item.id))?.id;
+  useEffect(() => {
+    if (!reading) return;
+    api.readTerms(reading).then(update, () => setFailed((ids) => [...ids, reading]));
+  }, [reading]);
+
+  function update(changed: Contract) {
+    setContracts((items) => items?.map((item) => (item.id === changed.id ? changed : item)));
+  }
+
   const active = contracts?.find((item) => item.id === selected);
 
   return (
@@ -68,8 +80,8 @@ export function Contracts() {
         <div className="empty">
           <h2>Before you promise it, check you can keep it.</h2>
           <p>
-            Add what your vendors promise you, then what you promise your customers. ClauseChain keeps
-            both sides in one place, next to the original documents.
+            Add what your vendors promise you, then what you promise your customers. ClauseChain finds
+            the key terms on both sides and shows you the exact words behind each one.
           </p>
           <div className="actions">
             <button className="primary" onClick={() => dialog.current?.showModal()}>Add contract</button>
@@ -91,19 +103,14 @@ export function Contracts() {
                   {!items.length && <p className="muted">{group.empty}</p>}
                   <ul>
                     {items.map((item) => (
-                      <li key={item.id}>
+                      <li key={item.id} className={item.id === reading ? "reading" : undefined}>
                         <button
                           className="contract"
                           aria-pressed={item.id === selected}
                           onClick={() => setSelected(item.id)}
                         >
                           <strong>{item.counterparty}</strong>
-                          <span>
-                            {item.kind === "pdf"
-                              ? `${item.page_count} ${item.page_count === 1 ? "page" : "pages"}`
-                              : "Word file"}
-                            {item.is_sample && ", sample"}
-                          </span>
+                          <span>{status(item, reading, failed)}</span>
                         </button>
                       </li>
                     ))}
@@ -112,7 +119,18 @@ export function Contracts() {
               );
             })}
           </div>
-          {active && <Viewer key={active.id} contract={active} onDelete={() => remove(active)} />}
+          {active && <Viewer
+              key={`${active.id} ${active.read_by}`}
+              contract={active}
+              failed={failed.includes(active.id)}
+              onRead={async () => {
+                const detail = await api.readTerms(active.id);
+                setFailed((ids) => ids.filter((id) => id !== active.id));
+                update(detail);
+                return detail;
+              }}
+              onDelete={() => remove(active)}
+            />}
         </div>
       )}
 
@@ -125,6 +143,14 @@ export function Contracts() {
       />
     </section>
   );
+}
+
+function status(item: Contract, reading: string | undefined, failed: string[]) {
+  if (item.id === reading) return "Reading…";
+  if (failed.includes(item.id)) return "Not read";
+  if (!item.read_by) return "Waiting";
+  if (item.kind === "docx") return "Word file";
+  return `${item.page_count} ${item.page_count === 1 ? "page" : "pages"}`;
 }
 
 function AddContract(props: {

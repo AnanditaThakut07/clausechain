@@ -5,6 +5,8 @@
   --sheet: #ffffff;
   --line: #c6d0d6;
   --thread: #cf2f36; /* the chain, and later anything that does not hold */
+  --mark: #fff3b8; /* highlighter: the exact words in the contract */
+  --mark-strong: #ffe873;
   --focus: #1f6feb;
   color: var(--ink);
   background: var(--desk);
@@ -42,24 +44,54 @@ button.primary:hover { background: #2a3a49; }
 .empty { max-width: 38rem; padding: 14vh 0; display: grid; gap: 1.25rem; }
 .empty h2 { font-size: clamp(2rem, 5vw, 3.4rem); text-wrap: balance; }
 
-.desk { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 2rem; margin-top: 1.25rem; align-items: start; }
+.desk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-top: 1rem; }
 /* One thread runs through both groups: what vendors promise carries what you promise. */
-.chain { position: relative; display: grid; gap: 1.75rem; padding-left: 1.6rem; }
-.chain::before { content: ""; position: absolute; left: 0.4rem; top: 0.6rem; bottom: 1.5rem; width: 2px; background: var(--thread); }
-.group h2 { font-size: 1rem; margin-bottom: 0.6rem; }
-.group ul { list-style: none; display: grid; gap: 0.5rem; }
+.chain { display: flex; gap: 1.75rem; overflow-x: auto; padding: 0.25rem; margin: -0.25rem; }
+.group { flex: none; }
+.group h2 { font-size: 0.95rem; margin-bottom: 0.5rem; }
+.group ul { list-style: none; display: flex; gap: 1.75rem; }
 .group li { position: relative; }
-.group li::before { content: ""; position: absolute; left: -1.6rem; top: 50%; width: 0.95rem; height: 0.95rem; translate: 0 -50%; border: 3px solid var(--thread); border-radius: 50%; background: var(--desk); }
-.contract { width: 100%; min-height: 3.5rem; padding: 0.55rem 0.8rem; display: grid; text-align: left; }
+.group li::before { content: ""; position: absolute; right: 100%; top: 50%; width: 1.75rem; height: 3px; translate: 0 -50%; background: var(--thread); }
+.group.vendor li:first-child::before { display: none; }
+.contract { position: relative; width: 9.75rem; min-height: 3.5rem; padding: 0.5rem 0.8rem; display: grid; text-align: left; }
+.contract strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .contract span { color: var(--muted); font-size: 0.875rem; }
 .contract[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.reading .contract { overflow: hidden; }
+.reading .contract::after { content: ""; position: absolute; left: 0; bottom: 0; width: 40%; height: 3px; background: var(--thread); animation: reading 1.4s ease-in-out infinite alternate; }
+@keyframes reading { to { translate: 150% 0; } }
 
 .viewer { min-width: 0; }
 .viewer header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin-bottom: 0.9rem; }
 .viewer header p { font-size: 0.9rem; overflow-wrap: anywhere; }
-.sheets { height: calc(100dvh - 11.5rem); overflow: auto; display: grid; gap: 1.25rem; justify-items: center; align-content: start; padding: 1.25rem; background: #cfd8dd; border-radius: 6px; }
+.reader { position: relative; display: grid; grid-template-columns: 21rem minmax(0, 1fr); gap: 2rem; height: max(30rem, calc(100dvh - 17.5rem)); }
+.terms { overflow-y: auto; padding: 3px; margin: -3px; }
+.terms h3 { margin: 1.25rem 0 0.5rem; font-size: 0.95rem; }
+.terms h3:first-child { margin-top: 0; }
+.terms ul { list-style: none; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.term { background: var(--sheet); }
+.term > button { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.6rem 0.85rem; border: 0; border-radius: 0; text-align: left; }
+.term > button:focus-visible { outline-offset: -3px; }
+.term > button > span { color: var(--muted); flex: none; }
+.term > button > strong { text-align: right; font-variant-numeric: tabular-nums; }
+.term:hover, .term.open { background: #f5f8fa; }
+.term > button { background: none; }
+.proof { padding: 0 0.85rem 0.85rem; display: grid; gap: 0.5rem; font-size: 0.925rem; }
+.proof blockquote { margin: 0; padding: 0.5rem 0.7rem; background: var(--mark); border-radius: 4px; }
+.reason { color: #8f1a20; font-weight: 600; }
+.jump { display: none; }
+.thread { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.thread path { fill: none; stroke: var(--thread); stroke-width: 2.5; stroke-dasharray: 1; animation: draw 0.5s ease-out; }
+.thread circle { fill: var(--desk); stroke: var(--thread); stroke-width: 2.5; }
+.thread g[hidden] { display: none; }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+
+.sheets { position: relative; overflow: auto; display: grid; gap: 1.25rem; justify-items: center; align-content: start; padding: 1.25rem; background: #cfd8dd; border-radius: 6px; }
 .sheet { position: relative; width: min(100%, 52rem); background: var(--sheet); box-shadow: 0 1px 4px rgb(23 33 43 / 0.22); }
 .sheet img { display: block; width: 100%; height: auto; }
+span.mark { position: absolute; background: var(--mark-strong); mix-blend-mode: multiply; transform-origin: left; animation: swipe 0.35s ease-out backwards; }
+mark.mark { background: var(--mark); color: inherit; }
+@keyframes swipe { from { scale: 0 1; } }
 .sheet.text { padding: clamp(1.25rem, 5vw, 4rem); white-space: pre-wrap; }
 
 .table-wrap { overflow-x: auto; margin-top: 1.25rem; }
@@ -85,6 +117,14 @@ dialog .choice { display: flex; align-items: center; gap: 0.5rem; min-height: 2.
   .rail-note { display: none; }
   .page { padding: 1.25rem 1rem; }
   .empty { padding: 3rem 0; }
-  .desk { grid-template-columns: minmax(0, 1fr); }
-  .sheets { height: auto; max-height: 85dvh; padding: 0.6rem; }
+  .viewer header { flex-wrap: wrap; }
+  .reader { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .terms { overflow: visible; }
+  .sheets { max-height: 85dvh; padding: 0.6rem; }
+  .thread { display: none; }
+  .jump { display: block; justify-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; }
 }

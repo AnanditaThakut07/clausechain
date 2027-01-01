@@ -1,6 +1,9 @@
 import uuid
+from dataclasses import replace
 
 import pytest
+from app import ai
+from app.config import settings
 from app.db import Base, get_db, make_engine
 from app.main import app
 from fastapi.testclient import TestClient
@@ -25,3 +28,9 @@ def client():
 @pytest.fixture
 def base():
     return f"/api/workspaces/{uuid.uuid4()}"
+
+
+@pytest.fixture(autouse=True)
+def no_ai(monkeypatch):
+    """Tests never call a real AI service, whatever keys the machine has."""
+    monkeypatch.setattr(ai, "settings", replace(settings, gemini_api_key="", groq_api_key=""))

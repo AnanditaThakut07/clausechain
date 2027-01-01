@@ -24,10 +24,26 @@ class DocumentOut(BaseModel):
     is_sample: bool
     page_count: int
     created_at: datetime
+    read_by: Literal["gemini", "groq", "basic"] | None
+
+
+class TermOut(BaseModel):
+    id: int
+    key: str
+    label: str
+    value: str
+    quote: str
+    page: int | None
+    start: int | None
+    end: int | None
+    boxes: list[list[float]]
+    review_reason: str | None
 
 
 class DocumentDetail(DocumentOut):
     pages: list[PageOut]
+    terms: list[TermOut]
+    not_found: list[str]
 
 
 class AuditOut(BaseModel):

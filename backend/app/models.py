@@ -1,7 +1,7 @@
 """Tables. Every row belongs to a workspace, a random id held by one browser."""
 
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 
 from sqlalchemy import JSON, DateTime, ForeignKey, LargeBinary, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -33,7 +33,11 @@ class Document(Base):
     content: Mapped[bytes] = mapped_column(LargeBinary, deferred=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
+    read_by: Mapped[str | None] = mapped_column(String(10))  # gemini | groq | basic
+    read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
     pages: Mapped[list["Page"]] = relationship(cascade="all, delete-orphan", order_by="Page.number")
+    terms: Mapped[list["Term"]] = relationship(cascade="all, delete-orphan", order_by="Term.id")
 
 
 class Page(Base):
@@ -44,6 +48,40 @@ class Page(Base):
     document_id: Mapped[str] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"))
     number: Mapped[int]
     text: Mapped[str] = mapped_column(Text)
+
+
+class Term(Base):
+    """One value found in a contract, with the words that prove it."""
+
+    __tablename__ = "terms"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    document_id: Mapped[str] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), index=True
+    )
+    key: Mapped[str] = mapped_column(String(40))
+    text: Mapped[str | None] = mapped_column(Text)
+    number: Mapped[float | None]
+    date_value: Mapped[date | None]
+    currency: Mapped[str | None] = mapped_column(String(10))
+    quote: Mapped[str] = mapped_column(Text)
+    # Where the quote sits: page number, position in the page text, and areas to highlight.
+    page: Mapped[int | None]
+    start: Mapped[int | None]
+    end: Mapped[int | None]
+    boxes: Mapped[list] = mapped_column(JSON, default=list)
+    review_reason: Mapped[str | None] = mapped_column(Text)  # empty when the quote proves it
+
+
+class SavedReading(Base):
+    """An AI answer kept by file fingerprint, so the same file is never paid for twice."""
+
+    __tablename__ = "saved_readings"
+
+    key: Mapped[str] = mapped_column(String(80), primary_key=True)
+    reader: Mapped[str] = mapped_column(String(10))
+    claims: Mapped[list] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
 class AuditEvent(Base):

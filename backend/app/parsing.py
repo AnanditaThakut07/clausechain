@@ -4,13 +4,17 @@ Uploads are untrusted, so the type is decided by content, sizes are capped befor
 anything is expanded, and every failure becomes a message the user can act on.
 """
 
+import ctypes
 import io
 import threading
 import zipfile
 
 import pypdfium2 as pdfium
+import pypdfium2.raw as pdfium_c
 from docx import Document as open_docx
 from docx.table import Table
+
+from .quotes import locate
 
 MAX_DOCX_EXPANDED = 60 * 1024 * 1024
 
@@ -91,3 +95,57 @@ def render_page(data: bytes, number: int, width: int = 1400) -> bytes:
     buffer = io.BytesIO()
     image.convert("RGB").save(buffer, "WEBP", quality=82)
     return buffer.getvalue()
+
+
+def quote_boxes(data: bytes, quotes: list[tuple[int, str]]) -> list[list[list[float]]]:
+    """Find the areas to highlight for each (page, quote), as fractions of the page.
+
+    Each area is [left, top, width, height], one per line of text.
+    """
+    with _pdf_lock:
+        pdf = pdfium.PdfDocument(data)
+        try:
+            pages: dict[int, tuple] = {}
+            result = []
+            for number, quote in quotes:
+                if number not in pages:
+                    page = pdf[number - 1]
+                    text = page.get_textpage()
+                    # Read one character at a time so that positions match the boxes exactly.
+                    chars = "".join(
+                        chr(pdfium_c.FPDFText_GetUnicode(text, i) or 32)
+                        for i in range(text.count_chars())
+                    )
+                    pages[number] = (page, text, chars)
+                page, text, chars = pages[number]
+                found = locate(quote, [chars])
+                result.append(_lines(page, text, chars, found.start, found.end) if found else [])
+            return result
+        finally:
+            pdf.close()
+
+
+def _lines(page, text, chars: str, start: int, end: int) -> list[list[float]]:
+    lines: list[list[float]] = []  # left, top, right, bottom
+    for index in range(start, end):
+        if chars[index].isspace():
+            continue
+        left, bottom, right, top = text.get_charbox(index, loose=True)
+        x0, y0 = _to_screen(page, left, top)
+        x1, y1 = _to_screen(page, right, bottom)
+        x0, x1, y0, y1 = min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1)
+        middle = (y0 + y1) / 2
+        if lines and lines[-1][1] <= middle <= lines[-1][3] and x0 >= lines[-1][0]:
+            last = lines[-1]
+            lines[-1] = [last[0], min(last[1], y0), max(last[2], x1), max(last[3], y1)]
+        else:
+            lines.append([x0, y0, x1, y1])
+    return [[round(v, 4) for v in (x0, y0, x1 - x0, y1 - y0)] for x0, y0, x1, y1 in lines]
+
+
+def _to_screen(page, x: float, y: float) -> tuple[float, float]:
+    """Let PDFium convert the point, because pages can be rotated or cropped."""
+    size = 100_000
+    out_x, out_y = ctypes.c_int(), ctypes.c_int()
+    pdfium_c.FPDF_PageToDevice(page, 0, 0, size, size, 0, x, y, out_x, out_y)
+    return out_x.value / size, out_y.value / size

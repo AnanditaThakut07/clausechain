@@ -9,16 +9,35 @@ export interface Contract {
   is_sample: boolean;
   page_count: number;
   created_at: string;
+  read_by: "gemini" | "groq" | "basic" | null;
+}
+
+export interface Term {
+  id: number;
+  key: string;
+  label: string;
+  value: string;
+  quote: string;
+  page: number | null;
+  /** Position of the quote in the page text. */
+  start: number | null;
+  end: number | null;
+  /** Areas to highlight: [left, top, width, height] as fractions of the page. */
+  boxes: [number, number, number, number][];
+  /** Why a person should check this term, or null when the quote proves it. */
+  review_reason: string | null;
 }
 
 export interface ContractDetail extends Contract {
   pages: { number: number; text: string }[];
+  terms: Term[];
+  not_found: string[];
 }
 
 export interface AuditEvent {
   id: number;
   action: string;
-  detail: { counterparty?: string; filename?: string; pages?: number };
+  detail: { counterparty?: string; filename?: string; pages?: number; reader?: string; terms?: number; to_review?: number };
   created_at: string;
 }
 
@@ -54,6 +73,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export const api = {
   list: () => request<Contract[]>("/documents"),
   read: (id: string) => request<ContractDetail>(`/documents/${id}`),
+  readTerms: (id: string) => request<ContractDetail>(`/documents/${id}/read`, { method: "POST" }),
   remove: (id: string) => request<void>(`/documents/${id}`, { method: "DELETE" }),
   samples: () => request<Contract[]>("/samples", { method: "POST" }),
   audit: () => request<AuditEvent[]>("/audit"),

@@ -8,12 +8,24 @@ Agentic AI Hackathon 2027, Problem Statement 4.
 
 ## What works today
 
-- Add vendor and customer contracts as PDF or Word files
-- Read each contract next to its original pages
-- Load five fictional sample contracts
-- Keep a history of every contract added or deleted
+- Add vendor and customer contracts as PDF or Word files, or load five fictional samples
+- Find 16 key terms, such as dates, fees, uptime, credits, notice periods and liability limits
+- Click a term to see the exact words behind it highlighted in the original contract
+- Send anything unproven to a person, with the reason
+- List the terms a contract does not mention
+- Keep a history of every contract added, read or deleted
 
-Reading key terms with AI, source checking and the cross-contract checks come next.
+Obligations, renewals and the checks across contracts come next.
+
+## How a term is checked
+
+1. Gemini reads the contract and returns each term with a quote. Groq is the backup.
+2. Plain code looks for that quote in the contract, word for word.
+3. Plain code checks that the number, date, currency or name appears inside the quote.
+4. If either check fails, or the contract gives two different values, a person must check it.
+
+If no AI service can be reached, a basic reader finds common wording and the screen says so. Each
+file's AI answer is saved, so the same contract is never sent twice.
 
 ## Run it locally
 
@@ -34,7 +46,8 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. Without `DATABASE_URL`, data is stored in a local SQLite file.
+Open http://localhost:5173. Without `DATABASE_URL`, data is stored in a local SQLite file. Set
+`GEMINI_API_KEY` or `GROQ_API_KEY` to read with AI. See `.env.example` for every setting.
 
 Run the tests with `pytest` inside `backend`.
 
@@ -44,4 +57,7 @@ Run the tests with `pytest` inside `backend`.
 - There are no user accounts. Each browser gets a random private workspace id, so this is a demo and
   not a place for confidential contracts.
 - Scanned PDFs without a text layer are not supported.
+- With AI on, contract text is sent to Google or Groq. Do not use real confidential contracts on a
+  free AI plan.
+- A matching quote proves that the words are in the contract, not that they were understood correctly.
 - All sample companies and contracts are fictional.

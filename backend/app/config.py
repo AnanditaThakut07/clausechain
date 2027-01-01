@@ -1,7 +1,7 @@
 """Settings read from the environment. Secrets never have defaults."""
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 def _database_url() -> str:
@@ -19,6 +19,11 @@ class Settings:
     max_upload_bytes: int = int(os.getenv("MAX_UPLOAD_MB", "10")) * 1024 * 1024
     max_pages: int = int(os.getenv("MAX_PAGES", "80"))
     max_documents: int = int(os.getenv("MAX_DOCUMENTS", "30"))
+    gemini_api_key: str = field(default=os.getenv("GEMINI_API_KEY", ""), repr=False)
+    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
+    groq_api_key: str = field(default=os.getenv("GROQ_API_KEY", ""), repr=False)
+    groq_model: str = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+    ai_timeout: float = float(os.getenv("AI_TIMEOUT_SECONDS", "60"))
 
 
 settings = Settings()

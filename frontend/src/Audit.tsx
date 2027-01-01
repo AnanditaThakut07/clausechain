@@ -3,10 +3,18 @@ import { api, type AuditEvent } from "./api";
 
 const LABELS: Record<string, string> = {
   contract_added: "Contract added",
+  contract_read: "Contract read",
   contract_deleted: "Contract deleted",
 };
 
 const time = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short" });
+
+const READERS: Record<string, string> = { gemini: "Gemini", groq: "Groq", basic: "Basic reading" };
+
+function details({ action, detail }: AuditEvent): string {
+  if (action !== "contract_read") return "";
+  return `${READERS[detail.reader ?? ""]}: ${detail.terms} terms, ${detail.to_review} to check`;
+}
 
 export function Audit() {
   const [events, setEvents] = useState<AuditEvent[]>();
@@ -25,7 +33,7 @@ export function Audit() {
         <div className="table-wrap">
           <table>
             <thead>
-              <tr><th>When</th><th>What happened</th><th>Company</th><th>File</th></tr>
+              <tr><th>When</th><th>What happened</th><th>Company</th><th>File</th><th>Details</th></tr>
             </thead>
             <tbody>
               {events.map((event) => (
@@ -34,6 +42,7 @@ export function Audit() {
                   <td>{LABELS[event.action] ?? event.action}</td>
                   <td>{event.detail.counterparty}</td>
                   <td>{event.detail.filename}</td>
+                  <td>{details(event)}</td>
                 </tr>
               ))}
             </tbody>
