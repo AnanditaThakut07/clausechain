@@ -150,6 +150,20 @@ _MONTHS = {
 _MONTH = r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?"
 
 
+def clause_label(text: str, start: int) -> str | None:
+    """The number of the clause that a position belongs to, such as 4.1."""
+    found = re.findall(r"(?:^|\n)\s*(\d{1,2}(?:\.\d{1,2})+)\s", text[: start + 8])
+    return found[-1] if found else None
+
+
+def unproven(text: str, evidence: str) -> bool:
+    """Does the text contain a number or a date that the evidence does not?"""
+    certain, unsure = dates_in(text)
+    known, maybe = dates_in(evidence)
+    numbers = numbers_in(text) - numbers_in(evidence)
+    return bool(numbers or (certain | unsure) - known - maybe)
+
+
 def dates_in(text: str) -> tuple[set[date], set[date]]:
     """Return the dates that are certain, and those such as 03/04/2027 that are not."""
     text = normalise(text)[0]

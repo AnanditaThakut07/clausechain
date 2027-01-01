@@ -36,12 +36,38 @@ class Document(Base):
     read_by: Mapped[str | None] = mapped_column(String(10))  # gemini | groq | basic
     read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
+    # One sentence on what the contract is about, and the clauses it was written from.
+    gist: Mapped[str | None] = mapped_column(Text)
+    gist_sources: Mapped[list | None] = mapped_column(JSON)
+
     pages: Mapped[list["Page"]] = relationship(cascade="all, delete-orphan", order_by="Page.number")
     terms: Mapped[list["Term"]] = relationship(cascade="all, delete-orphan", order_by="Term.id")
     renewal_choices: Mapped[list["RenewalChoice"]] = relationship(cascade="all, delete-orphan")
     obligations: Mapped[list["Obligation"]] = relationship(
         cascade="all, delete-orphan", order_by="Obligation.id"
     )
+    version: Mapped["Version | None"] = relationship(cascade="all, delete-orphan", lazy="select")
+
+
+class Version(Base):
+    """A newer version of a contract, kept beside it until the user accepts or drops it."""
+
+    __tablename__ = "versions"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    document_id: Mapped[str] = mapped_column(
+        ForeignKey("documents.id", ondelete="CASCADE"), unique=True
+    )
+    filename: Mapped[str] = mapped_column(String(200))
+    kind: Mapped[str] = mapped_column(String(4))
+    sha256: Mapped[str] = mapped_column(String(64))
+    content: Mapped[bytes] = mapped_column(LargeBinary, deferred=True)
+    pages: Mapped[list] = mapped_column(JSON)
+    reader: Mapped[str] = mapped_column(String(10))
+    answer: Mapped[dict] = mapped_column(JSON)
+    meanings: Mapped[dict] = mapped_column(JSON, default=dict)  # what the AI says a change means
+    boxes: Mapped[dict] = mapped_column(JSON, default=dict)  # areas to highlight, by position
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
 class Page(Base):

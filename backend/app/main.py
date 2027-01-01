@@ -1,7 +1,9 @@
 """HTTP API."""
 
+import hashlib
 from contextlib import asynccontextmanager
-from pathlib import PurePosixPath
+from functools import cache
+from pathlib import Path, PurePosixPath
 from threading import Thread
 from typing import Annotated, Literal
 from uuid import UUID
@@ -19,7 +21,8 @@ from fastapi import (
 from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session, selectinload, sessionmaker
 
-from . import agent, ai, network, redraft, review
+from . import agent, ai, network, questions, redraft, review, versions
+from .compare import money
 from .config import settings
 from .db import engine, get_db, prepare
 from .documents import DuplicateDocument, add_document, load_samples, record
@@ -34,8 +37,11 @@ from .models import (
     Term,
 )
 from .parsing import UnreadableFile, render_page
+from .quotes import Found
 from .reading import read_document as read_terms
+from .reading import source_at
 from .schemas import (
+    AnswerOut,
     AuditOut,
     ChoiceIn,
     Decision,
@@ -44,9 +50,11 @@ from .schemas import (
     FixChange,
     FixesOut,
     FixWanted,
+    Gist,
     LinksIn,
     MapOut,
     ObligationOut,
+    Question,
     ReviewItem,
     Role,
     SignCheckOut,
@@ -56,9 +64,10 @@ from .schemas import (
     TermOut,
     TimelineOut,
     VendorsIn,
+    VersionOut,
 )
 from .terms import TERMS, display
-from .timeline import calendar_file, events_for, today_in_india
+from .timeline import calendar_file, events_for, show, today_in_india
 
 backup = {"state": "checking"}
 
@@ -77,10 +86,16 @@ BASE = "/api/workspaces/{workspace}"
 
 
 def to_out(document: Document) -> DocumentOut:
+    worked_out = {"page_count", "file", "sample_version"}
     fields = {
-        name: getattr(document, name) for name in DocumentOut.model_fields if name != "page_count"
+        name: getattr(document, name) for name in DocumentOut.model_fields if name not in worked_out
     }
-    return DocumentOut(**fields, page_count=len(document.pages))
+    return DocumentOut(
+        **fields,
+        page_count=len(document.pages),
+        file=document.sha256[:12],
+        sample_version=versions.sample_for(document) is not None,
+    )
 
 
 def source(item: Term | Obligation) -> dict:
@@ -93,6 +108,30 @@ def who(document: Document, side: str) -> str:
         return "both"
     ours = "buyer" if document.role == "vendor" else "supplier"
     return "us" if side == ours else "them"
+
+
+def gist_of(document: Document) -> Gist | None:
+    """The AI's sentence if it was proven, or a plain one made from proven terms."""
+    if document.gist:
+        return Gist(text=document.gist, written_by="ai", sources=document.gist_sources or [])
+    terms = {term.key: term for term in document.terms if not term.review_reason and term.page}
+    fee = terms.get("monthly_fee") or terms.get("annual_fee")
+    last = terms.get("expiry_date") or terms.get("renewal_date")
+    parts = []
+    if fee:
+        per = "month" if fee.key == "monthly_fee" else "year"
+        parts.append(f"{money(fee.number, fee.currency)} a {per}")
+    if last:
+        parts.append(f"{'ends' if last.key == 'expiry_date' else 'renews'} {show(last.date_value)}")
+    if not parts:
+        return None
+    pages = [page.text for page in document.pages]
+    sources = []
+    for term in (fee, last):
+        if term:
+            found = Found(term.page, term.start, term.end)
+            sources.append({**source_at(found, pages), "quote": term.quote, "boxes": term.boxes})
+    return Gist(text=f"{', '.join(parts)}.", written_by="code", sources=sources)
 
 
 def to_detail(document: Document) -> DocumentDetail:
@@ -115,6 +154,7 @@ def to_detail(document: Document) -> DocumentDetail:
     missing = [term.label for key, term in TERMS.items() if key not in found]
     return DocumentDetail(
         **to_out(document).model_dump(),
+        gist=gist_of(document),
         pages=document.pages,
         terms=terms,
         obligations=[
@@ -153,6 +193,15 @@ def list_documents(workspace: UUID, db: Db) -> list[DocumentOut]:
     return [to_out(document) for document in documents]
 
 
+def received(file: UploadFile) -> tuple[bytes, str]:
+    data = file.file.read(settings.max_upload_bytes + 1)
+    if len(data) > settings.max_upload_bytes:
+        limit = settings.max_upload_bytes // (1024 * 1024)
+        raise HTTPException(413, f"This file is larger than {limit} MB.")
+    name = PurePosixPath((file.filename or "contract").replace("\\", "/")).name or "contract"
+    return data, name
+
+
 @app.post(BASE + "/documents", status_code=201)
 def upload_document(
     workspace: UUID,
@@ -161,13 +210,9 @@ def upload_document(
     role: Annotated[Role, Form()],
     counterparty: Annotated[str, Form(min_length=1, max_length=120)],
 ) -> DocumentOut:
-    data = file.file.read(settings.max_upload_bytes + 1)
-    if len(data) > settings.max_upload_bytes:
-        limit = settings.max_upload_bytes // (1024 * 1024)
-        raise HTTPException(413, f"This file is larger than {limit} MB.")
+    data, name = received(file)
     if not counterparty.strip():
         raise HTTPException(422, "Enter the name of the other company.")
-    name = PurePosixPath((file.filename or "contract").replace("\\", "/")).name or "contract"
     try:
         document = add_document(
             db,
@@ -219,12 +264,99 @@ def page_image(workspace: UUID, document_id: UUID, number: int, db: Db) -> Respo
     image = sample_pages.get(key) or render_page(document.content, number)
     if document.is_sample:
         sample_pages[key] = image
-    # A stored contract never changes, so the browser can keep the image.
+    return picture(image)
+
+
+def picture(image: bytes) -> Response:
+    # The address contains the file's fingerprint, so the browser can keep the image.
     return Response(
         image,
         media_type="image/webp",
         headers={"Cache-Control": "private, max-age=86400, immutable"},
     )
+
+
+@app.get(BASE + "/documents/{document_id}/version")
+def read_version(workspace: UUID, document_id: UUID, db: Db) -> VersionOut | None:
+    return versions.build(db, find(db, workspace, document_id))
+
+
+def compare_with(db: Session, document: Document, data: bytes, name: str) -> VersionOut:
+    try:
+        versions.add(db, document, data, name)
+    except (versions.CannotCompare, UnreadableFile) as error:
+        raise HTTPException(422, str(error)) from error
+    db.expire_all()
+    return versions.build(db, document)
+
+
+@app.post(BASE + "/documents/{document_id}/version", status_code=201)
+def add_version(
+    workspace: UUID, document_id: UUID, db: Db, file: Annotated[UploadFile, File()]
+) -> VersionOut:
+    return compare_with(db, find(db, workspace, document_id), *received(file))
+
+
+@app.post(BASE + "/documents/{document_id}/version/sample", status_code=201)
+def add_sample_version(workspace: UUID, document_id: UUID, db: Db) -> VersionOut:
+    document = find(db, workspace, document_id)
+    path = versions.sample_for(document)
+    if path is None:
+        raise HTTPException(404, "There is no sample version of this contract.")
+    return compare_with(db, document, path.read_bytes(), path.name)
+
+
+@app.get(BASE + "/documents/{document_id}/version/pages/{number}.webp")
+def version_image(workspace: UUID, document_id: UUID, number: int, db: Db) -> Response:
+    document = find(db, workspace, document_id)
+    version = document.version
+    if version is None or version.kind != "pdf" or not 1 <= number <= len(version.pages):
+        raise HTTPException(404, "This page does not exist.")
+    key = (version.sha256, number)
+    image = sample_pages.get(key) or render_page(version.content, number)
+    path = versions.sample_for(document)
+    if path and path.name == version.filename and version.sha256 == sample_print(path):
+        sample_pages[key] = image
+    return picture(image)
+
+
+@cache
+def sample_print(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+@app.post(BASE + "/documents/{document_id}/version/accept")
+def accept_version(workspace: UUID, document_id: UUID, db: Db) -> DocumentDetail:
+    try:
+        versions.accept(db, find(db, workspace, document_id))
+    except versions.CannotCompare as error:
+        raise HTTPException(422, str(error)) from error
+    db.expire_all()
+    return to_detail(find(db, workspace, document_id))
+
+
+@app.delete(BASE + "/documents/{document_id}/version", status_code=204)
+def drop_version(workspace: UUID, document_id: UUID, db: Db) -> None:
+    versions.drop(db, find(db, workspace, document_id))
+
+
+def row_of(document: Document, source: dict) -> str | None:
+    """Which fact on the contract page does this sentence prove?"""
+    for kind, items in (("term", document.terms), ("duty", document.obligations)):
+        for item in items:
+            if item.page == source["page"] and source["start"] <= item.start < source["end"]:
+                return f"{kind}-{item.id}"
+    return None
+
+
+@app.post(BASE + "/questions")
+def answer_question(workspace: UUID, body: Question, db: Db) -> AnswerOut:
+    try:
+        return questions.ask(db, str(workspace), body.question.strip(), row_of)
+    except questions.NothingToAsk as error:
+        raise HTTPException(422, str(error)) from error
+    except ai.AiUnavailable as error:
+        raise HTTPException(503, "The AI is busy right now. Try again in a minute.") from error
 
 
 @app.delete(BASE + "/documents/{document_id}", status_code=204)

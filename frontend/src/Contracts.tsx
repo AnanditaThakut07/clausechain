@@ -33,6 +33,11 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
     return () => { left = true; };
   }, []);
 
+  // An answer or an alert can point to another contract while this page is open.
+  useEffect(() => {
+    if (openId && contracts?.some((item) => item.id === openId)) setSelected(openId);
+  }, [openId, openTerm]);
+
   async function loadSamples() {
     setBusy(true);
     setError("");
@@ -61,14 +66,14 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
   }
 
   // First pages are fetched ahead, one by one, so a contract is there as soon as it is opened.
-  const files = contracts?.filter((item) => item.kind === "pdf").map((item) => item.id).join(" ");
+  const files = contracts?.filter((item) => item.kind === "pdf").map((item) => api.pageUrl(item.id, 1, item.file)).join(" ");
   useEffect(() => {
     let left = false;
     void (async () => {
-      for (const id of files?.split(" ") ?? []) {
-        if (left || !id) return;
+      for (const url of files?.split(" ") ?? []) {
+        if (left || !url) return;
         const page = new Image();
-        page.src = api.pageUrl(id, 1);
+        page.src = url;
         await page.decode().catch(() => undefined);
       }
     })();
@@ -144,7 +149,7 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
             <button className="add" onClick={() => dialog.current?.showModal()}>Add contract</button>
           </div>
           {active && <Viewer
-              key={`${active.id} ${active.read_by}`}
+              key={`${active.id} ${active.read_by} ${active.file} ${active.id === openId ? openTerm : ""}`}
               contract={active}
               openTerm={active.id === openId ? openTerm : undefined}
               failed={failed.includes(active.id)}
@@ -155,6 +160,7 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
                 return detail;
               }}
               onDelete={() => remove(active)}
+              onReplaced={update}
             />}
         </div>
       )}

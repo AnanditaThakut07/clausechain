@@ -140,7 +140,7 @@ export function Head({ screen, now }: { screen: string; now?: Progress }) {
 }
 
 /** The only menu: four steps on one thread, ticked by what has really been done. */
-export function Menu({ screen, now }: { screen: string; now?: Progress }) {
+export function Menu({ screen, now, onAsk }: { screen: string; now?: Progress; onAsk: () => void }) {
   const here = (name: string) => (screen === name ? ("page" as const) : undefined);
   return (
     <nav aria-label="Main">
@@ -160,6 +160,10 @@ export function Menu({ screen, now }: { screen: string; now?: Progress }) {
         })}
       </ol>
       <div className="nets">
+        <button className="ask-open" onClick={onAsk}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4.5 4v-4H4z" /><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" /></svg>
+          <span>Ask<small>In your own words</small></span>
+        </button>
         <p>You stay in control</p>
         <a className={now?.to_check ? "waiting" : undefined} href="#/review" aria-current={here("review")}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>

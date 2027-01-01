@@ -82,7 +82,8 @@ export function FixBox({ finding, fix, actions }: { finding: Finding; fix?: Fix;
         )}
         {fix.state === "sent" && (
           <>
-            <button className="primary" disabled={actions.busy} onClick={() => actions.change(fix, { state: "agreed" })}>They agreed</button>
+            <a className="button primary" href={`#/contracts/${fix.side === "customer" ? finding.yours.document_id : finding.theirs.document_id}/changes`}>Compare their reply</a>
+            <button disabled={actions.busy} onClick={() => actions.change(fix, { state: "agreed" })}>They agreed</button>
             <button disabled={actions.busy} onClick={() => actions.change(fix, { state: "draft" })}>They said no</button>
           </>
         )}
@@ -92,7 +93,7 @@ export function FixBox({ finding, fix, actions }: { finding: Finding; fix?: Fix;
 }
 
 /** The old clause with the changes marked on it, the way lawyers mark up a contract. */
-function Redline({ before, after }: { before: string; after: string }) {
+export function Redline({ before, after }: { before: string; after: string }) {
   const parts = useMemo(() => compareWords(before, after), [before, after]);
   return (
     <p className="redline">

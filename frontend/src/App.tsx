@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Ask } from "./Ask";
 import { Audit } from "./Audit";
 import { Contracts } from "./Contracts";
 import { Front } from "./Front";
@@ -33,6 +34,7 @@ export function App() {
   }, []);
 
   const now = useProgress();
+  const [asking, setAsking] = useState(false);
 
   if (screen === "front") return <><Light /><Front /></>;
 
@@ -44,7 +46,7 @@ export function App() {
           <img src="/favicon.svg" alt="" width="30" height="30" />
           ClauseChain
         </a>
-        <Menu screen={screen} now={now} />
+        <Menu screen={screen} now={now} onAsk={() => setAsking(true)} />
         <p className="rail-note">Supports your decisions. Does not give legal advice.</p>
       </header>
       <main>
@@ -57,6 +59,7 @@ export function App() {
         {screen === "review" && <Review />}
         {screen === "audit" && <Audit />}
       </main>
+      <Ask open={asking} onClose={() => setAsking(false)} />
     </div>
   );
 }

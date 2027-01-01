@@ -1,5 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { api, type Contract, type ContractDetail, type Obligation, type Source, type Term } from "./api";
+import { api, type Contract, type ContractDetail, type Obligation, type Proof, type Source, type Term, type Version } from "./api";
+import { pointedAt } from "./Ask";
+import { Changes, NewVersion, rowOf } from "./Changes";
 
 /** The promises that are compared, and when the contract ends, in everyday words. The rest waits behind a button. */
 const PLAIN: Record<string, { vendor: string; customer: string }> = {
@@ -32,6 +34,8 @@ const dutyItem = (duty: Obligation): Item => ({
   label: duty.summary,
 });
 
+const proofItem = (proof: Proof, rowId: string): Item => ({ ...proof, id: 0, rowId, label: proof.label, review_reason: null, checked_at: null });
+
 interface Props {
   contract: Contract;
   /** Key of a term to open first, when arriving from the timeline. */
@@ -39,15 +43,19 @@ interface Props {
   failed: boolean;
   onRead: () => Promise<ContractDetail>;
   onDelete: () => void;
+  onReplaced: (next: ContractDetail) => void;
 }
 
-export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) {
+type Tab = "terms" | "duties" | "changes";
+
+export function Viewer({ contract, openTerm, failed, onRead, onDelete, onReplaced }: Props) {
   const [detail, setDetail] = useState<ContractDetail>();
-  const [tab, setTab] = useState<"terms" | "duties">("terms");
+  const [tab, setTab] = useState<Tab>("terms");
   const [selected, setSelected] = useState<string>();
   const [full, setFull] = useState(false);
   const [drawn, setDrawn] = useState<string[]>([]); // pages whose picture has arrived
   const [near, setNear] = useState<string>(); // the one under the mouse
+  const [version, setVersion] = useState<Version | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const body = useRef<HTMLDivElement>(null);
@@ -62,8 +70,9 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
       (openTerm && all.find((item) => item.rowId === openTerm || item.key === openTerm)) 
       || all.find((item) => item.key === MAIN[0] && !item.review_reason) || all.find((item) => !item.review_reason);
     if (openTerm && first?.key && !MAIN.includes(first.key)) setFull(true);
-    setSelected(first?.rowId);
-    setTab(first?.rowId.startsWith("duty") ? "duties" : "terms");
+    const answer = openTerm?.startsWith("answer") && pointedAt(contract.id);
+    setSelected(answer ? "answer" : first?.rowId);
+    setTab(openTerm === "changes" ? "changes" : first?.rowId.startsWith("duty") ? "duties" : "terms");
   }
 
   useEffect(() => {
@@ -72,8 +81,43 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
       (next) => current && show(next),
       (reason: Error) => current && setError(reason.message),
     );
+    if (contract.read_by) {
+      api.version(contract.id).then((next) => {
+        if (!current || !next) return;
+        setVersion(next);
+        if (openTerm === "changes") setSelected(firstChange(next));
+      }, () => undefined);
+    }
     return () => { current = false; };
   }, [contract.id]);
+
+  async function act(work: () => Promise<void>) {
+    setBusy(true);
+    setError("");
+    try {
+      await work();
+    } catch (reason) {
+      setError((reason as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const addVersion = (file?: File) => act(async () => {
+    const next = await api.addVersion(contract.id, file);
+    setVersion(next);
+    setSelected(firstChange(next));
+  });
+  const accept = () => act(async () => {
+    const next = await api.acceptVersion(contract.id);
+    location.hash = `#/contracts/${contract.id}`;
+    onReplaced(next);
+  });
+  const drop = () => act(async () => {
+    await api.dropVersion(contract.id);
+    setVersion(null);
+    open("terms");
+  });
 
   async function readAgain() {
     setBusy(true);
@@ -93,8 +137,16 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
 
   const terms = detail?.terms.map(termItem) ?? [];
   const duties = detail?.obligations ?? [];
-  const items = tab === "terms" ? terms : duties.map(dutyItem);
-  const term = items.find((item) => item.rowId === selected);
+  const items = tab === "terms" ? terms : tab === "duties" ? duties.map(dutyItem) : [];
+  const gist = detail?.gist?.sources.map((proof, index) => proofItem(proof, `gist-${index}`)) ?? [];
+  const pointed = openTerm?.startsWith("answer") ? pointedAt(contract.id) : undefined;
+  const answer = pointed && tab === "terms" ? [proofItem(pointed, "answer")] : [];
+  const comparing = tab === "changes" && version;
+  const changes: Item[] = (version?.changes ?? []).map((change) => ({
+    id: change.id, rowId: rowOf(change), label: change.title, quote: change.new_text ?? "",
+    page: change.page, start: change.start, end: change.end, boxes: change.boxes, review_reason: null, checked_at: null,
+  }));
+  const term = (comparing ? changes : [...answer, ...items, ...gist]).find((item) => item.rowId === selected);
   const proven = terms
     .filter((item) => !item.review_reason)
     .map((item) => ({ ...item, label: PLAIN[item.key]?.[contract.role] ?? item.label }))
@@ -103,15 +155,16 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
   const short = main.length > 2 && main.length < proven.length;
   const review = items.filter((item) => item.review_reason);
 
-  function open(next: "terms" | "duties") {
+  function open(next: Tab) {
     setTab(next);
+    if (next === "changes") return setSelected(version ? firstChange(version) : undefined);
     const first = next === "terms" ? main.find((item) => item.key === MAIN[0]) ?? main[0] ?? terms[0] : duties[0] && dutyItem(duties[0]);
     setSelected(first?.rowId);
   }
 
   const facts = full || !short ? proven : main;
   /** Every fact on screen has its sentence softly marked. Only the picked one gets the string. */
-  const shown = [...review, ...(tab === "terms" ? facts : items)].filter((item, index, all) => item.page && all.findIndex((other) => other.rowId === item.rowId) === index);
+  const shown = (comparing ? changes : [...answer, ...review, ...(tab === "terms" ? facts : items)]).filter((item, index, all) => item.page && all.findIndex((other) => other.rowId === item.rowId) === index);
 
   const group = (title: string, rows: Item[]) =>
     !!rows.length && (
@@ -133,7 +186,13 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
       <header>
         <div>
           <h2>{contract.role === "vendor" ? `What ${contract.counterparty} promises you` : `What you promise ${contract.counterparty}`}</h2>
-          <p className="muted">{contract.read_by ? `AI found ${terms.length} facts. Yellow is the sentence that proves each one.` : "AI is looking for the promises in this contract."}</p>
+          {!contract.read_by && <p className="muted">AI is looking for the promises in this contract.</p>}
+          {detail?.gist && (
+            <p className="gist">
+              {detail.gist.text}
+              {gist.map((item) => <button key={item.rowId} aria-pressed={item.rowId === selected && !comparing} onClick={() => { if (tab === "changes") setTab("terms"); setSelected(item.rowId); }}>{item.label}</button>)}
+            </p>
+          )}
         </div>
         <div className="actions">
           {(contract.read_by === "basic" || failed) && (
@@ -152,7 +211,19 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
               <button aria-pressed={tab === "duties"} onClick={() => open("duties")}>
                 Who does what
               </button>
+              <button aria-pressed={tab === "changes"} onClick={() => open("changes")}>
+                What changed{!!version?.changes.length && <b>{version.changes.length}</b>}
+              </button>
             </div>
+          )}
+          {group("From your question", answer)}
+          {tab === "changes" && !version && <NewVersion contract={contract} busy={busy} onAdd={addVersion} />}
+          {comparing && (
+            <Changes
+              contract={contract} version={version} selected={term?.rowId} busy={busy}
+              labelOf={(change) => (change.term && PLAIN[change.term]?.[contract.role]) || change.title}
+              onPick={setSelected} onNear={setNear} onAccept={accept} onDrop={drop}
+            />
           )}
           {group("Check these yourself", review)}
           {tab === "terms" && group("", facts)}
@@ -182,7 +253,9 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
             <button onClick={onDelete}>Delete contract</button>
           </details>
         </section>
-        <Pages detail={detail} contract={contract} term={term} items={shown} near={near} scanning={!contract.read_by && !failed} onPick={setSelected} drawn={drawn} onDrawn={(page) => setDrawn((pages) => [...pages, page])} />
+        <Pages
+          pages={comparing ? version.pages : detail?.pages} kind={comparing ? version.kind : contract.kind} name={contract.counterparty}
+          urlOf={(page) => (comparing ? api.versionUrl(contract.id, page, version.file) : api.pageUrl(contract.id, page, contract.file))} term={term} items={shown} near={near} scanning={(!contract.read_by && !failed) || (tab === "changes" && !version && busy)} onPick={setSelected} drawn={drawn} onDrawn={(page) => setDrawn((pages) => [...pages, page])} />
         <Thread container={body} term={shown.find((item) => item.rowId === term?.rowId)} />
       </div>
     </article>
@@ -213,9 +286,17 @@ function Row({ item, open, onOpen, onNear }: { item: Item; open: boolean; onOpen
 
 const leftmost = (item: Item) => item.boxes.reduce((best, box, index) => (box[0] < item.boxes[best]![0] - 0.01 ? index : best), 0);
 
+/** What nobody asked for is opened first. */
+const firstChange = (version: Version) => {
+  const first = version.changes.find((change) => change.better === false && !change.asked) ?? version.changes.find((change) => !change.asked) ?? version.changes[0];
+  return first && rowOf(first);
+};
+
 interface PagesProps {
-  detail?: ContractDetail;
-  contract: Contract;
+  pages?: { number: number; text: string }[];
+  kind: Contract["kind"];
+  name: string;
+  urlOf: (page: number) => string;
   term?: Item;
   items: Item[];
   near?: string;
@@ -225,7 +306,7 @@ interface PagesProps {
   onDrawn: (page: string) => void;
 }
 
-function Pages({ detail, contract, term, items, near, scanning, onPick, drawn, onDrawn }: PagesProps) {
+function Pages({ pages, kind, name, urlOf, term, items, near, scanning, onPick, drawn, onDrawn }: PagesProps) {
   const scroller = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -235,7 +316,7 @@ function Pages({ detail, contract, term, items, near, scanning, onPick, drawn, o
     const top = mark.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     box.scrollTo({ top: top - box.clientHeight / 3, behavior: calm ? "auto" : "smooth" });
-  }, [term?.rowId, detail, drawn.length]);
+  }, [term?.rowId, pages, drawn.length]);
 
   return (
     <div
@@ -243,19 +324,19 @@ function Pages({ detail, contract, term, items, near, scanning, onPick, drawn, o
       ref={scroller}
       tabIndex={0}
       role="region"
-      aria-label={`${contract.counterparty} contract text`}
+      aria-label={`${name} contract text`}
     >
-      {detail?.pages.map((page) => {
+      {pages?.map((page) => {
         const here = term?.page === page.number ? term : undefined;
-        if (contract.kind === "pdf") {
-          const url = api.pageUrl(contract.id, page.number);
+        if (kind === "pdf") {
+          const url = urlOf(page.number);
           const ready = drawn.includes(url);
           return (
             <figure className={ready ? "sheet" : "sheet waiting"} key={page.number}>
               {/* The page is a picture, so screen readers get the extracted text below. */}
               <img
                 src={url} alt="" width="1400" height="1980" onLoad={() => onDrawn(url)}
-                onError={({ currentTarget: image }) => setTimeout(() => { image.src = `${url}?again=${Date.now()}`; }, 3000)}
+                onError={({ currentTarget: image }) => setTimeout(() => { image.src = `${url}&again=${Date.now()}`; }, 3000)}
               />
               {/* The proof of every fact on screen. Each can also be picked from its row, so this is for the mouse. */}
               {/* A string is tied to the line that starts furthest left, so it does not run over the text. */}

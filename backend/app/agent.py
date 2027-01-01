@@ -454,7 +454,7 @@ def is_outdated(db: Session, check: SignCheck) -> bool:
         return True
     changed = select(AuditEvent.id).where(
         AuditEvent.document_id.in_(used),
-        AuditEvent.action.in_(["item_checked", "contract_read"]),
+        AuditEvent.action.in_(["item_checked", "contract_read", "version_accepted"]),
         AuditEvent.created_at > check.updated_at,
     )
     return db.scalar(changed.limit(1)) is not None

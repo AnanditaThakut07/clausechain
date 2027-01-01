@@ -11,7 +11,15 @@ from . import ai, basic_reader
 from .documents import record
 from .models import Document, Obligation, SavedReading, Term
 from .parsing import quote_boxes
-from .quotes import Found, locate, numbers_in, problem_with, sentence_around
+from .quotes import (
+    Found,
+    clause_label,
+    locate,
+    numbers_in,
+    problem_with,
+    sentence_around,
+    unproven,
+)
 from .terms import TERMS
 
 NOT_FOUND = "The quoted text was not found in the contract."
@@ -109,9 +117,36 @@ def check(claims: list[ai.Claim], pages: list[str]) -> list[Term]:
     return sorted(terms, key=lambda term: order.index(term.key))
 
 
-def _answer(db: Session, document: Document, pages: list[str]) -> tuple[str, ai.Answer]:
+def source_at(found: Found, pages: list[str]) -> dict:
+    """A full sentence of the contract, ready to be shown as proof."""
+    sentence, place = sentence_around(found, pages)
+    label = clause_label(pages[place.page - 1], place.start)
+    return {
+        "quote": sentence,
+        **_place(place),
+        "label": f"Clause {label}" if label else f"Page {place.page}",
+        "boxes": [],
+    }
+
+
+def check_gist(gist: ai.Gist | None, pages: list[str]) -> tuple[str | None, list[dict]]:
+    """Keep the AI's sentence only if its numbers and dates are in the clauses it points to."""
+    sources: list[dict] = []
+    for item in gist.quotes[:4] if gist else []:
+        if found := locate(item.quote, pages, item.page):
+            source = source_at(found, pages)
+            if source["label"] not in [other["label"] for other in sources]:
+                sources.append(source)
+    text = " ".join(gist.text.split()) if gist else ""
+    words = " ".join(source["quote"] for source in sources)
+    if not sources or not 10 <= len(text) <= 240 or unproven(text, words):
+        return None, []
+    return text, sources
+
+
+def answer_for(db: Session, sha256: str, pages: list[str]) -> tuple[str, ai.Answer]:
     """Use a saved AI answer for the same file if there is one, so quota is not wasted."""
-    key = f"{ai.PROMPT_VERSION}:{document.sha256}"
+    key = f"{ai.PROMPT_VERSION}:{sha256}"
     if saved := db.get(SavedReading, key):
         return saved.reader, ai.Answer.model_validate(saved.answer)
     try:
@@ -133,14 +168,19 @@ def read_document(db: Session, document: Document) -> None:
     pages = [page.text for page in document.pages]
     # The AI call can take many seconds, so the transaction is closed while it runs.
     db.commit()
-    reader, answer = _answer(db, document, pages)
+    reader, answer = answer_for(db, document.sha256, pages)
     terms = check(answer.terms, pages)
     duties = check_duties(answer.obligations, pages)
+    gist, gist_sources = check_gist(answer.gist, pages)
     if document.kind == "pdf":
         placed = [item for item in (*terms, *duties) if item.page]
-        boxes = quote_boxes(document.content, [(item.page, item.quote) for item in placed])
-        for item, box in zip(placed, boxes, strict=True):
+        wanted = [(item.page, item.quote) for item in placed]
+        wanted += [(source["page"], source["quote"]) for source in gist_sources]
+        boxes = quote_boxes(document.content, wanted)
+        for item, box in zip(placed, boxes, strict=False):
             item.boxes = box
+        for source, box in zip(gist_sources, boxes[len(placed) :], strict=True):
+            source["boxes"] = box
 
     locked = db.scalar(
         select(Document)
@@ -156,6 +196,7 @@ def read_document(db: Session, document: Document) -> None:
         return
     locked.terms = terms
     locked.obligations = duties
+    locked.gist, locked.gist_sources = gist, gist_sources
     locked.read_by = reader
     locked.read_at = datetime.now(UTC)
     record(

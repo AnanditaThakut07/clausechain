@@ -10,6 +10,61 @@ export interface Contract {
   page_count: number;
   created_at: string;
   read_by: "gemini" | "groq" | "basic" | null;
+  /** Start of the file's fingerprint. It changes when a new version is accepted. */
+  file: string;
+  /** A made-up new version exists for this sample. */
+  sample_version: boolean;
+}
+
+/** One sentence of a contract, and where it is. */
+export interface Proof {
+  quote: string;
+  label: string;
+  page: number;
+  start: number;
+  end: number;
+  boxes: Source["boxes"];
+}
+
+/** One difference between the contract you have and the version they sent back. */
+export interface VersionChange {
+  id: number;
+  kind: "changed" | "added" | "removed";
+  clause: string;
+  title: string;
+  means: string | null;
+  term: string | null;
+  before: string | null;
+  after: string | null;
+  better: boolean | null;
+  asked: boolean | null;
+  wanted: string | null;
+  old_text: string | null;
+  new_text: string | null;
+  page: number | null;
+  start: number | null;
+  end: number | null;
+  boxes: Source["boxes"];
+}
+
+export interface Version {
+  filename: string;
+  kind: "pdf" | "docx";
+  file: string;
+  pages: { number: number; text: string }[];
+  changes: VersionChange[];
+  repeated: number;
+  missing: { title: string; wanted: string; still: string }[];
+  gaps_before: number | null;
+  gaps_after: number | null;
+  to_check: number;
+}
+
+export interface Answer {
+  answer: string;
+  status: "proven" | "unproven" | "none" | "advice";
+  sources: (Proof & { document_id: string; company: string; row: string | null })[];
+  not_searched: string[];
 }
 
 /** Something found in a contract, with the words that prove it. */
@@ -183,6 +238,8 @@ export interface Timeline {
 }
 
 export interface ContractDetail extends Contract {
+  /** The contract in one sentence. */
+  gist: { text: string; written_by: "ai" | "code"; sources: Proof[] } | null;
   pages: { number: number; text: string }[];
   terms: Term[];
   obligations: Obligation[];
@@ -193,6 +250,7 @@ export interface AuditEvent {
   id: number;
   action: string;
   detail: {
+    question?: string; sources?: number; status?: string; new_file?: string; changes?: number;
     item?: string; decision?: string; before?: string | null; after?: string | null; choice?: string;
     counterparty?: string; filename?: string; pages?: number; reader?: string; terms?: number; obligations?: number; to_review?: number; gaps?: number; connections?: number; fixes?: number };
   created_at: string;
@@ -309,5 +367,16 @@ export const api = {
     body.append("counterparty", counterparty);
     return request<Contract>("/documents", { method: "POST", body });
   },
-  pageUrl: (id: string, page: number) => `${base}/documents/${id}/pages/${page}.webp`,
+  pageUrl: (id: string, page: number, file: string) => `${base}/documents/${id}/pages/${page}.webp?v=${file}`,
+  versionUrl: (id: string, page: number, file: string) => `${base}/documents/${id}/version/pages/${page}.webp?v=${file}`,
+  version: (id: string) => request<Version | null>(`/documents/${id}/version`),
+  addVersion: (id: string, file?: File) => {
+    if (!file) return request<Version>(`/documents/${id}/version/sample`, { method: "POST" });
+    const body = new FormData();
+    body.append("file", file);
+    return request<Version>(`/documents/${id}/version`, { method: "POST", body });
+  },
+  acceptVersion: (id: string) => request<ContractDetail>(`/documents/${id}/version/accept`, { method: "POST" }),
+  dropVersion: (id: string) => request<void>(`/documents/${id}/version`, { method: "DELETE" }),
+  ask: (question: string) => request<Answer>("/questions", { method: "POST", ...json({ question }) }),
 };

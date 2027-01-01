@@ -20,7 +20,8 @@ FONTS = "/usr/share/fonts/truetype/crosextra/Carlito-"  # Needs a font that cont
 US = "Kitebase Software Private Limited"
 
 
-def customer(name, effective, expires, uptime, fee, credit, breach, pay, exit_days, cap):
+def customer(name, effective, expires, uptime, fee, credit, breach, pay, exit_days, cap,
+             courts="Bengaluru"):
     return {
         "title": "SOFTWARE SERVICES AGREEMENT",
         "intro": f"This Software Services Agreement is made between {US} (the “Provider”) and "
@@ -48,8 +49,8 @@ def customer(name, effective, expires, uptime, fee, credit, breach, pay, exit_da
             ("Termination", f"The Customer may terminate this Agreement for convenience by giving "
              f"{exit_days} days’ written notice. Either party may terminate if the other commits a "
              f"material breach and does not fix it within 15 days of written notice."),
-            ("Governing law", "This Agreement is governed by the laws of India. The courts at "
-             "Bengaluru have exclusive jurisdiction."),
+            ("Governing law", f"This Agreement is governed by the laws of India. The courts at "
+             f"{courts} have exclusive jurisdiction."),
         ],
         "parties": [US, name],
     }
@@ -121,6 +122,15 @@ CONTRACTS = {
 }
 
 
+# What Meridian Retail sends back after the user asks for changes. It accepts the new uptime and
+# breach notice, ignores the payment time, and quietly changes three other things.
+VERSIONS = {
+    "meridian-retail-version-2.pdf": customer(
+        "Meridian Retail Limited", "1 February 2027", "31 January 2028",
+        "99.5", "10,00,000", 25, 72, 60, 30, "75,00,000", courts="New Delhi"),
+}
+
+
 def footer(canvas, doc):
     canvas.setFont("Body", 8)
     canvas.setFillGray(0.4)
@@ -128,7 +138,7 @@ def footer(canvas, doc):
     canvas.drawRightString(A4[0] - 25 * mm, 12 * mm, f"Page {doc.page}")
 
 
-def build(filename, contract):
+def build(path, contract):
     body = ParagraphStyle("b", fontName="Body", fontSize=11, leading=16.5, spaceAfter=7)
     head = ParagraphStyle("h", parent=body, fontName="Body-Bold", spaceBefore=6, spaceAfter=3,
                           keepWithNext=True)
@@ -139,7 +149,7 @@ def build(filename, contract):
     for party in contract["parties"]:
         story.append(Paragraph(f"<br/>Signed for {party}: ______________________", body))
     SimpleDocTemplate(
-        str(OUT / filename), pagesize=A4, leftMargin=25 * mm, rightMargin=25 * mm,
+        str(path), pagesize=A4, leftMargin=25 * mm, rightMargin=25 * mm,
         topMargin=24 * mm, bottomMargin=24 * mm, title=contract["title"].title(),
         invariant=1,  # same bytes on every run, so regenerating causes no git changes
     ).build(story, onFirstPage=footer, onLaterPages=footer)
@@ -150,7 +160,11 @@ if __name__ == "__main__":
     pdfmetrics.registerFont(TTFont("Body-Bold", FONTS + "Bold.ttf"))
     OUT.mkdir(exist_ok=True)
     for filename, (_, _, contract) in CONTRACTS.items():
-        build(filename, contract)
+        build(OUT / filename, contract)
+    newer = OUT.parent / "versions"
+    newer.mkdir(exist_ok=True)
+    for filename, contract in VERSIONS.items():
+        build(newer / filename, contract)
     (OUT / "manifest.json").write_text(json.dumps(
         [{"filename": f, "role": r, "counterparty": c} for f, (r, c, _) in CONTRACTS.items()],
         indent=2) + "\n")

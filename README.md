@@ -14,6 +14,10 @@ Agentic AI Hackathon 2027, Problem Statement 4.
   liability with the vendors behind the service, and shows each gap in rupees with a fix
 - Let the agent write safer wording for every gap, approve or edit each clause, and get one ready email
   for each company to ask
+- Read each contract in one sentence, with links to the clauses it came from
+- Drop in the version the other company sent back and see every change, old to new. Changes you asked
+  for and changes nobody mentioned are kept apart, and you see how many gaps are left if you accept
+- Ask a question in your own words and get a short answer with the sentences that prove it
 - Open on a front page where scrolling runs one vendor outage and shows what it costs, with no server
   needed to display it
 - Add vendor and customer contracts as PDF or Word files, or load five fictional samples
@@ -64,6 +68,16 @@ A missing or unproven term is shown as not settled, never as safe.
 4. You switch company, edit or approve. Your own edits go through the same check.
 5. Approved clauses become one email per company. ClauseChain never sends it. You do.
 6. The gap closes only when you record that they agreed.
+
+## How versions and questions are checked
+
+- **Versions:** plain code splits both files into sentences and finds every one that differs, so a
+  quiet change cannot hide. Code also decides which values changed and whether that is better or worse
+  for you. The AI only says in plain words what other changed wording means.
+- **Questions:** the AI must copy a full sentence from a contract for what it says. Code looks up each
+  sentence, and compares every number and date in the answer with them. If a number does not match, the
+  answer is not shown. Deadlines, credits and gaps are worked out by code and given to the AI as facts.
+- **Advice:** ClauseChain does not say whether to sign. It shows what the contracts say.
 
 ## How the contract map works
 

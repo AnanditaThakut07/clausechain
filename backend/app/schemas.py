@@ -25,6 +25,8 @@ class DocumentOut(BaseModel):
     page_count: int
     created_at: datetime
     read_by: Literal["gemini", "groq", "basic"] | None
+    file: str  # start of the file's fingerprint. It changes when a new version is accepted.
+    sample_version: bool  # a made-up new version exists for this sample
 
 
 class SourceOut(BaseModel):
@@ -50,11 +52,89 @@ class ObligationOut(SourceOut):
     summary: str
 
 
+class Proof(BaseModel):
+    """One sentence of a contract, and where it is."""
+
+    quote: str
+    label: str  # Clause 4.1, or Page 2
+    page: int
+    start: int
+    end: int
+    boxes: list[list[float]]
+
+
+class Gist(BaseModel):
+    text: str
+    written_by: Literal["ai", "code"]
+    sources: list[Proof]
+
+
 class DocumentDetail(DocumentOut):
+    gist: Gist | None
     pages: list[PageOut]
     terms: list[TermOut]
     obligations: list[ObligationOut]
     not_found: list[str]
+
+
+class VersionChange(BaseModel):
+    """One difference between the contract you have and the version they sent back."""
+
+    id: int
+    kind: Literal["changed", "added", "removed"]
+    clause: str
+    title: str
+    means: str | None = None  # in the AI's words, for wording without a value
+    term: str | None = None
+    before: str | None = None
+    after: str | None = None
+    better: bool | None = None  # for you. Empty when neither side is clearly better.
+    asked: bool | None = None  # empty when you have not asked this company for anything
+    wanted: str | None = None
+    old_text: str | None
+    new_text: str | None
+    page: int | None
+    start: int | None
+    end: int | None
+    boxes: list[list[float]]
+
+
+class VersionMissing(BaseModel):
+    """Something you asked for that the new version does not have."""
+
+    title: str
+    wanted: str
+    still: str
+
+
+class VersionOut(BaseModel):
+    filename: str
+    kind: Literal["pdf", "docx"]
+    file: str
+    pages: list[PageOut]
+    changes: list[VersionChange]
+    repeated: int  # other sentences where the same new values appear again
+    missing: list[VersionMissing]
+    gaps_before: int | None
+    gaps_after: int | None
+    to_check: int
+
+
+class Question(BaseModel):
+    question: str = Field(min_length=3, max_length=300)
+
+
+class AnswerSource(Proof):
+    document_id: str
+    company: str
+    row: str | None  # the fact on the contract page that this sentence proves
+
+
+class AnswerOut(BaseModel):
+    answer: str
+    status: Literal["proven", "unproven", "none", "advice"]
+    sources: list[AnswerSource]
+    not_searched: list[str]
 
 
 class TimelineEvent(BaseModel):

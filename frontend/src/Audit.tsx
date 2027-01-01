@@ -11,6 +11,10 @@ const LABELS: Record<string, string> = {
   fixes_written: "Safer wording written",
   fix_changed: "Wording updated",
   contract_deleted: "Contract deleted",
+  question_asked: "Question asked",
+  version_compared: "New version compared",
+  version_accepted: "New version accepted",
+  version_dropped: "New version dropped",
 };
 
 const time = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short" });
@@ -33,6 +37,9 @@ function details({ action, detail }: AuditEvent): string {
     const now = { draft: "back to draft", approved: "approved by you", sent: "email sent by you", agreed: "agreed" }[detail.decision ?? ""];
     return `${detail.item}: ${detail.before} to ${detail.after}, ${now}`;
   }
+  if (action === "question_asked") return `${detail.question} ${{ proven: "Answered with proof", unproven: "No proven answer", none: "Not in the contracts", advice: "No advice given" }[detail.status ?? ""] ?? ""}`;
+  if (action === "version_compared") return `${detail.new_file}: ${detail.changes === 1 ? "1 sentence differs" : `${detail.changes} sentences differ`}`;
+  if (action === "version_accepted" || action === "version_dropped") return detail.new_file ?? "";
   if (action === "contract_checked") return detail.gaps === 1 ? "1 gap found" : `${detail.gaps} gaps found`;
   if (action !== "contract_read") return "";
   return `${READERS[detail.reader ?? ""]}: ${detail.terms} terms, ${detail.obligations} obligations, ${detail.to_review} to check`;
