@@ -4,6 +4,7 @@ COPY backend/requirements.txt backend/requirements.txt
 RUN pip install --no-cache-dir -r backend/requirements.txt
 COPY backend/app backend/app
 COPY samples/contracts samples/contracts
+COPY samples/versions samples/versions
 RUN useradd --create-home app && chown -R app /srv
 USER app
 WORKDIR /srv/backend
