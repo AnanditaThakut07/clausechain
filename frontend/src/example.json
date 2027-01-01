@@ -1,0 +1,127 @@
+[
+  {
+    "check": "uptime",
+    "title": "Uptime",
+    "status": "gap",
+    "yours": {
+      "document_id": "meridian",
+      "company": "Meridian Retail",
+      "value": "99.9%",
+      "term": "uptime_percent",
+      "quote": "4.1 The Provider shall keep the platform available for at least 99.9% of each calendar month.",
+      "page": 1
+    },
+    "theirs": {
+      "document_id": "nimbus",
+      "company": "Nimbus Hosting",
+      "value": "99.5%",
+      "term": "uptime_percent",
+      "quote": "4.1 The Supplier shall keep each hosted server available for at least 99.5% of each calendar month.",
+      "page": 1
+    },
+    "impact": "In a 30-day month, an outage between 43 minutes and 3 hours 36 minutes breaks your promise but not Nimbus Hosting’s. You would owe Meridian Retail ₹1,00,000 and could claim ₹0 back.",
+    "amount": "₹1,00,000",
+    "amount_label": "owed for one bad month",
+    "fix": "Promise 99.5%, or get 99.9% from Nimbus Hosting in writing before you sign."
+  },
+  {
+    "check": "breach",
+    "title": "Data breach notice",
+    "status": "gap",
+    "yours": {
+      "document_id": "meridian",
+      "company": "Meridian Retail",
+      "value": "24 hours",
+      "term": "breach_notice_hours",
+      "quote": "6.1 The Provider shall notify the Customer of any personal data breach affecting the Customer’s data within 24 hours of becoming aware of it.",
+      "page": 1
+    },
+    "theirs": {
+      "document_id": "nimbus",
+      "company": "Nimbus Hosting",
+      "value": "72 hours",
+      "term": "breach_notice_hours",
+      "quote": "6.1 The Supplier shall notify the Client of any personal data breach affecting the Client’s data\nwithin 72 hours of becoming aware of it.",
+      "page": 1
+    },
+    "impact": "Nimbus Hosting can wait 72 hours before telling you. Meridian Retail expects to hear within 24. Your clock may only start when you find out, so check that wording.",
+    "amount": null,
+    "amount_label": null,
+    "fix": "State that your 24 hours start when you learn of the breach, or ask Nimbus Hosting for 24-hour notice."
+  },
+  {
+    "check": "payment",
+    "title": "Payment time",
+    "status": "gap",
+    "yours": {
+      "document_id": "meridian",
+      "company": "Meridian Retail",
+      "value": "60 days",
+      "term": "payment_days",
+      "quote": "The Customer shall pay each undisputed invoice within 60 days of receiving it.",
+      "page": 1
+    },
+    "theirs": {
+      "document_id": "nimbus",
+      "company": "Nimbus Hosting",
+      "value": "30 days",
+      "term": "payment_days",
+      "quote": "The Client shall\npay each invoice within 30 days of the invoice date.",
+      "page": 1
+    },
+    "impact": "Meridian Retail can pay you 30 days after you have to pay Nimbus Hosting.",
+    "amount": "₹2,00,000",
+    "amount_label": "of your cash tied up",
+    "fix": "Ask Meridian Retail to pay within 30 days, or ask for part of the fee in advance."
+  },
+  {
+    "check": "exit",
+    "title": "Notice to leave",
+    "status": "gap",
+    "yours": {
+      "document_id": "meridian",
+      "company": "Meridian Retail",
+      "value": "30 days",
+      "term": "exit_notice_days",
+      "quote": "8.1 The Customer may terminate this Agreement for convenience by giving 30 days’ written notice.",
+      "page": 1
+    },
+    "theirs": {
+      "document_id": "nimbus",
+      "company": "Nimbus Hosting",
+      "value": "90 days",
+      "term": "exit_notice_days",
+      "quote": "8.1 The Client may terminate this Agreement for convenience by giving 90 days’ written notice.",
+      "page": 1
+    },
+    "impact": "Meridian Retail can leave with 30 days’ notice, but you need 90 days to leave Nimbus Hosting. You could keep paying for 60 days without this customer.",
+    "amount": "₹4,00,000",
+    "amount_label": "in vendor fees after they leave",
+    "fix": "Ask Meridian Retail for 90 days’ notice, or add an early exit fee."
+  },
+  {
+    "check": "liability",
+    "title": "Liability limit",
+    "status": "gap",
+    "yours": {
+      "document_id": "meridian",
+      "company": "Meridian Retail",
+      "value": "₹50,00,000",
+      "term": "liability_cap",
+      "quote": "7.1 Each party’s total liability under this Agreement in any contract year shall not exceed ₹50,00,000.",
+      "page": 1
+    },
+    "theirs": {
+      "document_id": "nimbus",
+      "company": "Nimbus Hosting",
+      "value": "₹5,00,000",
+      "term": "liability_cap",
+      "quote": "7.1 The Supplier’s total liability under this Agreement in any contract year shall not exceed\n₹5,00,000.",
+      "page": 1
+    },
+    "impact": "If Nimbus Hosting causes the loss, you could owe Meridian Retail up to ₹50,00,000 but recover only ₹5,00,000.",
+    "amount": "₹45,00,000",
+    "amount_label": "most you could have to cover",
+    "fix": "Lower your limit towards ₹5,00,000, or check that your insurance covers the difference."
+  }
+]

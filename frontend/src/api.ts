@@ -213,6 +213,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
     response = await fetch(base + path, init);
+    // The free server sleeps. While it wakes, its host answers with these codes instead.
+    for (let wait = 0; !init?.method && [502, 503, 504].includes(response.status) && wait < 20; wait++) {
+      await new Promise((done) => setTimeout(done, 3000));
+      response = await fetch(base + path, init);
+    }
   } catch {
     throw new Error("The server could not be reached. Check your connection and try again.");
   }

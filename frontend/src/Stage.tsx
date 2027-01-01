@@ -24,6 +24,8 @@ interface Props {
   onPick?: (id: string) => void;
   /** Cards can be dragged and picked. Off for the example on the home page. */
   live?: boolean;
+  /** Cards can be pulled with a mouse, for fun. Touch is left alone so the page still scrolls. */
+  pull?: boolean;
 }
 
 interface Point { x: number; y: number; px: number; py: number }
@@ -36,7 +38,7 @@ const MID = COUNT / 2;
 const COLOURS = { holds: "#45d6a8", strained: "#ffb25e", suggested: "#ffb25e", plain: "#7f95a6" };
 const BROKEN = "#ff6168";
 
-export function Stage({ nodes, links, onPick, live = true }: Props) {
+export function Stage({ nodes, links, onPick, live = true, pull = false }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const latest = useRef(links);
@@ -89,6 +91,7 @@ export function Stage({ nodes, links, onPick, live = true }: Props) {
     const ropes = new Map<string, Rope>();
     const sparks: Spark[] = [];
     let frame = 0;
+    let seen = true;
     let time = 0;
     let previous = 0;
 
@@ -281,14 +284,26 @@ export function Stage({ nodes, links, onPick, live = true }: Props) {
     };
     if (calm) redraw.current();
     else frame = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(frame);
+    // A stage that is scrolled out of view rests.
+    const watch = new IntersectionObserver(([entry]) => {
+      if (calm || entry!.isIntersecting === seen) return;
+      seen = entry!.isIntersecting;
+      previous = 0;
+      if (seen) frame = requestAnimationFrame(loop);
+      else cancelAnimationFrame(frame);
+    });
+    watch.observe(stage);
+    return () => {
+      watch.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => redraw.current(), [links]);
 
   function grab(event: React.PointerEvent<HTMLElement>, id: string) {
     const card = cards.current.get(id);
-    if (!live || !card || event.button) return;
+    if (!card || event.button || (!live && event.pointerType !== "mouse")) return;
     const element = event.currentTarget;
     const start = { x: event.clientX - card.dx, y: event.clientY - card.dy };
     const began = { x: event.clientX, y: event.clientY };
@@ -317,7 +332,7 @@ export function Stage({ nodes, links, onPick, live = true }: Props) {
   }
 
   return (
-    <div className={live ? "stage live" : "stage"} ref={box} aria-hidden={live ? undefined : true}>
+    <div className={live ? "stage live" : pull ? "stage pull" : "stage"} ref={box} aria-hidden={live ? undefined : true}>
       <canvas ref={canvas} aria-hidden="true" />
       {nodes.map((node) => {
         const shared = {
@@ -328,7 +343,7 @@ export function Stage({ nodes, links, onPick, live = true }: Props) {
         return live ? (
           <button key={node.id} {...shared} aria-label={node.label} onPointerDown={(event) => grab(event, node.id)} onClick={() => onPick?.(node.id)} />
         ) : (
-          <div key={node.id} {...shared} />
+          <div key={node.id} {...shared} onPointerDown={pull ? (event) => grab(event, node.id) : undefined} />
         );
       })}
     </div>

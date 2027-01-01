@@ -70,7 +70,8 @@ function build(findings: Finding[], title: string) {
   return { items, links: [...links.values()], rows: row };
 }
 
-export function Evidence({ check, title }: { check: SignCheck; title: string }) {
+/** The front page shows a saved example, which has no contract to open. */
+export function Evidence({ check, title, example }: { check: SignCheck; title: string; example?: boolean }) {
   const { items, links, rows } = useMemo(() => build(check.findings, title), [check.findings, title]);
   const [picked, setPicked] = useState<string>();
   const [hovered, setHovered] = useState<string>();
@@ -155,13 +156,13 @@ export function Evidence({ check, title }: { check: SignCheck; title: string }) 
         </div>
       </div>
       <div className="trail" aria-live="polite">
-        {chosen ? <Detail item={chosen} summary={check.summary} /> : <p className="muted">Pick any step to light up its route, from the words in a contract to the verdict.</p>}
+        {chosen ? <Detail item={chosen} summary={check.summary} example={example} /> : <p className="muted">Pick any step to light up its route, from the words in a contract to the verdict.</p>}
       </div>
     </div>
   );
 }
 
-function Detail({ item, summary }: { item: Item; summary: string | null }) {
+function Detail({ item, summary, example }: { item: Item; summary: string | null; example?: boolean }) {
   const { side, finding } = item;
   if (finding) {
     return (
@@ -186,7 +187,7 @@ function Detail({ item, summary }: { item: Item; summary: string | null }) {
         </div>
         <div>
           {item.column > 0 && side.quote && <p className="quoted"><mark>{side.quote}</mark></p>}
-          <a href={`#/contracts/${side.document_id}${item.column && side.quote ? `/${side.term}` : ""}`}>Open the contract{item.column > 0 && side.page ? ` at page ${side.page}` : ""}</a>
+          {!example && <a href={`#/contracts/${side.document_id}${item.column && side.quote ? `/${side.term}` : ""}`}>Open the contract{item.column > 0 && side.page ? ` at page ${side.page}` : ""}</a>}
         </div>
       </>
     );

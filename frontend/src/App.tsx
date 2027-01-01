@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api } from "./api";
 import { Audit } from "./Audit";
 import { Contracts } from "./Contracts";
+import { Front } from "./Front";
 import { Network } from "./Network";
 import { Light } from "./Light";
 import { Review } from "./Review";
@@ -11,8 +12,9 @@ import { Timeline } from "./Timeline";
 const SCREENS = { contracts: "Contracts", map: "Contract map", sign: "Can I sign?", timeline: "Timeline", review: "To check", audit: "Audit log" } as const;
 type Screen = keyof typeof SCREENS;
 
-/** Addresses look like #/timeline or #/contracts/<contract id>/<term key>. */
+/** The plain address is the front page. Others look like #/timeline or #/contracts/<contract id>/<term key>. */
 function route() {
+  if (location.hash.length < 3) return { screen: "front" as const };
   const [name = "", contract, term] = location.hash.slice(2).split("/");
   return { screen: name in SCREENS ? (name as Screen) : "contracts", contract, term };
 }
@@ -20,7 +22,11 @@ function route() {
 export function App() {
   const [{ screen, contract, term }, setRoute] = useState(route);
   useEffect(() => {
-    const update = () => setRoute(route());
+    const update = () => setRoute((old) => {
+      const next = route();
+      if ((next.screen === "front") !== (old.screen === "front")) scrollTo(0, 0);
+      return next;
+    });
     addEventListener("hashchange", update);
     return () => removeEventListener("hashchange", update);
   }, []);
@@ -37,11 +43,13 @@ export function App() {
     return () => removeEventListener("clausechain:changed", load);
   }, []);
 
+  if (screen === "front") return <><Light /><Front /></>;
+
   return (
     <div className="app">
       <Light />
       <header className="rail">
-        <a className="brand" href="#/contracts">
+        <a className="brand" href="#/">
           <img src="/favicon.svg" alt="" width="30" height="30" />
           ClauseChain
         </a>

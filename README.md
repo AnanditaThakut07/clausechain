@@ -14,6 +14,8 @@ Agentic AI Hackathon 2027, Problem Statement 4.
   liability with the vendors behind the service, and shows each gap in rupees with a fix
 - Let the agent write safer wording for every gap, approve or edit each clause, and get one ready email
   for each company to ask
+- Open on a front page where scrolling runs one vendor outage and shows what it costs, with no server
+  needed to display it
 - Add vendor and customer contracts as PDF or Word files, or load five fictional samples
 - See every contract on a living map, play a vendor outage, and watch which customer promises snap,
   when, and what you would owe and could claim back

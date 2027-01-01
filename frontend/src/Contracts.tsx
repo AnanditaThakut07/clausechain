@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api, type Contract, type Role } from "./api";
 import { Viewer } from "./Viewer";
-import { Hero } from "./Hero";
 
 const GROUPS: { role: Role; title: string; empty: string }[] = [
   { role: "vendor", title: "Vendors promise you", empty: "No vendor contracts yet." },
@@ -17,13 +16,21 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
+    let left = false;
     api.list().then(
       (items) => {
+        if (left) return;
         setContracts(items);
         setSelected(items.find((item) => item.id === openId)?.id ?? items[0]?.id);
+        // The front page links here to start with the samples.
+        if (openId === "samples") {
+          history.replaceState(null, "", "#/contracts");
+          if (!items.length) void loadSamples();
+        }
       },
       (reason: Error) => setError(reason.message),
     );
+    return () => { left = true; };
   }, []);
 
   async function loadSamples() {
@@ -86,12 +93,19 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
         </>}
 
       {contracts?.length === 0 && (
-        <Hero>
+        <div className="start">
+          <h1>Add both sides of a promise</h1>
+          <p>
+            Start with one vendor contract and the customer contract that depends on it. ClauseChain reads both
+            and shows where you promise more than you were promised.
+          </p>
+          <div className="actions">
           <button className="primary" onClick={loadSamples} disabled={busy}>
             {busy ? "Loading samples…" : "Try 5 sample contracts"}
           </button>
           <button onClick={() => dialog.current?.showModal()}>Add contract</button>
-        </Hero>
+          </div>
+        </div>
       )}
 
       {!!contracts?.length && (
