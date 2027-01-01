@@ -1,0 +1,93 @@
+{
+ "title": "ImperialGardenResortInc_20161028_DRS (on F-1)_EX-10.13_9963189_EX-10.13_Outsourcing Agreement",
+ "reader": "gemini",
+ "seconds": 4.5,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "The HUANG JIA Country CLUB and Recreation Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "The Covenanter: The HUANG JIA Country CLUB and Recreation Inc. (hereinafter referred to as Party A) and the Covenanter: Chang Chen- Bin Architects Office (hereinafter referred to as Party B) hereby agree to establish the following terms and conditions with regard to the development of Miaoli Royal Resort Hotel:",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Chang Chen-Bin Architects Office",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "The Covenanter: The HUANG JIA Country CLUB and Recreation Inc. (hereinafter referred to as Party A) and the Covenanter: Chang Chen- Bin Architects Office (hereinafter referred to as Party B) hereby agree to establish the following terms and conditions with regard to the development of Miaoli Royal Resort Hotel:",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2015-10-29",
+    "currency": null,
+    "quote": "Exhibit 10.13   Outsourcing Contract on Development of Miaoli Royal Resort Hotel   Planning Unit: Chang Chen-Bin Architects Office October 29, 2015",
+    "page": 1
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Bear the corresponding extra service fee should Party A require a comprehensive modification on the development plan of the project outsourced and any subsequent extra cost occur in Party B.",
+    "quote": "Should Party A require a comprehensive modification on the development plan of the project outsourced and any subsequent extra cost occur in Party B; Party A shall bear the corresponding extra service fee.",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Remit relevant cashes into the account designated by Party B by stages as per the following conditions.",
+    "quote": "With regard to the payment method regarding the project herein, Party A shall remit relevant cashes into the account designated by Party B by stages as per the following conditions:",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide data of rights relevant to the land and data required by Party B during the term mentioned above.",
+    "quote": "Party A shall provide the following data during the term mentioned above: I. Data of rights relevant to the land. II. Data required by Party B and can be provided by Party A.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Make the most economical and effective arrangement for Party A with respect to the project based on the principle of alignment with the plan progress of Party A.",
+    "quote": "Party B shall make the most economical and effective arrangement for Party A with respect to the project based on the principle of alignment with the plan progress of Party A.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Follow all instructions of Party A and ensure all plans and designs of the project to meet relevant construction laws and regulations.",
+    "quote": "Party B shall follow all instructions of Party A and ensure all plans and designs of the project to meet relevant construction laws and regulations.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Take on a professional attitude for various services mentioned in Article III of the Contract, maintain benefits and interests of Party A all the time and adopt the most economical option under the precondition of safety and reliability.",
+    "quote": "Party B shall take on a professional attitude for various services mentioned in Article III of the Contract, maintain benefits and interests of Party A all the time and adopt the most economical option under the precondition of safety and reliability.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Report the latest progress and completed content to Party A.",
+    "quote": "Party B is obligatory to report the latest progress and completed content to Party A.",
+    "page": 5
+   }
+  ],
+  "gist": {
+   "text": "Chang Chen-Bin Architects Office provides hotel development planning and design services to The HUANG JIA Country CLUB for NTD 12 million plus fees.",
+   "quotes": [
+    {
+     "quote": "The Covenanter: The HUANG JIA Country CLUB and Recreation Inc. (hereinafter referred to as Party A) and the Covenanter: Chang Chen- Bin Architects Office (hereinafter referred to as Party B) hereby agree to establish the following terms and conditions with regard to the development of Miaoli Royal Resort Hotel:",
+     "page": 1
+    },
+    {
+     "quote": "The fees for services mentioned in Part I to Part VI are NTD 12 million ((SAY TWELVE MILLION ONLY) in total and the fees for planning and design of the buildings and construction monitoring shall be calculated based on the ratio of 3.50% of the legal construction cost hereof.",
+     "page": 3
+    }
+   ]
+  }
+ }
+}

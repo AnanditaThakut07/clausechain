@@ -1,0 +1,126 @@
+{
+ "title": "ArcaUsTreasuryFund_20200207_N-2_EX-99.K5_11971930_EX-99.K5_Development Agreement",
+ "reader": "gemini",
+ "seconds": 6.9,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "ARCA U.S. TREASURY FUND",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Exhibit 99(k)(5) FORM OF BLOCKCHAIN ADMINISTRATION AND DEVELOPMENT AGREEMENT BETWEEN ARCA U.S. TREASURY FUND AND ARCA CAPITAL MANAGEMENT, LLC This Agreement (\"Agreement\") is made as of [___], 2020 by and between ARCA U.S. TREASURY FUND, a Delaware statutory trust (the \"Fund\"), and ARCA CAPITAL MANAGEMENT, LLC, a Delaware limited liability company (the \"Blockchain Administrator\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "ARCA CAPITAL MANAGEMENT, LLC",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Exhibit 99(k)(5) FORM OF BLOCKCHAIN ADMINISTRATION AND DEVELOPMENT AGREEMENT BETWEEN ARCA U.S. TREASURY FUND AND ARCA CAPITAL MANAGEMENT, LLC This Agreement (\"Agreement\") is made as of [___], 2020 by and between ARCA U.S. TREASURY FUND, a Delaware statutory trust (the \"Fund\"), and ARCA CAPITAL MANAGEMENT, LLC, a Delaware limited liability company (the \"Blockchain Administrator\").",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 24.0,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement shall continue in effect for two years from the date hereof, and thereafter shall continue automatically for successive annual periods, provided that such continuance is specifically approved at least annually by (A) the vote of the Board, or by the vote of a majority of the outstanding voting securities of the Fund and (B) the vote of a majority of the Fund's directors who are not parties to this Agreement or \"interested persons\" (as such term is defined in Section 2(a)(19) of the Investment Fund Act) of any such party, in accordance with the requirements of the Investment Fund Act.",
+    "page": 6
+   },
+   {
+    "key": "renewal_date",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement shall continue in effect for two years from the date hereof, and thereafter shall continue automatically for successive annual periods, provided that such continuance is specifically approved at least annually by (A) the vote of the Board, or by the vote of a majority of the outstanding voting securities of the Fund and (B) the vote of a majority of the Fund's directors who are not parties to this Agreement or \"interested persons\" (as such term is defined in Section 2(a)(19) of the Investment Fund Act) of any such party, in accordance with the requirements of the Investment Fund Act.",
+    "page": 6
+   },
+   {
+    "key": "renewal_months",
+    "text": null,
+    "number": 12.0,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement shall continue in effect for two years from the date hereof, and thereafter shall continue automatically for successive annual periods, provided that such continuance is specifically approved at least annually by (A) the vote of the Board, or by the vote of a majority of the outstanding voting securities of the Fund and (B) the vote of a majority of the Fund's directors who are not parties to this Agreement or \"interested persons\" (as such term is defined in Section 2(a)(19) of the Investment Fund Act) of any such party, in accordance with the requirements of the Investment Fund Act.",
+    "page": 6
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement may be terminated at any time, without the payment of any penalty, upon 60 days' written notice, by the vote of a majority of the outstanding voting securities of the Fund or by the vote of the Fund's Trustees or by the Blockchain Administrator.",
+    "page": 5
+   }
+  ],
+  "obligations": [
+   {
+    "side": "supplier",
+    "summary": "Perform development and administrative services for the issuance of shares as ERC-1404 compatible digital securities.",
+    "quote": "The Blockchain Administrator shall perform (or oversee, or arrange for, the performance of) development and administrative services necessary for the issuance of the Fund's shares as ERC-1404 compatible digital securities (\"Shares\") and the on-going maintenance and administration of the smart contracts underlying such Shares.",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "Conduct relations with custodians, depositories, transfer agents, and other agents.",
+    "quote": "The Blockchain Administrator shall also, on behalf of the Fund, conduct relations with custodians, depositories, transfer agents, dividend disbursing agents, other stockholder servicing agents, accountants, attorneys, underwriters, brokers and dealers, corporate fiduciaries, insurers, banks and such other persons as the Blockchain Administrator shall deem to be necessary or desirable in connection with the issuance and transfer of the Fund's ERC-1404 compatible digital security,.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Make reports to the Board of its performance of obligations and furnish advice and recommendations.",
+    "quote": "The Blockchain Administrator shall make reports to the Board of its performance of obligations hereunder and furnish advice and recommendations with respect to such other aspects of the business and affairs of the Fund as it shall determine to be desirable; provided that nothing herein shall be construed to require the Blockchain Administrator to, and the Blockchain Administrator shall not, in its capacity as Blockchain Administrator pursuant to this Agreement, provide any advice or recommendation relating to the securities and other assets that the Fund should purchase, retain or sell or any other investment advisory services to the Fund.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Maintain and keep all books, accounts, and other records of the Fund in accordance with the Investment Company Act.",
+    "quote": "The Blockchain Administrator agrees to maintain and keep all books, accounts and other records of the Fund that relate to activities performed by the Blockchain Administrator hereunder and will maintain and keep such books, accounts and records in accordance with the Investment Company Act.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Treat confidentially the terms and conditions of the agreement and all provided information.",
+    "quote": "The parties hereto agree that each shall treat confidentially the terms and conditions of the agreement and all information provided by each party to the other regarding its business and operations.",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay the blockchain administrator a fee calculated at the annual rate of 0.20% of the value of average annual net assets.",
+    "quote": "In full consideration of the provision of the services of the Blockchain Administrator set forth herein, the Fund shall pay the Blockchain Administrator a fees calculated at the annual rate of 0.20% of the value of the Fund's average annual net assets.",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Bear all fees, costs, and expenses incurred in connection with operation, administration, and transactions not assumed by the blockchain administrator.",
+    "quote": "The Fund shall bear all fees, costs and expenses incurred in connection with its operation, administration and transactions that are not specifically assumed by the Blockchain Administrator (or the Adviser, if not the Blockchain Administrator, pursuant to the Advisory Agreement), including but not limited to: (i) compensation of the Fund's Trustees who are not affiliated with the Fund's Adviser or the Fund's principal underwriter/distributor or any of their respective affiliates; (ii) taxes and governmental fees; (iii) interest charges; (iv) fees and expenses of the Fund's independent accountants and legal counsel; (v) trade association membership dues; (vi) fees and expenses of any custodian (including maintenance of books and accounts and calculation of the net asset value of shares of the Fund), transfer agent, registrar and dividend disbursing agent of the Fund; (vii) expenses of issuing, redeeming, registering and qualifying for sale shares of beneficial interest in the Fund; (viii) expenses of preparing prospectuses and reports to shareholders, notices, proxy statements and reports to regulatory agencies; (ix) the cost of office supplies, including stationery; travel expenses of all officers, Trustees and employees; (x) insurance premiums; (xi) brokerage and other expenses of executing portfolio transactions; (xii) expenses of shareholders' meetings; (xiii) organizational expenses; and (xiv) extraordinary expenses.",
+    "page": 4
+   },
+   {
+    "side": "both",
+    "summary": "Treat confidentially the terms and conditions of this Agreement and all information provided.",
+    "quote": "The parties hereto agree that each shall treat confidentially the terms and conditions of this Agreement and all information provided by each party to the other regarding its business and operations.",
+    "page": 3
+   }
+  ],
+  "gist": {
+   "text": "Arca Capital Management provides blockchain administration to Arca U.S. Treasury Fund for 0.20% annual net assets, renewing annually after two years.",
+   "quotes": [
+    {
+     "quote": "In full consideration of the provision of the services of the Blockchain Administrator set forth herein, the Fund shall pay the Blockchain Administrator a fees calculated at the annual rate of 0.20% of the value of the Fund's average annual net assets.",
+     "page": 3
+    },
+    {
+     "quote": "This Agreement shall continue in effect for two years from the date hereof, and thereafter shall continue automatically for successive annual periods, provided that such continuance is specifically approved at least annually by (A) the vote of the Board, or by the vote of a majority of the outstanding voting securities of the Fund and (B) the vote of a majority of the Fund's directors who are not parties to this Agreement or \"interested persons\" (as such term is defined in Section 2(a)(19) of the Investment Fund Act) of any such party, in accordance with the requirements of the Investment Fund Act.",
+     "page": 6
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "title": "SoupmanInc_20150814_8-K_EX-10.1_9230148_EX-10.1_Franchise Agreement2",
+ "reader": "gemini",
+ "seconds": 2.4,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Kiosk Concepts, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "As an inducement to Kiosk Concepts, Inc. (\"Franchisor\") to enter into a Master Franchise Agreement with __N/A____________________ (\"Master Franchisee\") dated __________________, 20____ (the \" Master Franchise Agreement\"), ___________________________________ (\"Guarantors\"), jointly and severally agree as follows:",
+    "page": 1
+   }
+  ],
+  "obligations": [
+   {
+    "side": "supplier",
+    "summary": "Guarantors shall pay or cause to be paid to Franchisor all monies payable by Master Franchisee under the Master Franchise Agreement on the days and times and in the manner therein appointed for payment thereof.",
+    "quote": "A. Guarantors shall pay or cause to be paid to Franchisor all monies payable by Master Franchisee under the Master Franchise Agreement on the days and times and in the manner therein appointed for payment thereof.",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "Guarantors shall unconditionally guarantee full performance and discharge by Master Franchisee of all the obligations of Master Franchisee under the Master Franchise Agreement at the times and in the manner therein provided.",
+    "quote": "B. Guarantors shall unconditionally guarantee full performance and discharge by Master Franchisee of all the obligations of Master Franchisee under the Master Franchise Agreement at the times and in the manner therein provided.",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "Guarantors shall indemnify and save harmless Franchisor and its affiliates against and from all losses, damages, costs, and expenses which Franchisor and its affiliates may sustain, incur, or become liable for by reason of: (1) the failure for any reason whatsoever of Master Franchisee to pay the monies payable pursuant to the Master Franchise Agreement or to do and perform any other act, matter or thing pursuant to the provisions of the Master Franchise Agreement; or (2) any act, action, or proceeding of or by Franchisor for or in connection with the recovery of monies or the obtaining of performance by Master Franchisee of any other act, matter or thing pursuant to the provisions of the Master Franchise Agreement.",
+    "quote": "C. Guarantors shall indemnify and save harmless Franchisor and its affiliates against and from all losses, damages, costs, and expenses which Franchisor and its affiliates may sustain, incur, or become liable for by reason of: (1) the failure for any reason whatsoever of Master Franchisee to pay the monies payable pursuant to the Master Franchise Agreement or to do and perform any other act, matter or thing pursuant to the provisions of the Master Franchise Agreement; or (2) any act, action, or proceeding of or by Franchisor for or in connection with the recovery of monies or the obtaining of performance by Master Franchisee of any other act, matter or thing pursuant to the provisions of the Master Franchise Agreement.",
+    "page": 1
+   }
+  ],
+  "gist": {
+   "text": "This guarantee agreement secures obligations under a master franchise agreement with Kiosk Concepts, Inc.",
+   "quotes": [
+    {
+     "quote": "As an inducement to Kiosk Concepts, Inc. (\"Franchisor\") to enter into a Master Franchise Agreement with __N/A____________________ (\"Master Franchisee\") dated __________________, 20____ (the \" Master Franchise Agreement\"), ___________________________________ (\"Guarantors\"), jointly and severally agree as follows:",
+     "page": 1
+    },
+    {
+     "quote": "A. Guarantors shall pay or cause to be paid to Franchisor all monies payable by Master Franchisee under the Master Franchise Agreement on the days and times and in the manner therein appointed for payment thereof.",
+     "page": 1
+    }
+   ]
+  }
+ }
+}

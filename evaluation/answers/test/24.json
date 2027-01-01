@@ -1,0 +1,153 @@
+{
+ "title": "BLACKSTONEGSOLONG-SHORTCREDITINCOMEFUND_05_11_2020-EX-99.(K)(1)-SERVICE AGREEMENT",
+ "reader": "gemini",
+ "seconds": 6.0,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Blackstone / GSO Long-Short Credit Income Fund",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS SERVICE AGREEMENT FOR TRANSFER AGENT SERVICES (this \"Agreement\") between Blackstone / GSO Long-Short Credit Income Fund, a Delaware statutory trust (\"Client\") and Mellon Investor Services LLC (operating with the service name BNY Mellon Shareowner Services), a New Jersey limited liability company (\"Agent\"), is dated as of January 26, 2011.",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Mellon Investor Services LLC",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS SERVICE AGREEMENT FOR TRANSFER AGENT SERVICES (this \"Agreement\") between Blackstone / GSO Long-Short Credit Income Fund, a Delaware statutory trust (\"Client\") and Mellon Investor Services LLC (operating with the service name BNY Mellon Shareowner Services), a New Jersey limited liability company (\"Agent\"), is dated as of January 26, 2011.",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2011-01-26",
+    "currency": null,
+    "quote": "THIS SERVICE AGREEMENT FOR TRANSFER AGENT SERVICES (this \"Agreement\") between Blackstone / GSO Long-Short Credit Income Fund, a Delaware statutory trust (\"Client\") and Mellon Investor Services LLC (operating with the service name BNY Mellon Shareowner Services), a New Jersey limited liability company (\"Agent\"), is dated as of January 26, 2011.",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 36.0,
+    "date": null,
+    "currency": null,
+    "quote": "Agent's appointment hereunder shall commence on the next business day after the later of (i) the date hereof, or (ii) the date Agent has confirmed that Client's records have been converted to Agent's system (the \"Effective Date\"), and shall continue for three years thereafter (the \"Initial Term\").",
+    "page": 1
+   },
+   {
+    "key": "renewal_months",
+    "text": null,
+    "number": 36.0,
+    "date": null,
+    "currency": null,
+    "quote": "Unless either party gives written notice of termination of this Agreement at least 60 days prior to the end of the Initial Term, or any successive three-year term, this Agreement shall automatically renew for successive additional three-year terms; provided, however, that this Agreement shall automatically terminate upon the dissolution of the client.",
+    "page": 1
+   },
+   {
+    "key": "renewal_notice_days",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "Unless either party gives written notice of termination of this Agreement at least 60 days prior to the end of the Initial Term, or any successive three-year term, this Agreement shall automatically renew for successive additional three-year terms; provided, however, that this Agreement shall automatically terminate upon the dissolution of the client.",
+    "page": 1
+   },
+   {
+    "key": "monthly_fee",
+    "text": null,
+    "number": 18000.0,
+    "date": null,
+    "currency": "USD",
+    "quote": "Stock Transfer Administration (Annual Fee, payable monthly) $ 18,000.00",
+    "page": 12
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "All amounts owed to Agent hereunder are due within thirty (30) days of the invoice date.",
+    "page": 8
+   },
+   {
+    "key": "liability_cap",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Any liability of Agent will be limited in the aggregate to an amount equal to twenty four (24) times the monthly administrative fee to be paid by Client as set forth in Exhibit B hereto.",
+    "page": 4
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Provide to Agent the documentation and notifications listed in Exhibit C hereto according to the requirements set forth therein.",
+    "quote": "Client agrees to provide to Agent the documentation and notifications listed in Exhibit C hereto according to the requirements set forth therein.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide Agent with written instructions as to the disposition of records, as well as any additional documentation reasonably requested by Agent prior to termination of this Agreement.",
+    "quote": "Prior to termination of this Agreement, Client shall provide Agent with written instructions as to the disposition of records, as well as any additional documentation reasonably requested by Agent.",
+    "page": 6
+   },
+   {
+    "side": "buyer",
+    "summary": "Compensate Agent for its services hereunder in accordance with the fee schedules listed in Exhibit B hereto.",
+    "quote": "Commencing on the Effective Date, Client shall compensate Agent for its services hereunder in accordance with the fee schedules listed in Exhibit B hereto.",
+    "page": 8
+   },
+   {
+    "side": "buyer",
+    "summary": "Reimburse Agent for any attorney's fees and any other costs associated with collecting delinquent payments.",
+    "quote": "Client agrees to reimburse Agent for any attorney's fees and any other costs associated with collecting delinquent payments.",
+    "page": 8
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide immediately available funds sufficient to cover all postage due on such mailing at least one business day prior to mail date.",
+    "quote": "Client shall, at least one business day prior to mail date, provide immediately available funds sufficient to cover all postage due on such mailing.",
+    "page": 8
+   },
+   {
+    "side": "both",
+    "summary": "Hold and treat Confidential Information in confidence.",
+    "quote": "Each party agrees that the Confidential Information shall be held and treated by it, its directors, officers, employees, affiliates, agents, investment advisors, accountants and subcontractors (collectively, \"Representatives\") in confidence and, except as hereinafter provided, shall not be disclosed in any manner whatsoever except as otherwise required by law, regulation, subpoena or governmental authority.",
+    "page": 6
+   },
+   {
+    "side": "both",
+    "summary": "Use Confidential Information only for the purposes for which provided.",
+    "quote": "Confidential Information shall be used by each party and its Representatives only for the purposes for which provided and shall be disclosed by such party only to those Representatives who have a need to know in order to accomplish the business purpose in connection with which the Confidential Information has been provided.",
+    "page": 7
+   },
+   {
+    "side": "both",
+    "summary": "Not issue a news release, public announcement, advertisement, or other form of publicity concerning the existence of this Agreement or the Services to be provided hereunder without obtaining the prior written approval of the other party.",
+    "quote": "Neither party will issue a news release, public announcement, advertisement, or other form of publicity concerning the existence of this Agreement or the Services to be provided hereunder without obtaining the prior written approval of the other party, which may be withheld in the other party's sole discretion; provided that Agent may use Client's name in its customer lists with the prior written approval of Client.",
+    "page": 7
+   }
+  ],
+  "gist": {
+   "text": "BNY Mellon provides transfer agent services to Blackstone for $18,000 annually plus fees, renewing every three years unless notice is given.",
+   "quotes": [
+    {
+     "quote": "Agent's appointment hereunder shall commence on the next business day after the later of (i) the date hereof, or (ii) the date Agent has confirmed that Client's records have been converted to Agent's system (the \"Effective Date\"), and shall continue for three years thereafter (the \"Initial Term\").",
+     "page": 1
+    },
+    {
+     "quote": "Stock Transfer Administration (Annual Fee, payable monthly) $ 18,000.00",
+     "page": 12
+    }
+   ]
+  }
+ }
+}

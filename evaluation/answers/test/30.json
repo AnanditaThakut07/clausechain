@@ -1,0 +1,195 @@
+{
+ "title": "GSVINC_05_15_1998-EX-10-SPONSORSHIP AGREEMENT",
+ "reader": "gemini",
+ "seconds": 7.1,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Excite, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This agreement (\"Agreement\") is entered into as of the 31st day of March, 1998 (\"Effective Date\"), by and between Excite, Inc., a California corporation, located at 555 Broadway, Redwood City, California 94063 (\"Excite\"), and CyberShop, a Delaware corporation, located at 130 Madison Avenue, New York, New York 10016 (\"Client\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "CyberShop",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This agreement (\"Agreement\") is entered into as of the 31st day of March, 1998 (\"Effective Date\"), by and between Excite, Inc., a California corporation, located at 555 Broadway, Redwood City, California 94063 (\"Excite\"), and CyberShop, a Delaware corporation, located at 130 Madison Avenue, New York, New York 10016 (\"Client\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "1998-03-31",
+    "currency": null,
+    "quote": "This agreement (\"Agreement\") is entered into as of the 31st day of March, 1998 (\"Effective Date\"), by and between Excite, Inc., a California corporation, located at 555 Broadway, Redwood City, California 94063 (\"Excite\"), and CyberShop, a Delaware corporation, located at 130 Madison Avenue, New York, New York 10016 (\"Client\").",
+    "page": 1
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "Client will pay Excite its variable revenue share payments within thirty (30) days after the close of each month.",
+    "page": 11
+   },
+   {
+    "key": "liability_cap",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THE LIABILITY OF EITHER PARTY FOR DAMAGES OR ALLEGED DAMAGES HEREUNDER, WHETHER IN CONTRACT, TORT OR ANY OTHER LEGAL THEORY, IS LIMITED TO, AND WILL NOT EXCEED, THE AMOUNTS TO BE PAID BY CLIENT TO EXCITE HEREUNDER.",
+    "page": 17
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Pay Excite sponsorship and advertising fees for the first year of the term of the Agreement.",
+    "quote": "In exchange for XXXXXXXXXXXXXXXXXXXXXXXX the Client will pay Excite sponsorship and advertising fees of XXXXXXXXXXX for the first year of the term of the Agreement.",
+    "page": 7
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay Excite sponsorship and advertising fees for the second year of the term of the Agreement.",
+    "quote": "In exchange for XXXXXXXXXXXXX the Client will pay Excite sponsorship and advertising fees of XXXXXXXXXXXXXXXXX for the second year of the term of the Agreement.",
+    "page": 8
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay Excite its variable revenue share payments within thirty (30) days after the close of each month.",
+    "quote": "Client will pay Excite its variable revenue share payments within thirty (30) days after the close of each month.",
+    "page": 11
+   },
+   {
+    "side": "buyer",
+    "summary": "Maintain accurate records with respect to the calculation of all variable revenue share payments due under this Agreement.",
+    "quote": "Client will maintain accurate records with respect to the calculation of all variable revenue share payments due under this Agreement.",
+    "page": 11
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide to Excite all User Data collected by Client within thirty (30) days following the end of each calendar month during the term of this Agreement in a mutually-determined electronic format.",
+    "quote": "Client will provide to Excite all User Data collected by Client within thirty (30) days following the end of each calendar month during the term of this Agreement in a mutually-determined electronic format.",
+    "page": 13
+   },
+   {
+    "side": "buyer",
+    "summary": "Not use User Data to directly or indirectly solicit any Excite users either individually or in the aggregate during the term of this Agreement and for a period of twelve (12) months following the expiration or termination of this Agreement.",
+    "quote": "Client will not use User Data to directly or indirectly solicit any Excite users either individually or in the aggregate during the term of this Agreement and for a period of twelve (12) months following the expiration or termination of this Agreement.",
+    "page": 15
+   },
+   {
+    "side": "supplier",
+    "summary": "Deliver impressions of the Client promotional placements described in Section 1 during the first year of the term of this Agreement.",
+    "quote": "Excite will deliver XXXXXXXXX impressions of the Client promotional placements described in this Section 1 during the first year of the term of this Agreement.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Deliver impressions of the Client promotional placements described in Section 2 during the first year of the term of this Agreement.",
+    "quote": "Excite will deliver XXXXXXXXXXXXXXXX impressions of the Client promotional placements described in this Section 2 during the first year of the term of this Agreement.",
+    "page": 6
+   },
+   {
+    "side": "supplier",
+    "summary": "Deliver impressions of the Client promotional placements described in Section 3 during the first year of the term of this Agreement.",
+    "quote": "Excite will deliver XXXXXXXXXXXX impressions of the Client promotional placements described in this Section 3 during the first year of the term of this Agreement.",
+    "page": 7
+   },
+   {
+    "side": "supplier",
+    "summary": "Deliver impressions of the Client promotional placements described in Section 4 during the first year of the term of this Agreement.",
+    "quote": "Excite will deliver XXXXXXXXXXXX impressions of the Client promotional placements described in this Section 4 during the first year of the term of this Agreement.",
+    "page": 7
+   },
+   {
+    "side": "supplier",
+    "summary": "Display Client's banner advertising on Excite Search results pages in response to mutually determined keywords, subject to availability.",
+    "quote": "Excite will display Client's banner advertising on Excite Search results pages in response to mutually determined keywords, subject to availability.",
+    "page": 7
+   },
+   {
+    "side": "supplier",
+    "summary": "Display Client's banner advertising in rotation on mutually determined Excite Channels, subject to availability.",
+    "quote": "Excite will display Client's banner advertising in rotation on mutually determined Excite Channels, subject to availability.",
+    "page": 7
+   },
+   {
+    "side": "supplier",
+    "summary": "Provide forty-eight (48) hour turnaround on replacing GIF banners supplied by Client.",
+    "quote": "Excite will provide forty-eight (48) hour turnaround on replacing GIF banners supplied by Client.",
+    "page": 8
+   },
+   {
+    "side": "supplier",
+    "summary": "Implement approved HTML banners in no more than two (2) business days.",
+    "quote": "After completing its review, Excite will implement approved HTML banners in no more than two (2) business days.",
+    "page": 8
+   },
+   {
+    "side": "supplier",
+    "summary": "Provide Client with monthly reports substantiating the number of impressions of Client's advertising banners and promotional placements displayed on the Excite Network and the resulting number of clickthroughs to the Client's site.",
+    "quote": "Excite will provide Client with monthly reports substantiating the number of impressions of Client's advertising banners and promotional placements displayed on the Excite Network and the resulting number of clickthroughs to the Client's site.",
+    "page": 9
+   },
+   {
+    "side": "supplier",
+    "summary": "Maintain accurate records of the XXXXXXXXXXX delivered under this Agreement as described in Sections 7(a) and 7(b).",
+    "quote": "Excite will maintain accurate records of the XXXXXXXXXXX delivered under this Agreement as described in Sections 7(a) and 7(b).",
+    "page": 9
+   },
+   {
+    "side": "both",
+    "summary": "Not make any public statement, press release or other announcement relating to the terms of or existence of this Agreement without the prior written approval of the other unless required by law.",
+    "quote": "Unless required by law, neither party will make any public statement, press release or other announcement relating to the terms of or existence of this Agreement without the prior written approval of the other.",
+    "page": 11
+   },
+   {
+    "side": "both",
+    "summary": "Grant to the other a non-exclusive, limited license to use its trademarks, service marks or trade names only as specifically described in this Agreement.",
+    "quote": "Each party hereby grants to the other a non-exclusive, limited license to use its trademarks, service marks or trade names only as specifically described in this Agreement.",
+    "page": 11
+   },
+   {
+    "side": "both",
+    "summary": "Cease using the trademarks, service marks and/or trade names of the other upon the expiration or termination of this Agreement except as agreed in writing or permitted by applicable law.",
+    "quote": "Upon the expiration or termination of this Agreement, each party will cease using the trademarks, service marks and/or trade names of the other except: i) As the parties may agree in writing; or ii) To the extent permitted by applicable law.",
+    "page": 11
+   },
+   {
+    "side": "both",
+    "summary": "Not disclose to any third party or use any Confidential Information disclosed to it by the other except as expressly permitted in this Agreement.",
+    "quote": "Each party agrees (i) that it will not disclose to any third party or use any Confidential Information disclosed to it by the other except as expressly permitted in this Agreement and (ii) that it will take all reasonable measures to maintain the confidentiality of all Confidential Information of the other party in its possession or control, which will in no event be less than the measures it uses to maintain the confidentiality of its own information of similar importance.",
+    "page": 12
+   },
+   {
+    "side": "both",
+    "summary": "Not sell, disclose, transfer or rent any User Data which could reasonably be used to identify a specific named individual to any third party nor use Individual Data on behalf of any third party without express permission.",
+    "quote": "Neither party will sell, disclose, transfer or rent any User Data which could reasonably be used to identify a specific named individual (\"Individual Data\") to any third party nor will either party use Individual Data on behalf of any third party without the express permission of the individual user.",
+    "page": 15
+   }
+  ],
+  "gist": {
+   "text": "CyberShop pays sponsorship and advertising fees to Excite for promotions on the Excite Network, ending when specific impression and clickthrough goals are met.",
+   "quotes": [
+    {
+     "quote": "In exchange for XXXXXXXXXXXXXXXXXXXXXXXX the Client will pay Excite sponsorship and advertising fees of XXXXXXXXXXX for the first year of the term of the Agreement.",
+     "page": 7
+    },
+    {
+     "quote": "The term of this Agreement will begin on the Launch Date and will not end until Excite displays of a total of XXXXXXXXXXXXX impressions of Client's advertising banners and promotional placements on the Excite Site and Excite has made reasonable commercial efforts to deliver, at minimum, a goal of XXXXXXXX clickthroughs to the Client Site.",
+     "page": 10
+    }
+   ]
+  }
+ }
+}

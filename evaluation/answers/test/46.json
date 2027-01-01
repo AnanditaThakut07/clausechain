@@ -1,0 +1,41 @@
+{
+ "title": "OLDAPIWIND-DOWNLTD_01_08_2016-EX-1.3-AGENCY AGREEMENT2",
+ "reader": "gemini",
+ "seconds": 1.9,
+ "answer": {
+  "terms": [
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2015-05-22",
+    "currency": null,
+    "quote": "Subscription Agreement dated as of May 22, 2015, and pursuant to an agency agreement (the \"Agency Agreement\") dated as of May 22, 2015 between the Corporation and the agents named therein,",
+    "page": 1
+   }
+  ],
+  "obligations": [
+   {
+    "side": "supplier",
+    "summary": "Effect all offers of Securities in the United States by the U.S. Affiliate in accordance with all applicable U.S. federal and state broker-dealer requirements.",
+    "quote": "(ii) all offers of Securities by us in the United States have been effected by the U.S. Affiliate in accordance with all applicable U.S. federal and state broker-dealer requirements;",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "Cause each U.S. Subscriber to duly complete and execute a Subscription Agreement to be used for U.S Subscribers in connection with arranging each sale by the Corporation.",
+    "quote": "(v) in connection with arranging each sale by the Corporation of Securities to U.S. Subscribers solicited by us, we caused each such U.S. Subscriber to duly complete and execute a Subscription Agreement to be used for U.S Subscribers;",
+    "page": 1
+   }
+  ],
+  "gist": {
+   "text": "This certificate outlines U.S. compliance requirements for offering common shares of Tribute Pharmaceuticals Inc. pursuant to a 2015 subscription and agency agreement.",
+   "quotes": [
+    {
+     "quote": "In connection with the offer and sale in the United States of common shares (the \"Securities\") of Tribute Pharmaceuticals Inc. (the \"Corporation\") to Accredited Investors pursuant to a Subscription Agreement dated as of May 22, 2015, and pursuant to an agency agreement (the \"Agency Agreement\") dated as of May 22, 2015 between the Corporation and the agents named therein,",
+     "page": 1
+    }
+   ]
+  }
+ }
+}

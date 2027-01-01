@@ -1,0 +1,124 @@
+{
+ "title": "SightLife Surgical, Inc. - STRATEGIC SALES _ MARKETING AGREEMENT",
+ "reader": "gemini",
+ "seconds": 5.3,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "SightLife Surgical, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS STRATEGIC SALES & MARKETING AGREEMENT (the \"Agreement\") is effective as of the last date provided for on the signature page and is entered into by and between SightLife Surgical, Inc., a Delaware corporation, having its principal place of business at 1200 6th Ave, Ste. 300, Seattle, WA 98101 (\"Surgical\") and Imprimis Pharmaceuticals, Inc., a Delaware corporation, and its subsidiaries, having its principal place of business at 12264 El Camino Real, Suite 350, San Diego, CA 92130 (\"Imprimis\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Imprimis Pharmaceuticals, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS STRATEGIC SALES & MARKETING AGREEMENT (the \"Agreement\") is effective as of the last date provided for on the signature page and is entered into by and between SightLife Surgical, Inc., a Delaware corporation, having its principal place of business at 1200 6th Ave, Ste. 300, Seattle, WA 98101 (\"Surgical\") and Imprimis Pharmaceuticals, Inc., a Delaware corporation, and its subsidiaries, having its principal place of business at 12264 El Camino Real, Suite 350, San Diego, CA 92130 (\"Imprimis\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2017-04-28",
+    "currency": null,
+    "quote": "THIS STRATEGIC SALES & MARKETING AGREEMENT (the \"Agreement\") is effective as of the last date provided for on the signature page and is entered into by and between SightLife Surgical, Inc., a Delaware corporation, having its principal place of business at 1200 6th Ave, Ste. 300, Seattle, WA 98101 (\"Surgical\") and Imprimis Pharmaceuticals, Inc., a Delaware corporation, and its subsidiaries, having its principal place of business at 12264 El Camino Real, Suite 350, San Diego, CA 92130 (\"Imprimis\").",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 36.0,
+    "date": null,
+    "currency": null,
+    "quote": "The Agreement shall commence on the Effective Date and, unless terminated earlier pursuant to this Agreement or extended by mutual agreement between the parties, shall continue in effect for thirty six (36) months following the Effective Date (the \"Term\").",
+    "page": 10
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "Within sixty (60) days after the end of each calendar quarter during the Term, Imprimis shall deliver to Surgical a report setting forth for such calendar quarter the calculation of the applicable Sales Commission due under this Agreement for the sale of the Product (as defined in the SOW).",
+    "page": 2
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Either party shall have the right to terminate this Agreement at any time for any reason.",
+    "page": 10
+   }
+  ],
+  "obligations": [
+   {
+    "side": "supplier",
+    "summary": "Cease to provide any further Services upon receipt of notice from Imprimis that Imprimis is terminating this Agreement and/or such SOW.",
+    "quote": "Surgical shall immediately cease to provide any further Services under this Agreement and/or any applicable SOW upon receipt of notice from Imprimis that Imprimis is terminating this Agreement and/or such SOW.",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "Deliver to Imprimis all Work Product, either completed or uncompleted, and any documents, reports and other materials promptly upon termination of this Agreement.",
+    "quote": "Surgical agrees that promptly upon termination of this Agreement, Surgical shall deliver to Imprimis all Work Product, either completed or uncompleted, and any documents, reports and other materials which are in Surgical's possession in connection with the performance of Services under this Agreement.",
+    "page": 3
+   },
+   {
+    "side": "supplier",
+    "summary": "Execute a Business Associate Agreements as required by the U.S. Health Insurance Portability and Accountability Act of 1996 if given access to patient health information.",
+    "quote": "In addition, Surgical shall, at Imprimis' request and in Imprimis' sole discretion, if given access to patient health information, execute a \"Business Associate Agreements\" as required by the U.S. Health Insurance Portability and Accountability Act of 1996 (\"HIPAA\").",
+    "page": 3
+   },
+   {
+    "side": "supplier",
+    "summary": "Disclose promptly the fact and nature of any potential or actual conflicts of interest regarding the provision of the Services to Imprimis.",
+    "quote": "In the event that Surgical becomes aware of any potential or actual conflicts of interest regarding the provision of the Services, Surgical shall promptly disclose the fact and nature of such conflict to Imprimis.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Notify Imprimis promptly if Surgical becomes aware that Surgical is or becomes the subject of any debarment or similar proceedings in any jurisdiction.",
+    "quote": "If Surgical becomes aware that Surgical is or becomes the subject of any debarment or similar proceedings in any jurisdiction, then Surgical shall promptly notify Imprimis.",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Deliver a report setting forth the calculation of the applicable Sales Commission and remit the total Sales Commission payments due within sixty days after the end of each calendar quarter.",
+    "quote": "Within sixty (60) days after the end of each calendar quarter during the Term, Imprimis shall deliver to Surgical a report setting forth for such calendar quarter the calculation of the applicable Sales Commission due under this Agreement for the sale of the Product (as defined in the SOW). Imprimis shall remit the total Sales Commission payments due for the sale of Product during such calendar quarter at the time such report is made.",
+    "page": 2
+   },
+   {
+    "side": "both",
+    "summary": "Maintain insurance including comprehensive or commercial general liability and products liability insurance with specified limits.",
+    "quote": "Each party shall maintain insurance, including comprehensive or commercial general liability and products liability insurance (contractual liability included), with respect to its activities under this Agreement in such amounts and with such limits as reasonable and customary in the industry, but with limits not less than the following: (a) each occurrence, one million dollars ($1,000,000); (b) products/completed operations aggregate, five million dollars ($5,000,000); (c) personal and advertising injury, one million dollars ($1,000,000); and (d) general aggregate (commercial form only), five million dollars ($5,000,000).",
+    "page": 4
+   }
+  ],
+  "gist": {
+   "text": "SightLife Surgical provides sales representation for Imprimis for a 10 percent commission over a 36-month term.",
+   "quotes": [
+    {
+     "quote": "Surgical will provide sales representation services to Imprimis during the Term of this Agreement",
+     "page": 1
+    },
+    {
+     "quote": "Imprimis shall pay to Surgical Sales Commissions equal to ten percent (10%) of the Net Sales for Product.",
+     "page": 8
+    },
+    {
+     "quote": "shall continue in effect for thirty six (36) months following the Effective Date (the \"Term\").",
+     "page": 10
+    }
+   ]
+  }
+ }
+}

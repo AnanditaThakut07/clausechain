@@ -1,0 +1,75 @@
+{
+ "title": "GridironBionutrientsInc_20171206_8-K_EX-10.2_10972556_EX-10.2_Endorsement Agreement",
+ "reader": "gemini",
+ "seconds": 2.5,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "National Football League Alumni - Northern California Chapter (\"NFLA-NC\")",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "National Football League Alumni - Northern California Chapter (\"NFLA-NC\"), a charitable corporation organized under the laws of California, having its principal office at 1311 Madison Avenue, Redwood CA 94061; National Football League Alumni, Inc. (\"NFLA\"), a charitable corporation organized under the laws of Florida, having its principal office at 8000 Midlantic Drive, 130 S., Mount Laurel, NJ. 08054.",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "National Football League Alumni, Inc. (\"NFLA\")",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "National Football League Alumni - Northern California Chapter (\"NFLA-NC\"), a charitable corporation organized under the laws of California, having its principal office at 1311 Madison Avenue, Redwood CA 94061; National Football League Alumni, Inc. (\"NFLA\"), a charitable corporation organized under the laws of Florida, having its principal office at 8000 Midlantic Drive, 130 S., Mount Laurel, NJ. 08054.",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Food For Athletes, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Food For Athletes, Inc. a corporation organized under the laws of California / Gridiron BioNutrients™, a corporation organized under the laws of Nevada having their principal office(s) at 1147 N Roseburg CT, STE A/B Visalia, CA 93291 (collectively the \"Company\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Gridiron BioNutrients™",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Food For Athletes, Inc. a corporation organized under the laws of California / Gridiron BioNutrients™, a corporation organized under the laws of Nevada having their principal office(s) at 1147 N Roseburg CT, STE A/B Visalia, CA 93291 (collectively the \"Company\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2017-11-07",
+    "currency": null,
+    "quote": "This Endorsement Agreement Addendum I (the \"Addendum\") is made and effective November 7, 2017,   BETWEEN:",
+    "page": 1
+   }
+  ],
+  "obligations": [
+   {
+    "side": "supplier",
+    "summary": "Provide to the NFLA-NC upon request the most recent quarterly sales report of the Company's Licensed Products.",
+    "quote": "** The Company will provide to the NFLA-NC upon request the most recent quarterly sales report of the Company's Licensed Products.",
+    "page": 2
+   }
+  ],
+  "gist": {
+   "text": "Food For Athletes and Gridiron BioNutrients add new products to an endorsement agreement with the NFL Alumni, paying a per-unit donation.",
+   "quotes": [
+    {
+     "quote": "Parties agree to the addition of Gridiron CBD H2O Probiotic™ Water to \"Licensed Products\" as follows:",
+     "page": 1
+    },
+    {
+     "quote": "A *donation of $0.05 per Unit sold of Licensed Products within the Contract Territory payable to the **NFL Alumni Northern California Chapter.",
+     "page": 1
+    }
+   ]
+  }
+ }
+}

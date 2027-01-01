@@ -1,0 +1,138 @@
+{
+ "title": "NOVOINTEGRATEDSCIENCES,INC_12_23_2019-EX-10.1-JOINT VENTURE AGREEMENT",
+ "reader": "gemini",
+ "seconds": 10.6,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Novo Integrated Sciences Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Joint Venture Agreement (the \"Agreement\") is entered into between Novo Integrated Sciences Inc., a Nevada Corporation with offices located at 11120 NE 2nd Street, Suite 200, Bellevue, Washington 98004, U.S.A (herein referred to as \"NVOS\") and Harvest Gold Farms Inc., a corporation organized under the laws of New Brunswick, Canada with offices located at 866 E. H. Daigle Blvd, Grand Falls, New Brunswick, E3Z 3E8, Canada (herein referred to as \"HGF\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Harvest Gold Farms Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Joint Venture Agreement (the \"Agreement\") is entered into between Novo Integrated Sciences Inc., a Nevada Corporation with offices located at 11120 NE 2nd Street, Suite 200, Bellevue, Washington 98004, U.S.A (herein referred to as \"NVOS\") and Harvest Gold Farms Inc., a corporation organized under the laws of New Brunswick, Canada with offices located at 866 E. H. Daigle Blvd, Grand Falls, New Brunswick, E3Z 3E8, Canada (herein referred to as \"HGF\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2019-12-19",
+    "currency": null,
+    "quote": "JOINT VENTURE AGREEMENT Dated as of December 19, 2019 This Joint Venture Agreement (the \"Agreement\") is entered into between Novo Integrated Sciences Inc., a Nevada Corporation with offices located at 11120 NE 2nd Street, Suite 200, Bellevue, Washington 98004, U.S.A (herein referred to as \"NVOS\") and Harvest Gold Farms Inc., a corporation organized under the laws of New Brunswick, Canada with offices located at 866 E. H. Daigle Blvd, Grand Falls, New Brunswick, E3Z 3E8, Canada (herein referred to as \"HGF\").",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "The initial term of this Agreement shall, unless sooner terminated by consent of all parties, expires in five (5) years from the date of Effective Date.",
+    "page": 5
+   }
+  ],
+  "obligations": [
+   {
+    "side": "supplier",
+    "summary": "Maintain all financial records of the Company and provide quarterly and annual reporting to all Company stakeholders.",
+    "quote": "To maintain all financial records of the Company and provide quarterly and annual reporting to all Company stakeholders.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Assign and direct operational staff from onset to agreement termination.",
+    "quote": "Assign and direct operational staff from onset to agreement termination.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Remunerate HGF on the basis of thirty percent of net Company income basis on an annual basis commencing 12 months after the first full 12-month revenue period.",
+    "quote": "To remunerate HGF on the basis of thirty percent (30%) of net Company income basis on an annual basis commencing 12 months after the first full 12-month revenue period.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Purchase product from the Company at a price of cost plus five percent.",
+    "quote": "To purchase product from the Company at a price of cost plus five percent (5%).",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Issue two million NVOS common stock upon successful target of twenty-five million dollars of net profit achieved by the Company each fiscal year.",
+    "quote": "To issue two (2) million NVOS common stock upon successful target of twenty-five million dollars ($25M) of net profit achieved by the Company each fiscal year.",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Assist the Company in any way deemed necessary by the Company in the marketing and sales of all cash crops associated to the Primary Project both domestically and internationally.",
+    "quote": "To assist the Company in any way deemed necessary by the Company in the marketing and sales of all cash crops associated to the Primary Project both domestically and internationally.",
+    "page": 6
+   },
+   {
+    "side": "buyer",
+    "summary": "Maintain positive relations with agencies ensuring continuing land use and development.",
+    "quote": "To maintain positive relations with agencies (government and environmental) ensuring continuing land use and development.",
+    "page": 6
+   },
+   {
+    "side": "buyer",
+    "summary": "Promote and maintain positive public relations activities ensuring positive Company public opinion.",
+    "quote": "To promote and maintain positive public relations activities ensuring positive Company public opinion.",
+    "page": 6
+   },
+   {
+    "side": "buyer",
+    "summary": "Grow medicinal agriculture crop at the highest standard, subject to independent third party biomass testing.",
+    "quote": "To grow medicinal agriculture crop at the highest standard, subject to independent third party biomass testing.",
+    "page": 6
+   },
+   {
+    "side": "buyer",
+    "summary": "Grow in the most profitable manner while maintaining the standards of excellence required to maintain elite status.",
+    "quote": "To grow in the most profitable manner while maintaining the standards of excellence required to maintain elite status.",
+    "page": 6
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide a minimum of seven thousand acres for the Primary Project to be identified by each individual lot, including size, and its placement in the annual rotation as per SCHEDULE A.",
+    "quote": "To provide a minimum of seven thousand (7000) acres for the Primary Project to be identified by each individual lot, including size, and its placement in the annual rotation as per SCHEDULE A.",
+    "page": 6
+   },
+   {
+    "side": "both",
+    "summary": "Make their best efforts to fully develop the Primary Projects as well as all projects associated to this agreement.",
+    "quote": "NVOS and HGF covenant and agree to make their best efforts to fully develop the Primary Projects as well as all projects associated to this agreement as per this agreement at all times faithfully, honestly and diligently perform or cause to be performed their obligations hereunder and to continuously exert best efforts to promote and enhance the business and in that regards they hereby covenant and agree, so long as this Agreement shall remain in effect, to operate the business, as to preserve, maintain and enhance the reputation of NVOS and HGF through the Company.",
+    "page": 7
+   },
+   {
+    "side": "both",
+    "summary": "Keep confidential all business terms and conditions of this Agreement.",
+    "quote": "The parties shall keep confidential all business terms and conditions of this Agreement and neither shall release such information to any other party without the express written consent of the other, in the case of NVOS, it is understood that NVOS will be filing this Agreement with the Security Exchange Commission of the United States of America in a matter compliant to publicly listed company rules.",
+    "page": 9
+   }
+  ],
+  "gist": {
+   "text": "Novo Integrated Sciences and Harvest Gold Farms formed a joint venture for hemp farming, lasting five years with potential renewal.",
+   "quotes": [
+    {
+     "quote": "JOINT VENTURE AGREEMENT Dated as of December 19, 2019 This Joint Venture Agreement (the \"Agreement\") is entered into between Novo Integrated Sciences Inc., a Nevada Corporation with offices located at 11120 NE 2nd Street, Suite 200, Bellevue, Washington 98004, U.S.A (herein referred to as \"NVOS\") and Harvest Gold Farms Inc., a corporation organized under the laws of New Brunswick, Canada with offices located at 866 E. H. Daigle Blvd, Grand Falls, New Brunswick, E3Z 3E8, Canada (herein referred to as \"HGF\").",
+     "page": 1
+    },
+    {
+     "quote": "The initial term of this Agreement shall, unless sooner terminated by consent of all parties, expires in five (5) years from the date of Effective Date.",
+     "page": 5
+    }
+   ]
+  }
+ }
+}

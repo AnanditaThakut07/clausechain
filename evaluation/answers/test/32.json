@@ -1,0 +1,177 @@
+{
+ "title": "OMINTO,INC_03_29_2004-EX-10-RESELLER AGREEMENT",
+ "reader": "gemini",
+ "seconds": 7.5,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "MediaNet Group Technologies, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS AGREEMENT (the \"AGREEMENT\") entered into as of the 19 day of March, 2004 (the \"EFFECTIVE DATE\") provides the terms and conditions under which MediaNet Group Technologies, Inc., a Nevada corporation having an address at 5100 W. Copans Road Suite 710 Margate, FL 33063 USA (\"MEDIANET GROUP TECHNOLOGIES\"), authorizes International Direct Response, Inc., a Pennsylvania Corporation, having an address at 1125 Lancaster Avenue, Berwyn, PA 19312(\"RESELLER\") to be its true and lawful representative and agent for the purpose of reselling licenses of the MediaNet Group Technologies Portals (\"PORTALS\") and other MediaNet Group Technologies products and services in accordance with the terms and conditions contained in this Agreement.",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "International Direct Response, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS AGREEMENT (the \"AGREEMENT\") entered into as of the 19 day of March, 2004 (the \"EFFECTIVE DATE\") provides the terms and conditions under which MediaNet Group Technologies, Inc., a Nevada corporation having an address at 5100 W. Copans Road Suite 710 Margate, FL 33063 USA (\"MEDIANET GROUP TECHNOLOGIES\"), authorizes International Direct Response, Inc., a Pennsylvania Corporation, having an address at 1125 Lancaster Avenue, Berwyn, PA 19312(\"RESELLER\") to be its true and lawful representative and agent for the purpose of reselling licenses of the MediaNet Group Technologies Portals (\"PORTALS\") and other MediaNet Group Technologies products and services in accordance with the terms and conditions contained in this Agreement.",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2004-03-19",
+    "currency": null,
+    "quote": "THIS AGREEMENT (the \"AGREEMENT\") entered into as of the 19 day of March, 2004 (the \"EFFECTIVE DATE\") provides the terms and conditions under which MediaNet Group Technologies, Inc., a Nevada corporation having an address at 5100 W. Copans Road Suite 710 Margate, FL 33063 USA (\"MEDIANET GROUP TECHNOLOGIES\"), authorizes International Direct Response, Inc., a Pennsylvania Corporation, having an address at 1125 Lancaster Avenue, Berwyn, PA 19312(\"RESELLER\") to be its true and lawful representative and agent for the purpose of reselling licenses of the MediaNet Group Technologies Portals (\"PORTALS\") and other MediaNet Group Technologies products and services in accordance with the terms and conditions contained in this Agreement.",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 12.0,
+    "date": null,
+    "currency": null,
+    "quote": "The term of this Agreement shall commence on the Effective Date and continue for a period of 1 year after the Effective Date, unless earlier terminated as set forth herein (the \"TERM\").",
+    "page": 4
+   },
+   {
+    "key": "renewal_date",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement shall renew for successive 1-year periods, after the initial 1 Year Term, if agreed by both parties in writing within 30 days of license expiration.",
+    "page": 4
+   },
+   {
+    "key": "renewal_months",
+    "text": null,
+    "number": 12.0,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement shall renew for successive 1-year periods, after the initial 1 Year Term, if agreed by both parties in writing within 30 days of license expiration.",
+    "page": 4
+   },
+   {
+    "key": "renewal_notice_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement shall renew for successive 1-year periods, after the initial 1 Year Term, if agreed by both parties in writing within 30 days of license expiration.",
+    "page": 4
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "PORTALSALES: MediaNet shall remit all sums due to Member Provider within 30 days of receipt of cleared funds.",
+    "page": 9
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "Either party may terminate the Agreement on 60-days written notice during a renewed term.",
+    "page": 4
+   }
+  ],
+  "obligations": [
+   {
+    "side": "both",
+    "summary": "Agree on the form and content of the press release prior to its release.",
+    "quote": "In this regard, Reseller and MediaNet Group Technologies shall agree on the form, content of the press release prior to its release.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Approve any advertising prior to issuance and placement.",
+    "quote": "MediaNet Group Technologies must approve any advertising prior to issuance and placement.",
+    "page": 2
+   },
+   {
+    "side": "both",
+    "summary": "Not challenge or assist others to challenge the other party's Intellectual Property during or after the Term of this Agreement.",
+    "quote": "At no time during or after the Term of this Agreement shall a party challenge or assist others to challenge the other party's Intellectual Property or the registration thereof or attempt to register any trademarks, marks or trade names confusingly similar to those or the other party.",
+    "page": 2
+   },
+   {
+    "side": "both",
+    "summary": "Not use for its own account or disclose to any third party any Confidential Information revealed by the Disclosing Party.",
+    "quote": "The Receiving Party agrees that it shall not use in any way for its own account or the account of any third party, nor disclose to any third party, any such Confidential Information revealed to it by the Disclosing Party.",
+    "page": 2
+   },
+   {
+    "side": "both",
+    "summary": "Take every reasonable precaution to protect the confidentiality of Confidential Information.",
+    "quote": "The Receiving Party shall take every reasonable precaution to protect the confidentiality of Confidential Information.",
+    "page": 2
+   },
+   {
+    "side": "both",
+    "summary": "Not publish any technical description of the Disclosing Party's Confidential Information beyond any descriptions published by the Disclosing party.",
+    "quote": "The Receiving Party shall not publish any technical description of the Disclosing Party's Confidential Information beyond any descriptions published by the Disclosing party.",
+    "page": 3
+   },
+   {
+    "side": "both",
+    "summary": "Not use or disclose any Confidential Information of the Disclosing Party and not develop any software, devices, components or assemblies utilizing the Disclosing Party's Intellectual Property in the event of expiration or termination.",
+    "quote": "In the event of expiration or termination of this Agreement, there shall be no use or disclosure by the Receiving Party of any Confidential Information of the Disclosing Party, and the Receiving Party shall not develop any software, devices, components or assemblies utilizing the Disclosing Party's Intellectual Property.",
+    "page": 3
+   },
+   {
+    "side": "both",
+    "summary": "Not disclose the terms and conditions of this Agreement to any third party unless compelled by final order.",
+    "quote": "Both parties agree that the terms and conditions of this Agreement are confidential and shall not be disclosed to any third party, unless disclosure is compelled by final, non-appealable order of a court of competent jurisdiction.",
+    "page": 3
+   },
+   {
+    "side": "both",
+    "summary": "Return or destroy all Confidential Information and all other material received from the other party within 30 days of expiration or termination.",
+    "quote": "Each party shall, within 30 days of such expiration or termination return to other party or destroy all Confidential Information and all other material received from such other party.",
+    "page": 5
+   },
+   {
+    "side": "both",
+    "summary": "Indemnify and hold harmless each other and respective personnel from and against claims, losses, damages and expenses resulting from breach.",
+    "quote": "Reseller and MediaNet Group Technologies shall indemnify and hold harmless each other, and their respective directors, officers, employees, and agents, from and against all claims, losses, damages and expenses (including reasonable attorney's fees) resulting from the breach of any agreement, representation or warranty set forth herein",
+    "page": 5
+   },
+   {
+    "side": "both",
+    "summary": "Not make written or oral comments regarding the other that are negative or disparaging during the Term and for five years thereafter.",
+    "quote": "Each party agrees that, during the Term of this Agreement and for a period of five (5) years thereafter, neither will make written or oral comments regarding the other that are negative, disparaging, tend to bring the other into disrepute or call into question the business acumen, character, honesty or integrity of the other.",
+    "page": 7
+   },
+   {
+    "side": "supplier",
+    "summary": "Maintain books and records, provide online confirmation of sales and payments, and permit access to verify funds and payments.",
+    "quote": "MediaNet shall maintain books and records and shall provide for online confirmation of sales and payments. MediaNet shall permit Member Provider or its designees reasonable access during normal business hours and, upon request, to verify funds and payments due pursuant to this Agreement.",
+    "page": 9
+   }
+  ],
+  "gist": {
+   "text": "MediaNet Group Technologies appoints International Direct Response as a reseller for portals and services for a fee, for a one-year term.",
+   "quotes": [
+    {
+     "quote": "THIS AGREEMENT (the \"AGREEMENT\") entered into as of the 19 day of March, 2004 (the \"EFFECTIVE DATE\") provides the terms and conditions under which MediaNet Group Technologies, Inc., a Nevada corporation having an address at 5100 W. Copans Road Suite 710 Margate, FL 33063 USA (\"MEDIANET GROUP TECHNOLOGIES\"), authorizes International Direct Response, Inc., a Pennsylvania Corporation, having an address at 1125 Lancaster Avenue, Berwyn, PA 19312(\"RESELLER\") to be its true and lawful representative and agent for the purpose of reselling licenses of the MediaNet Group Technologies Portals (\"PORTALS\") and other MediaNet Group Technologies products and services in accordance with the terms and conditions contained in this Agreement.",
+     "page": 1
+    },
+    {
+     "quote": "The term of this Agreement shall commence on the Effective Date and continue for a period of 1 year after the Effective Date, unless earlier terminated as set forth herein (the \"TERM\").",
+     "page": 4
+    }
+   ]
+  }
+ }
+}

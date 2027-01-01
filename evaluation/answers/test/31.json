@@ -1,0 +1,208 @@
+{
+ "title": "PacificapEntertainmentHoldingsInc_20051115_8-KA_EX-1.01_4300894_EX-1.01_Content License Agreement",
+ "reader": "gemini",
+ "seconds": 8.9,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "PACIFICAP ENTERTAINMENT",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Content License Agreement is between THE HENRY FILM AND ENTERTAINMENT CORPORATION, located at 2809 Unicornio, Carlsbad, CA, 92009 and PACIFICAP ENTERTAINMENT' located at 12868 Via Latina, Del Mar, CA 92014",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "THE HENRY FILM AND ENTERTAINMENT CORPORATION",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Content License Agreement is between THE HENRY FILM AND ENTERTAINMENT CORPORATION, located at 2809 Unicornio, Carlsbad, CA, 92009 and PACIFICAP ENTERTAINMENT' located at 12868 Via Latina, Del Mar, CA 92014",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2005-11-03",
+    "currency": null,
+    "quote": "THIS CONTENT LICENSE AGREEMENT (the \"Agreement\".) is made as of this 3rd day of November, 2005 In consideration of the mutual, promises contained herein, the parties agree as follows:",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 120.0,
+    "date": null,
+    "currency": null,
+    "quote": "Subject to the terms and conditions of this Agreement, PACIFICAP ENTERTAINMENT hereby grants to THE HENRY FILM AND ENTERTAINMENT CORPORATION, under PACIFICAP ENTERTAINMENT'S full ownership and or fully authorized licensing Rights of Content (a) A 10 year exclusive, worldwide license to use, modify, reproduce, distribute, display and transmit any and all PACIFICAP ENTERTAINMENT nostalgic television show library Content.",
+    "page": 1
+   },
+   {
+    "key": "renewal_months",
+    "text": null,
+    "number": 36.0,
+    "date": null,
+    "currency": null,
+    "quote": "After the Initial Term, this Agreement will be automatically renewed for successive additional 3~year periods (\"Extension Terms\"), unless otherwise terminated by either party by giving notice to the other party not less than sixty (60) days prior to the end of a Term.",
+    "page": 4
+   },
+   {
+    "key": "renewal_notice_days",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "After the Initial Term, this Agreement will be automatically renewed for successive additional 3~year periods (\"Extension Terms\"), unless otherwise terminated by either party by giving notice to the other party not less than sixty (60) days prior to the end of a Term.",
+    "page": 4
+   },
+   {
+    "key": "annual_fee",
+    "text": null,
+    "number": 50000.0,
+    "date": null,
+    "currency": "USD",
+    "quote": "In lieu of PACIFICAP ENTERTAINMENT granting a 10 year Exclusive Content License to THE HENRY FILM AND ENTERTAINMENT CORPORATION, THE HENRY FILM AND ENTERTAINMENT CORPORATION agrees to share a minimum of $50,000.00 annually for each year of this Agreement.",
+    "page": 3
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "Within 30 days of the end of each quarter during the term of this agreement, PACIFICAP ENTERTAINMENT shall receive from THE HENRY FILM AND ENTERTAINMENT CORPORATION, a detailed accounting statement showing Net Due and Paid Shared Revenues for that quarter and shall remit to PACIFICAP ENTERTAINMENT its share of such revenues.",
+    "page": 3
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Restrict the uses of Pacificap Entertainment Content by visitors to its Web Pages to personal use of such Content and not for further commercial redistribution.",
+    "quote": "THE HENRY FILM AND ENTERTAINMENT CORPORATION agrees to use its best efforts to restrict the uses of PACIFICAP ENTERTAINMENT Content by visitors to its Web Pages to personal use of such Content and not for further commercial redistribution.",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "Not alter or impair any acknowledgment of copyright or other Intellectual Property Rights of The Henry Film and Entertainment Corporation.",
+    "quote": "NOTICES: PACIFICAP ENTERTAINMENT will not alter or impair any acknowledgment of copyright or other Intellectual Property Rights of THE HENRY FILM AND ENTERTAINMENT CORPORATION, that may appear in the PACIFICAP ENTERTAINMENT website and the PACIFICAP ENTERTAINMENT Brand Features, including all copyright, trademark and similar notices that THE HENRY FILM AND ENTERTAINMENT CORPORATION may reasonably request.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Deliver all requested content less shipping and handling.",
+    "quote": "PACIFICAP ENTERTAINMENT will be responsible for the delivery of all requested content less shipping and handling.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Provide on-going assistance with regard to technical, administrative and service-oriented issues.",
+    "quote": "PACIFICAP ENTERTAINMENT will provide on-going assistance to THE HENRY FILM AND ENTERTAINMENT CORPORATION, with regard to technical, administrative and service-oriented issues relating to the utilization, transmission and maintenance of the PACIFICAP ENTERTAINMENT Content, as THE HENRY FILM AND ENTERTAINMENT CORPORATION may reasonably request.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Use reasonable best efforts to ensure that the content is available at the request of The Henry Film and Entertainment Corporation.",
+    "quote": "PACIFICAP ENTERTAINMENT will use its reasonable best efforts to ensure that the PACIFICAP ENTERTAINMENT Content is available at the request of THE HENRY FILM AND ENTERTAINMENT CORPORATION.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Share 10 percent of the net revenue from advertising sales, Syndication Fees and Licensing fees.",
+    "quote": "THE HENRY FILM AND ENTERTAINMENT CORPORATION agrees to share 10% of the net revenue from any and all advertising sales, Syndication Fees and Licensing fees generated from all television shows, DVD Magazines, Internet Streaming Video Television Shows, Television Shorts, Radio Shows, Radio Shorts, Cell Phone Video Clips, Caller ID Video Clips, Promotional Commercials, Websites, Streaming Video Commercials, Streaming Video Highlight Shows, 24 Hour Nostalgia Sports Network, DVD Program Package, Television Show Series, stock footage library, and print promotional posters, created and or produced with any content provided by PACIFICAP ENTERTAINMENT.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide a detailed accounting statement showing Net Due and Paid Shared Revenues and remit Pacificap Entertainment its share within 30 days of the end of each quarter.",
+    "quote": "Within 30 days of the end of each quarter during the term of this agreement, PACIFICAP ENTERTAINMENT shall receive from THE HENRY FILM AND ENTERTAINMENT CORPORATION, a detailed accounting statement showing Net Due and Paid Shared Revenues for that quarter and shall remit to PACIFICAP ENTERTAINMENT its share of such revenues.",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Share a minimum of $50,000.00 annually for each year of this Agreement.",
+    "quote": "THE HENRY FILM AND ENTERTAINMENT CORPORATION agrees to share a minimum of $50,000.00 annually for each year of this Agreement.",
+    "page": 3
+   },
+   {
+    "side": "supplier",
+    "summary": "Indemnify, defend and hold harmless Michael Henry and The Henry Film and Entertainment Corporation against certain claims.",
+    "quote": "PACIFICAP ENTERTAINMENT, at its own expense, will indemnify, defend and hold harmless Michael Henry, THE HENRY FILM AND ENTERTAINMENT CORPORATION, its Affiliates and their employees, representatives, agents and agent affiliates, against any claim, suit, action, or other proceeding brought against THE HENRY FILM AND ENTERTAINMENT CORPORATION, or an Affiliate based on or arising from any claim that PACIFICAP ENTERTAINMENT Content as delivered to THE HENRY FILM AND ENTERTAINMENT CORPORATION or any PACIFICAP ENTERTAINMENT Brand Feature infringes in any manner any third party Ownership Rights or Ownership Issues, Intellectual Property Right of any third party or contains any material or information that is defamatory, libelous, slanderous, that violates any person's right of publicity, privacy or personality, or has otherwise resulted in any injury, damage or harm to any person; provided, however, that in any such case: (x) THE HENRY FILM AND ENTERTAINMENT CORPORATION provides PACIFICAP ENTERTAINMENT with prompt notice of any such claim; (y) PACIFICAP ENTERTAINMENT permits THE HENRY FILM AND ENTERTAINMENT CORPORATION. . to assume and control the defense of such action, with counsel chosen by PACIFICAP ENTERTAINMENT (who shall be reasonably acceptable to THE HENRY FILM AND ENTERTAINMENT CORPORATION. .); and (z) THE HENRY FILM AND ENTERTAINMENT CORPORATION does not enter into any settlement or compromise of any such claim without PACIFICAP ENTERTAINMENT'S prior written consent.",
+    "page": 3
+   },
+   {
+    "side": "supplier",
+    "summary": "Pay costs, damages, and expenses awarded against or incurred in connection with third party claims.",
+    "quote": "PACIFICAP ENTERTAINMENT will pay any and all costs, damages, and expenses, including, but not limited to, reasonable attorneys' fees and costs awarded against or otherwise incurred by Michael Henry, Melba Henry, THE HENRY FILM AND ENTERTAINMENT CORPORATION or any employees, representatives, agents and agent affiliates in connection with or arising from any such claim, suit, action or proceeding.",
+    "page": 4
+   },
+   {
+    "side": "both",
+    "summary": "Preserve and protect the confidentiality of the Confidential Information and not disclose or use it without prior written consent.",
+    "quote": "Each party agrees to preserve and protect the confidentiality of the Confidential Information and not to disclose or use any applicable Confidential Information without the prior written consent of the other party; provided, however, that any party hereto may disclose to any other party or use any information which is: (i) already publicly known; (ii) discovered or created independently of any involvement with such party; (iii) otherwise learned through legitimate means other than from such party; or (iv) independently created by the receiving party without reference to the other party's confidential information.",
+    "page": 5
+   },
+   {
+    "side": "both",
+    "summary": "Keep all aspects of this contract confidential and not disclose them to any third party.",
+    "quote": "Both parties agree all aspects of this contract are confidential and shall not be disclosed to any third party.",
+    "page": 5
+   },
+   {
+    "side": "both",
+    "summary": "Not contest the validity of The Henry Film and Entertainment Corporation Brand Features.",
+    "quote": "PACIFICAP ENTERTAINMENT shall not now or in the future contest the validity of THE HENRY FILM AND ENTERTAINMENT CORPORATION. Brand Features.",
+    "page": 5
+   },
+   {
+    "side": "both",
+    "summary": "Cooperate to create appropriate public announcements and not make any public announcement without prior written approval.",
+    "quote": "The parties will cooperate to create any and all appropriate public announcements relating to the relationship set forth in this Agreement. Neither party shall make any public announcement regarding the existence or Content of this Agreement without the other party's prior written approval and consent.",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Mention Pacificap Entertainment as Content Provided By in relevant credits and advertising.",
+    "quote": "THE HENRY FILM AND ENTERTAINMENT CORPORATION will, when appropriate, mention PACIFICAP ENTERTAINMENT as \"Content Provided By\" in relevant credits and advertising including but not limited to print, television, radio and online; promotion and public relations.",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Mention Pacificap Entertainment Content when other third party providers of data are mentioned.",
+    "quote": "THE HENRY FILM AND ENTERTAINMENT CORPORATION will mention PACIFICAP ENTERTAINMENT Content when other third party providers of data to THE HENRY FILM AND ENTERTAINMENT CORPORATION are mentioned in relevant advertising, promotion and public relations.",
+    "page": 5
+   },
+   {
+    "side": "both",
+    "summary": "Keep each other apprised of productions and other developments that may enhance the relationship.",
+    "quote": "THE HENRY FILM AND ENTERTAINMENT CORPORATION and PACIFICAP ENTERTAINMENT will keep each other apprised of productions and other developments that may enhance the relationship between THE HENRY FILM AND ENTERTAINMENT CORPORATION and PACIFICAP ENTERTAINMENT; including but not limited to new productions development by THE HENRY FILM AND ENTERTAINMENT CORPORATION that may be valuable to PACIFICAP ENTERTAINMENT.",
+    "page": 6
+   },
+   {
+    "side": "both",
+    "summary": "Discuss future cooperation each quarter or as warranted.",
+    "quote": "PACIFICAP ENTERTAINMENT and THE HENRY FILM AND ENTERTAINMENT CORPORATION agree that future cooperation may be valuable to both parties, and that the parties will discuss s h future cooperation each quarter or as warranted.",
+    "page": 6
+   }
+  ],
+  "gist": {
+   "text": "Pacificap Entertainment licenses content to The Henry Film and Entertainment Corporation for revenue share and a $50,000 annual minimum fee, renewing automatically every three years.",
+   "quotes": [
+    {
+     "quote": "Subject to the terms and conditions of this Agreement, PACIFICAP ENTERTAINMENT hereby grants to THE HENRY FILM AND ENTERTAINMENT CORPORATION, under PACIFICAP ENTERTAINMENT'S full ownership and or fully authorized licensing Rights of Content (a) A 10 year exclusive, worldwide license to use, modify, reproduce, distribute, display and transmit any and all PACIFICAP ENTERTAINMENT nostalgic television show library Content.",
+     "page": 1
+    },
+    {
+     "quote": "THE HENRY FILM AND ENTERTAINMENT CORPORATION agrees to share a minimum of $50,000.00 annually for each year of this Agreement.",
+     "page": 3
+    },
+    {
+     "quote": "After the Initial Term, this Agreement will be automatically renewed for successive additional 3~year periods (\"Extension Terms\"), unless otherwise terminated by either party by giving notice to the other party not less than sixty (60) days prior to the end of a Term.",
+     "page": 4
+    }
+   ]
+  }
+ }
+}

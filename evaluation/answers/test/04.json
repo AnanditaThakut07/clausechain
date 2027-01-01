@@ -1,0 +1,75 @@
+{
+ "title": "MOVADOGROUPINC_04_30_2003-EX-10.28-ENDORSEMENT AGREEMENT",
+ "reader": "gemini",
+ "seconds": 2.6,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Movado Group, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Movado Group, Inc. (the \"Company\") and the Trustees of the Grinberg Family Trust (the \"Trust\") entered into a Policy Collateral Assignment And Split Dollar Agreement, dated as of December 5, 1995 (the \"Split Dollar Agreement\"); and",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Trustees of the Grinberg Family Trust",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Movado Group, Inc. (the \"Company\") and the Trustees of the Grinberg Family Trust (the \"Trust\") entered into a Policy Collateral Assignment And Split Dollar Agreement, dated as of December 5, 1995 (the \"Split Dollar Agreement\"); and",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2003-04-04",
+    "currency": null,
+    "quote": "IN WITNESS WHEREOF, the parties hereto have executed this Agreement as of this 4th day of April, 2003.",
+    "page": 7
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Promptly execute any and all documents required by the New York Life Insurance Company and the Company to transfer ownership of the Policy from the Trust to the Company.",
+    "quote": "The Trustees of the Trust hereby agree to promptly execute any and all documents required by the New York Life Insurance Company (the \"Insurer\") and the Company to transfer ownership of the Policy from the Trust to the Company in exchange for the Company's agreement to promptly execute any and all documents required to reflect the partial repayment of the outstanding principal balance of the Demand Note, as described in the recitals above.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Promptly execute any and all documents required to reflect the partial repayment of the outstanding principal balance of the Demand Note.",
+    "quote": "The Trustees of the Trust hereby agree to promptly execute any and all documents required by the New York Life Insurance Company (the \"Insurer\") and the Company to transfer ownership of the Policy from the Trust to the Company in exchange for the Company's agreement to promptly execute any and all documents required to reflect the partial repayment of the outstanding principal balance of the Demand Note, as described in the recitals above.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Pay premiums on the Policy as provided under the Policy.",
+    "quote": "Subject to the terms of this Agreement, the Company agrees to pay premiums on the Policy as provided under the Policy.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Notify the Trustees of the Trust within 5 business days of any event which constitutes a Company Default.",
+    "quote": "The Company shall notify the Trustees of the Trust within five (5) business days of any event which constitutes a Company Default.",
+    "page": 4
+   }
+  ],
+  "gist": {
+   "text": "Movado Group and the Grinberg Family Trust amended their split-dollar life insurance agreement to transfer ownership of a life insurance policy.",
+   "quotes": [
+    {
+     "quote": "IN WITNESS WHEREOF, the parties hereto have executed this Agreement as of this 4th day of April, 2003.",
+     "page": 7
+    },
+    {
+     "quote": "the parties hereto wish to (i) amend and restate the Split Dollar Agreement, (ii) rename the amended and restated Split Dollar Agreement the \"Movado Group, Inc. Endorsement Agreement\" (hereinafter referred to as the \"Endorsement Agreement\" or the \"Agreement\"), and (iii) transfer the Policy to the Company in partial repayment of the outstanding $5,186,860 principal balance of the Demand Note",
+     "page": 1
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,193 @@
+{
+ "title": "OPERALTD_04_30_2020-EX-4.14-SERVICE AGREEMENT",
+ "reader": "gemini",
+ "seconds": 7.3,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "PC Financial Services Private Limited",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "PC Financial Services Private Limited, a India company with an address at Building RZ-2, Pole No.-3, G/F Kapashera, Near HDFC Bank, New Delhi (\"PC Financial\"), a registered Non-banking Financial Company (NBFC) in India; and Mobimagic Co., Ltd., a company Incorporated under the laws of the People 's Republic of China with its principal place of business at Room 1110-046, A District, No. 1 Building, No.18 East Road, Zhongguancun, Haidlan District, Beijing City (\"Mobimagic\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Mobimagic Co., Ltd.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "PC Financial Services Private Limited, a India company with an address at Building RZ-2, Pole No.-3, G/F Kapashera, Near HDFC Bank, New Delhi (\"PC Financial\"), a registered Non-banking Financial Company (NBFC) in India; and Mobimagic Co., Ltd., a company Incorporated under the laws of the People 's Republic of China with its principal place of business at Room 1110-046, A District, No. 1 Building, No.18 East Road, Zhongguancun, Haidlan District, Beijing City (\"Mobimagic\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2019-04-01",
+    "currency": null,
+    "quote": "This Service Agreement (\"Agreement\") is entered into on April. 1st 2019 (\"Effective Date\") by and between: PC Financial Services Private Limited, a India company with an address at Building RZ-2, Pole No.-3, G/F Kapashera, Near HDFC Bank, New Delhi (\"PC Financial\"), a registered Non-banking Financial Company (NBFC) in India; and Mobimagic Co., Ltd., a company Incorporated under the laws of the People 's Republic of China with its principal place of business at Room 1110-046, A District, No. 1 Building, No.18 East Road, Zhongguancun, Haidlan District, Beijing City (\"Mobimagic\").",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 12.0,
+    "date": null,
+    "currency": null,
+    "quote": "\"Service Period\" means April. 1st 2019 through to March 30, 2020.",
+    "page": 1
+   },
+   {
+    "key": "expiry_date",
+    "text": null,
+    "number": null,
+    "date": "2020-03-30",
+    "currency": null,
+    "quote": "\"Service Period\" means April. 1st 2019 through to March 30, 2020.",
+    "page": 1
+   },
+   {
+    "key": "monthly_fee",
+    "text": null,
+    "number": 970000.0,
+    "date": null,
+    "currency": "USD",
+    "quote": "Subject to the terms and conditions of this Agreement. PC Financial shall pay to Mobimagic a fixed service fee in the amount of 970,000 United States Dollars (USD 970,000) for each month (the \"Fee\") within the timeline as permitted under the prevailing India regulations.",
+    "page": 4
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 45.0,
+    "date": null,
+    "currency": null,
+    "quote": "After PC Financial confirms that invoice contents are correct, PC Financial shall pay within 45 days after confirming thus.",
+    "page": 4
+   },
+   {
+    "key": "credit_claim_days",
+    "text": null,
+    "number": 20.0,
+    "date": null,
+    "currency": null,
+    "quote": "In case of any complaint about using the Services as set out in this Agreement PC Financial shall raise the problems within 20 business days after getting Mobimaigc's invoice.",
+    "page": 5
+   },
+   {
+    "key": "liability_cap",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": "USD",
+    "quote": "NEITHER PARTIES' TOTAL CUMULATIVE LIABILITY IN CONNECTION WITH THIS AGREEMENT, WHETHER IN AGREEMENT OR TORT OR OTHERWISE, WILL NOT EXCEED THE AGGREGATE AMOUNT OF FEES AND EXPENSES OWED BY PC FINANCIAL TO MOBIMAGIC FOR SERVICES PERFORMED UNDER THIS AGREEMENT.",
+    "page": 6
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Pay a monthly fee to Mobimagic in accordance with this agreement and within the timeline as permitted under the prevailing India regulations.",
+    "quote": "PC Financial shall pay a monthly Fee to Mobimagic in accordance with this Agreement and within the timeline as permitted under the prevailing India regulations.",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Be responsible for acquiring the technical equipment necessary for receiving the service, and bear its own costs in the carrying out of any activities relating to its own products and software applications.",
+    "quote": "PC Financial shall be responsible for acquiring the technical equipment necessary for receiving the Service, and shall also in other respects bear its own costs in the carrying out of any activities relating to its own products and software applications.",
+    "page": 3
+   },
+   {
+    "side": "supplier",
+    "summary": "Provide the system / platform maintenance services and data processing services to PC Financial.",
+    "quote": "Mobimagic will provide the system / platform maintenance services and data processing services to PC Financial.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Maintain an updated privacy policy and consent driven architecture, to ensure that it has adequate approvals from the concerned persons, entities and/or authorities as required by law to access, collect, store and transmit personal data of any entity using the services.",
+    "quote": "PC Financial shall maintain an updated privacy policy and consent driven architecture, to ensure that it has adequate approvals from the concerned persons, entities and/or authorities as required by law to access, collect, store and transmit personal data of any entity using the Services.",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Not remove any proprietary notices or labels, make the services available to any third party without prior written consent, falsely imply any sponsorship or association with Mobimagic, use the services to send unsolicited communications, store or transmit infringing content, transmit harmful software, or violate the agreement.",
+    "quote": "PC Financial shall not, directly or Indirectly: (a) remove any proprietary notices or labels; (b) make the Services available to any third party without the prior written consent of the Mobimagic, other than the authorized users In furtherance of the Activity; (c) falsely imply any sponsorship or association with Mobimagic; (d) use the Services to send unsolicited communications junk mail, spam, pyramid schemes or other forms of duplicative or unsolicited messages; (e) use the Services to store or transmit any content that infringes upon any person's intellectual property rights (f) use the Services to knowingly post, transmit, upload, link to, send or store any viruses, malware, Trojan horses or any other similar harmful software; or (g) knowingly use the Services in violation of this Agreement.",
+    "page": 3
+   },
+   {
+    "side": "both",
+    "summary": "Comply with all applicable data protection and privacy laws arising from obligations under the agreement and reasonably co-operate with the other party to allow compliance with laws.",
+    "quote": "Each Party agrees to comply with all applicable data protection and privacy laws arising from its obligations, if any, under the Agreement and to reasonably co-operate with the other Party in order to allow the other Party to comply with any laws as deemed necessary from time to time.",
+    "page": 4
+   },
+   {
+    "side": "both",
+    "summary": "Treat all data, information relating to services, including customer personal data, as confidential.",
+    "quote": "Each Party shall treat all data, information relating to Services, including but not limit to the customer personal data, as confidential.",
+    "page": 4
+   },
+   {
+    "side": "both",
+    "summary": "Take appropriate technical and organizational measures against unauthorized or unlawful processing of personal data and against accidental loss or destruction of, or damage to, the personal data of the other party.",
+    "quote": "Each party warrants that it shall take appropriate technical and organizational measures against unauthorized or unlawful processing of personal data and against accidental loss or destruction of, or damage to, the personal data of the other party.",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay within 45 days after confirming invoice contents are correct.",
+    "quote": "After PC Financial confirms that invoice contents are correct, PC Financial shall pay within 45 days after confirming thus.",
+    "page": 4
+   },
+   {
+    "side": "both",
+    "summary": "Not disclose the other party's confidential information to any third party or use it for any purpose other than proper fulfillment of the agreement.",
+    "quote": "Neither Party shall disclose the other Party's Confidential Information to any third party or use Confidential Information for any purpose other than fur the proper fulfillment of this Agreement.",
+    "page": 5
+   },
+   {
+    "side": "both",
+    "summary": "Safeguard the confidential information of the other party with the same degree of care as its own and with no less than reasonable care.",
+    "quote": "Each Party undertakes to safeguard the Confidential Information of the other Party with the same degree of care as it would apply to Its own Confidential Information and, in any case, with no less than reasonable care.",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Defend at its own expense and indemnify Mobimagic against any cost, loss or damage arising out of any third-party action related to PC Financial's breach of the agreement.",
+    "quote": "PC Financial shall defend at its own expense and indemnify Mobimagic against any cost, loss or damage arising out of any claim, demand, suit or action (\"Action\") brought against Mobimagic by a third party to the extent that such Action is related to PC Financial's breach of this Agreement.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Indemnify and hold harmless PC Financial and its officers, directors and affiliates against any cost, penalty, loss or damage arising out of or related to the services, or Mobimagic's breach of the agreement or applicable law.",
+    "quote": "Mobimagic shall indemnify and hold harmless PC Financial and its officers, direct0l8 and Affiliates, (\"PCF Indemnified Parties\") against any cost, penalty, loss or damage arising out of or related to the Services, or Mobimagic's breach of this Agreement or applicable law.",
+    "page": 6
+   },
+   {
+    "side": "both",
+    "summary": "Return to the other party or destroy any confidential information in possession or control and cause an officer to certify in writing upon termination or expiration of the agreement.",
+    "quote": "Each Party shall return to the other Party or destroy (If so authorized in writing by the other Party) any Confidential information in the Party's possession or control, and cause an officer to certify in writing to the other Party that it has done so;",
+    "page": 7
+   }
+  ],
+  "gist": {
+   "text": "Mobimagic supplies maintenance and data processing services to PC Financial for USD 970,000 monthly, ending on March 30, 2020.",
+   "quotes": [
+    {
+     "quote": "\"Service Period\" means April. 1st 2019 through to March 30, 2020.",
+     "page": 1
+    },
+    {
+     "quote": "Mobimagic will provide the system / platform maintenance services and data processing services to PC Financial.",
+     "page": 2
+    },
+    {
+     "quote": "Subject to the terms and conditions of this Agreement. PC Financial shall pay to Mobimagic a fixed service fee in the amount of 970,000 United States Dollars (USD 970,000) for each month (the \"Fee\") within the timeline as permitted under the prevailing India regulations.",
+     "page": 4
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "title": "SFGFINANCIALCORP_05_12_2009-EX-10.1-SOFTWARE LICENSE AND MAINTENANCE AGREEMENT",
+ "reader": "gemini",
+ "seconds": 7.3,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "SFG Financial Corp",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS SOFTWARE LICENSE AND MAINTENANCE AGREEMENT (\"Agreement\") is made and entered into as of this 27th day of April 2009 by and between SFG Financial Corp, a/k/a E-Path FX, a Delaware Corporation whose principal address is 575 Madison Avenue, 8th Floor, New York, NY 10022 (\"Licensor\"), and 551 FX IB Associates, LLC a Delaware Limited Liability Company, whose principal address is located at 575 Madison Avenue, 8th Floor, New York, NY 10022 (\"Licensee\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "551 FX IB Associates, LLC",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS SOFTWARE LICENSE AND MAINTENANCE AGREEMENT (\"Agreement\") is made and entered into as of this 27th day of April 2009 by and between SFG Financial Corp, a/k/a E-Path FX, a Delaware Corporation whose principal address is 575 Madison Avenue, 8th Floor, New York, NY 10022 (\"Licensor\"), and 551 FX IB Associates, LLC a Delaware Limited Liability Company, whose principal address is located at 575 Madison Avenue, 8th Floor, New York, NY 10022 (\"Licensee\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2009-04-27",
+    "currency": null,
+    "quote": "THIS SOFTWARE LICENSE AND MAINTENANCE AGREEMENT (\"Agreement\") is made and entered into as of this 27th day of April 2009 by and between SFG Financial Corp, a/k/a E-Path FX, a Delaware Corporation whose principal address is 575 Madison Avenue, 8th Floor, New York, NY 10022 (\"Licensor\"), and 551 FX IB Associates, LLC a Delaware Limited Liability Company, whose principal address is located at 575 Madison Avenue, 8th Floor, New York, NY 10022 (\"Licensee\").",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 36.0,
+    "date": null,
+    "currency": null,
+    "quote": "Subject to termination pursuant to this Agreement, the Non Exclusive license granted by Licensor to Licensee shall be for an initial period of 36 months, commencing from the acceptance date, (the \"Initial Period\").",
+    "page": 7
+   },
+   {
+    "key": "monthly_fee",
+    "text": null,
+    "number": 2500.0,
+    "date": null,
+    "currency": "USD",
+    "quote": "(a) The Licensor shall provide Technical Support Services relating to the maintenance and support of the Software and the Licensee shall pay the Licensor $2,500 per month for such Technical Support Services.",
+    "page": 11
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 20.0,
+    "date": null,
+    "currency": null,
+    "quote": "Each payment for a particular calendar month shall be due no later than the (20th) day of the subsequent calendar month.",
+    "page": 9
+   },
+   {
+    "key": "credit_claim_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "Any such audit shall be permitted by Licensee within 30 days of Licensee's receipt of a written request of Licensor.",
+    "page": 9
+   },
+   {
+    "key": "liability_cap",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "IN NO EVENT SHALL LICENSOR'S AGGREGATE CUMULATIVE TOTAL LIABILITY UNDER THIS AGREEMENT EXCEED ONE HALF OF THE AMOUNT PAID BY THE LICENSEE TO Licensor HEREUNDER.",
+    "page": 15
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Remit to Licensor an initial payment of $35,000.00 contemporaneous with the execution of this Agreement.",
+    "quote": "Licensee shall remit to Licensor, contemporaneous with the execution of this Agreement, a n Initial Payment of $35,000.00 which has previously been advanced by Licensee to the Licensor.",
+    "page": 8
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay directly all taxes in connection with this Agreement including foreign or domestic sales, use, personal property, excise, or other similar taxes, duties, and charges.",
+    "quote": "All taxes in connection with this Agreement including foreign or domestic sales, use, personal property, excise, or other similar taxes, duties, and charges that may become due as a result of sales of the Platform, however, designated, which charges shall be paid directly by Licensee.",
+    "page": 8
+   },
+   {
+    "side": "buyer",
+    "summary": "Maintain reasonable records relating to all trades conducted through the Licensed Technology and all other uses of the Licensed Technology.",
+    "quote": "As a condition of Licensee receiving the grant of a license herein, Licensee agrees to maintain reasonable records relating to all trades conducted through the Licensed Technology and all other uses of the Licensed Technology by the Licensee under this Agreement.",
+    "page": 9
+   },
+   {
+    "side": "buyer",
+    "summary": "Prepare and submit summary quarterly reports to Licensor no later than 20 days following the last business day of each calendar quarter.",
+    "quote": "Licensee shall prepare and submit summary quarterly reports to Licensor no later than 20 days following the last business day of each calendar quarter, which reports must specify a complete record of usage of the Licensed Technology by the Licensee and shall accompany the payments made to Licensor.",
+    "page": 9
+   },
+   {
+    "side": "buyer",
+    "summary": "Allow an independent Certified Public Accountant or other Audit Professional to audit and analyze appropriate accounting records.",
+    "quote": "Licensee agrees to allow an independent Certified Public Accountant or other Audit Professional, (selected by mutual agreement) to audit and analyze appropriate accounting records to ensure compliance with all terms of this Agreement.",
+    "page": 9
+   },
+   {
+    "side": "buyer",
+    "summary": "Notify the Licensor promptly following the discovery of any error in writing or telephone.",
+    "quote": "The Licensee agrees to notify the Licensor in writing (including by email) or telephone promptly following the discovery of any Error.",
+    "page": 11
+   },
+   {
+    "side": "buyer",
+    "summary": "Not disclose, publish, or disseminate the Confidential Information to anyone other than the Licensee's employees with a need to know.",
+    "quote": "The Licensee shall not disclose, publish, or disseminate the Confidential Information to anyone other than the Licensee's employees with a need to know and who have agreed in writing to be bound by the confidentiality provisions of this Section, or as may be required by legal process.",
+    "page": 13
+   },
+   {
+    "side": "buyer",
+    "summary": "Not solicit any person employed by Licensor and/or its Affiliates to leave his or her employment during the Term and during the three year period after expiration or termination.",
+    "quote": "During the Term of this Agreement and during the three year period after the expiration or termination of this Agreement, the Licensee will not solicit any person employed by Licensor and/or its Affiliates to leave his or her employment with Licensor.",
+    "page": 13
+   }
+  ],
+  "gist": {
+   "text": "SFG Financial Corp supplies trading software to 551 FX IB Associates for a monthly fee of $2,500 plus volume fees, over an initial 36-month term.",
+   "quotes": [
+    {
+     "quote": "THIS SOFTWARE LICENSE AND MAINTENANCE AGREEMENT (\"Agreement\") is made and entered into as of this 27th day of April 2009 by and between SFG Financial Corp... and 551 FX IB Associates, LLC...",
+     "page": 1
+    },
+    {
+     "quote": "Subject to termination pursuant to this Agreement, the Non Exclusive license granted by Licensor to Licensee shall be for an initial period of 36 months, commencing from the acceptance date, (the \"Initial Period\").",
+     "page": 7
+    },
+    {
+     "quote": "(a) The Licensor shall provide Technical Support Services relating to the maintenance and support of the Software and the Licensee shall pay the Licensor $2,500 per month for such Technical Support Services.",
+     "page": 11
+    }
+   ]
+  }
+ }
+}

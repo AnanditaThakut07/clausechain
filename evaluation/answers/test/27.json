@@ -1,0 +1,178 @@
+{
+ "title": "SLINGERBAGINC_05_27_2020-EX-10.7-CONSULTING AGREEMENT",
+ "reader": "gemini",
+ "seconds": 4.5,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Slinger Bag Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS AGREEMENT made this 30th day of April (the \"Effective Date\") between Slinger Bag Inc., a Nevada company (the \"Company\") and Aitan Zacharin, an individual residing in Bet Shemesh, Israel (the \"Consultant\")",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Aitan Zacharin",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS AGREEMENT made this 30th day of April (the \"Effective Date\") between Slinger Bag Inc., a Nevada company (the \"Company\") and Aitan Zacharin, an individual residing in Bet Shemesh, Israel (the \"Consultant\")",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2020-04-30",
+    "currency": null,
+    "quote": "THIS AGREEMENT made this 30th day of April (the \"Effective Date\") between Slinger Bag Inc., a Nevada company (the \"Company\") and Aitan Zacharin, an individual residing in Bet Shemesh, Israel (the \"Consultant\")",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 36.0,
+    "date": null,
+    "currency": null,
+    "quote": "Unless terminated earlier in accordance with the provisions hereof, this Agreement will commence on the Effective Date and will continue for a period of three (3) years therefrom (the \"Term\").",
+    "page": 1
+   },
+   {
+    "key": "monthly_fee",
+    "text": null,
+    "number": 3250.0,
+    "date": null,
+    "currency": "USD",
+    "quote": "The Consultant's monthly base consulting fee shall be three thousand two hundred fifty United States dollars ($3,250 (together with any increases thereto as hereinafter provided, the \"Base Consulting Fee\") through 19 August 2020.",
+    "page": 2
+   },
+   {
+    "key": "monthly_fee",
+    "text": null,
+    "number": 8500.0,
+    "date": null,
+    "currency": "USD",
+    "quote": "Commencing on 20 August 2020, Consultant's Base Consulting Fee shall be increased to $8,500 per calendar month.",
+    "page": 2
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "The Company may terminate Consultant's engagement at any time by giving Consultant 60 days prior written Notice of the termination.",
+    "page": 4
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 120.0,
+    "date": null,
+    "currency": null,
+    "quote": "The Consultant may voluntarily terminate the Consultant's engagement with the Company at any time by giving the Company 120 days prior written Notice of the termination.",
+    "page": 4
+   }
+  ],
+  "obligations": [
+   {
+    "side": "supplier",
+    "summary": "Serve the Company faithfully, honestly, and diligently and devote time, attention, and efforts during the Term.",
+    "quote": "The Consultant agrees to faithfully, honestly and diligently serve the Company and to devote the time, attention efforts to further the business interests of the Company and utilize his professional skills and care during the Term.",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "Report directly to the chief executive officer and/or other officers of the Company.",
+    "quote": "The Consultant will report directly to the chief executive officer and/or other officers of the Company;",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "Advise on and facilitate investor relations, corporate structure, governance, public relations, and commercial development activities.",
+    "quote": "The Consultant will be responsible for advising on and facilitating the Company's investor relations, corporate structure and governance, public relations and commercial development activities and supervising, liaising and instructing outside service providers, in each case, subject to any applicable law and to instructions provided by the officers of the Company from time to time.",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "Cooperate with the Company and utilize maximum professional skill and care to ensure services are rendered to the satisfaction of the Company.",
+    "quote": "The Consultant will faithfully, honestly and diligently serve the Company and cooperate with the Company and utilize maximum professional skill and care to ensure that all services rendered hereunder are to the satisfaction of the Company, acting reasonably, and the Consultant will provide any other services not specifically mentioned herein, but which by reason of the Consultant's capability, the Consultant knows or ought to know to be necessary to ensure that the best interests of the Company are maintained.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Assume, obey, implement, and execute duties, directions, responsibilities, procedures, policies, and lawful orders.",
+    "quote": "The Consultant will assume, obey, implement and execute such duties, directions, responsibilities, procedures, policies and lawful orders as may be determined or given from time to time by the Company.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Report the results of duties to the Company as requested from time to time.",
+    "quote": "The Consultant will report the results of his duties hereunder to the Company as it may request from time to time.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Keep in strict confidence the Company's Confidential Information and do not disclose, use, or disseminate it to any third party.",
+    "quote": "Accordingly, the Consultant covenants and agrees that, as long as he works for the Company, the Consultant will keep in strict confidence the Company's Confidential Information and will not, without prior written consent of the Company, disclose, use or otherwise disseminate the Company's Confidential Information, directly or indirectly, to any third party.",
+    "page": 3
+   },
+   {
+    "side": "supplier",
+    "summary": "Surrender to the Company all Company Confidential Information immediately upon termination of services.",
+    "quote": "The Consultant agrees that, upon termination of his services for the Company, he will immediately surrender to the Company all Company Confidential Information then in his possession or under his control.",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay the Base Consulting Fee within the first five days of the following calendar month.",
+    "quote": "All subsequent monthly payments of Base Consulting Fee shall be paid within the first five days of the following calendar month.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Issue warrants to purchase 1,250,000 shares of common stock to the Consultant as soon as reasonably practicable.",
+    "quote": "The Company shall also issue Consultant as soon as reasonably practicable warrants to purchase 1,250,000 shares of common stock in the form attached hereto as Annex A.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Bear all costs and fees charged by the transfer agent in respect of the shares.",
+    "quote": "The Company agrees to bear all costs and fees to be charged by the Company's transfer agent in respect of such shares.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Reimburse the Consultant for all reasonable business expenses incurred in connection with duties.",
+    "quote": "The Consultant will be reimbursed by the Company for all reasonable business expenses incurred by the Consultant in connection with his duties.",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Issue a Company credit card to the Consultant as soon as practicable.",
+    "quote": "In this connection, the Consultant will be issued, as soon as practicable, a Company credit card that the Consultant will use to pay for any and all expenses that pertain to the Company.",
+    "page": 3
+   }
+  ],
+  "gist": {
+   "text": "Slinger Bag Inc. engages Aitan Zacharin for consulting services for 36 months, paying $3,250 to $8,500 monthly.",
+   "quotes": [
+    {
+     "quote": "THIS AGREEMENT made this 30th day of April (the \"Effective Date\") between Slinger Bag Inc., a Nevada company (the \"Company\") and Aitan Zacharin, an individual residing in Bet Shemesh, Israel (the \"Consultant\")",
+     "page": 1
+    },
+    {
+     "quote": "Unless terminated earlier in accordance with the provisions hereof, this Agreement will commence on the Effective Date and will continue for a period of three (3) years therefrom (the \"Term\").",
+     "page": 1
+    },
+    {
+     "quote": "The Consultant's monthly base consulting fee shall be three thousand two hundred fifty United States dollars ($3,250 (together with any increases thereto as hereinafter provided, the \"Base Consulting Fee\") through 19 August 2020. Commencing on 20 August 2020, Consultant's Base Consulting Fee shall be increased to $8,500 per calendar month.",
+     "page": 2
+    }
+   ]
+  }
+ }
+}

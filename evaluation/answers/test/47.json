@@ -1,0 +1,147 @@
+{
+ "title": "AULAMERICANUNITTRUST_04_24_2020-EX-99.8.77-SERVICING AGREEMENT",
+ "reader": "gemini",
+ "seconds": 8.3,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Nationwide Fund Management LLC",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Agreement, made as of this day of , 20 between Nationwide Fund Management LLC (\"Nationwide\"), on behalf of Nationwide Mutual Funds or its surviving entity (\"the Trust\"), and American United Life Insurance Company, and OneAmerica Securities, Inc., a registered Broker Dealer (collectively referred to as \"Servicing Agent,\" \"you\" or \"your\"), whereby you agree to provide certain administrative support services to your customers who may from time to time be the record or beneficial owners of shares (such shares referred to herein as the \"Shares\") of the funds listed in Appendix A (each a \"Fund\") subject to the following terms and conditions:",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "American United Life Insurance Company",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Agreement, made as of this day of , 20 between Nationwide Fund Management LLC (\"Nationwide\"), on behalf of Nationwide Mutual Funds or its surviving entity (\"the Trust\"), and American United Life Insurance Company, and OneAmerica Securities, Inc., a registered Broker Dealer (collectively referred to as \"Servicing Agent,\" \"you\" or \"your\"), whereby you agree to provide certain administrative support services to your customers who may from time to time be the record or beneficial owners of shares (such shares referred to herein as the \"Shares\") of the funds listed in Appendix A (each a \"Fund\") subject to the following terms and conditions:",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "OneAmerica Securities, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Agreement, made as of this day of , 20 between Nationwide Fund Management LLC (\"Nationwide\"), on behalf of Nationwide Mutual Funds or its surviving entity (\"the Trust\"), and American United Life Insurance Company, and OneAmerica Securities, Inc., a registered Broker Dealer (collectively referred to as \"Servicing Agent,\" \"you\" or \"your\"), whereby you agree to provide certain administrative support services to your customers who may from time to time be the record or beneficial owners of shares (such shares referred to herein as the \"Shares\") of the funds listed in Appendix A (each a \"Fund\") subject to the following terms and conditions:",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement will become effective on the date a fully executed copy of this Agreement is received by Nationwide.",
+    "page": 4
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "Such fee will be computed daily and payable monthly by Nationwide within thirty (30) days of receipt from you of a valid invoice (in excel format) that identifies, for each CUSIP of each Fund, the number of sub-accounts, participants or beneficial shareholders serviced by you and such other information as may be necessary to validate the fee payable.",
+    "page": 3
+   },
+   {
+    "key": "renewal_notice_days",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement may be terminated as to the payments made on behalf of the Funds at any time, without the payment of any penalty, by the vote of a majority of the members of the Board of Trustees and who have no direct or indirect financial interest in the operation of the Administrative Services Plan or in any related agreements to the Administrative Services Plan (\"Disinterested Trustees\") or by a majority of the outstanding voting securities of a Fund, on at least sixty (60) days written notice to the parties to this Agreement.",
+    "page": 4
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 90.0,
+    "date": null,
+    "currency": null,
+    "quote": "In addition, either you or Nationwide may terminate this Agreement (i) upon the material breach of this Agreement by the other or (ii) for any reason on at least ninety (90) days written notice to the other party.",
+    "page": 4
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Provide such office space and equipment, telephone facilities and personnel as may be reasonably necessary or beneficial in order to provide the services to customers.",
+    "quote": "You will provide such office space and equipment, telephone facilities and personnel (which may be any part of the space, equipment and facilities currently used in your business, or any personnel employed by you) as may be reasonably necessary or beneficial in order to provide the aforementioned services to customers.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide all such information as is reasonably necessary for the Board of Trustees of the Trust to review, at least quarterly, a written report of the amounts of compensation received and services provided.",
+    "quote": "You agree to provide all such information as is reasonably necessary for the Board of Trustees of the Trust to review, at least quarterly, a written report of the amounts of compensation received by you hereunder and the services provided for which you received such compensation.",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Furnish Nationwide with such information as Nationwide or the Funds may reasonably request and otherwise cooperate with Nationwide and the Funds in connection with the preparation of reports to the Trust's Board of Trustees.",
+    "quote": "In addition, you will furnish Nationwide with such information as Nationwide or the Funds may reasonably request (including, without limitation, periodic certifications confirming the provision to customers of some or all of the services described herein), and will otherwise cooperate with Nationwide and the Funds (including, without limitation, any auditors designated by the Funds), in connection with the preparation of reports to the Trust's Board of Trustees concerning this Agreement and the monies paid or payable by Nationwide on behalf of the Funds pursuant hereto, as well as any other reports or filings that may be required by law.",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide access during normal business hours to facilities and records related to services provided and compensation payable, upon reasonable request of Nationwide.",
+    "quote": "You agree, upon the reasonable request of Nationwide, to provide access during normal business hours to your facilities and records related to the services provided and the compensation payable hereunder, and to permit Nationwide to review the quality of such services provided and to respond to requests of the Trust's Board of Trustees.",
+    "page": 3
+   },
+   {
+    "side": "supplier",
+    "summary": "Maintain the confidentiality of records obtained in connection with access to facilities and ensure no person having access uses them to solicit any customers.",
+    "quote": "Nationwide agrees that all records obtained in connection with access to your facilities is your property and to maintain the confidentiality thereof.",
+    "page": 3
+   },
+   {
+    "side": "both",
+    "summary": "Protect Customer Information and comply with requirements of the Gramm-Leach-Bliley Act, relevant state and federal regulations, and state privacy laws.",
+    "quote": "Each party to this Agreement agrees to protect Customer Information (defined below) and to comply as may be necessary with requirements of the Gramm-Leach-Bliley Act, the relevant state and federal regulations pursuant thereto, including Regulation S-P, and state privacy laws (all the foregoing referred to as \"Privacy Law\").",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Inform the Fund whether you plan to provide requested information from shareholders who hold an account with an indirect intermediary or block further purchases of Fund shares from such indirect intermediary.",
+    "quote": "If the requested information is not on your books and records, you agree to: (i) provide or arrange to provide the requested information from Shareholders who hold an account with an indirect intermediary; or (ii) if directed by the Fund, block further purchases of Fund Shares from such indirect intermediary.",
+    "page": 7
+   },
+   {
+    "side": "buyer",
+    "summary": "Promptly and fully cooperate with any reasonable request made by the Fund to address market timing or excessive trading strategies identified by Nationwide.",
+    "quote": "You agree to promptly and fully cooperate with any reasonable request made by the Fund to address market timing or excessive trading strategies identified by Nationwide in accordance with the applicable provisions of Rule 22c-2 and agree to restrict or prohibit further purchases or exchanges of Shares by a Shareholder that has been identified by such Fund as having engaged in transactions of the Fund's Shares (directly or indirectly through your account) that violate policies established by the Fund for the purpose of eliminating or reducing any dilution of the value of the outstanding Shares issued by the Fund.",
+    "page": 7
+   },
+   {
+    "side": "buyer",
+    "summary": "Execute instructions as soon as reasonably practicable, but not later than five business days after receipt of instructions.",
+    "quote": "You agree to execute instructions as soon as reasonably practicable, but not later than five business days after your receipt of the instructions.",
+    "page": 8
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide written confirmation to the Fund that instructions have been executed as soon as reasonably practicable, but not later than ten business days after instructions have been executed.",
+    "quote": "You must provide written confirmation to the Fund that instructions have been executed. You agree to provide confirmation as soon as reasonably practicable, but not later than ten business days after the instructions have been executed.",
+    "page": 8
+   }
+  ],
+  "gist": {
+   "text": "Servicing Agent provides administrative support services for Nationwide Mutual Funds for fees ranging from 0 to 25 basis points.",
+   "quotes": [
+    {
+     "quote": "whereby you agree to provide certain administrative support services to your customers who may from time to time be the record or beneficial owners of shares (such shares referred to herein as the \"Shares\") of the funds listed in Appendix A (each a \"Fund\") subject to the following terms and conditions:",
+     "page": 1
+    },
+    {
+     "quote": "Nationwide (on behalf of the Funds) will pay to you, and you will accept as full payment therefore, a fee at the annual rate designated in Appendix A of the average daily net assets of a Fund's Shares owned of record or beneficial by your customers from time to time for which you provide administrative support services hereunder.",
+     "page": 3
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "title": "IVILLAGEINC_03_17_1999-EX-10.16-SPONSORSHIP AGREEMENT",
+ "reader": "gemini",
+ "seconds": 5.7,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Ford Motor Media",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Sponsorship Agreement (\"Agreement\") is entered into as of December 18, 1998, by and between Ford Motor Media, a division of J. Walter Thompson (\"FMM\") with offices at 300 Renaissance Center, Detroit, Michigan 48243 and iVillage, Inc., (\"iVillage\") with offices at 170 Fifth Avenue, New York, New York 10010.",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "iVillage, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Sponsorship Agreement (\"Agreement\") is entered into as of December 18, 1998, by and between Ford Motor Media, a division of J. Walter Thompson (\"FMM\") with offices at 300 Renaissance Center, Detroit, Michigan 48243 and iVillage, Inc., (\"iVillage\") with offices at 170 Fifth Avenue, New York, New York 10010.",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "1998-12-18",
+    "currency": null,
+    "quote": "This Sponsorship Agreement (\"Agreement\") is entered into as of December 18, 1998, by and between Ford Motor Media, a division of J. Walter Thompson (\"FMM\") with offices at 300 Renaissance Center, Detroit, Michigan 48243 and iVillage, Inc., (\"iVillage\") with offices at 170 Fifth Avenue, New York, New York 10010.",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 26.0,
+    "date": null,
+    "currency": null,
+    "quote": "The initial production period shall be for a period of two (2) months to commence on November 4, 1998 (the \"Production Period\"), and the remaining term of this Agreement shall be for a period of twenty four (24) months to commence on the tentative launch date of January 4, 1999, unless terminated earlier as provided herein (the \"Promotion Period\"), (The Production Period and the Promotion Period shall be collectively referred to as the \"Initial Term\").",
+    "page": 1
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 10.0,
+    "date": null,
+    "currency": null,
+    "quote": "In addition, FMM shall pay iVillage [*] in equal quarterly payments of [*] each, within ten (10) days after the end of each calendar quarter during 1999.",
+    "page": 5
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 90.0,
+    "date": null,
+    "currency": null,
+    "quote": "In addition to the foregoing, if on or after January 31, 2000, either Party determines, based upon reasonable and mutually agreed upon measurable standards, that (x) the other Party has materially underperformed its obligations pursuant to this Agreement or (y) the expectations of such Party have been materially unfulfilled, such Party may terminate this Agreement upon ninety (90) days written notice to the other Party.",
+    "page": 2
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Pay iVillage equal quarterly payments within ten days after the end of each calendar quarter.",
+    "quote": "In addition, FMM shall pay iVillage [*] in equal quarterly payments of [*] each, within ten (10) days after the end of each calendar quarter during 1999.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Design, develop, construct and host a Ford bridge site during the Production Period.",
+    "quote": "During the Production Period, iVillage will design, develop, construct and host a Ford bridge site (the \"Bridge Site\") which shall include approximately [*] pages of content and other interactive material such as a travel planner or a car design feature.",
+    "page": 2
+   }
+  ],
+  "gist": {
+   "text": "iVillage supplies sponsorship and hosting services to Ford for fees paid over a term ending on an unstated date.",
+   "quotes": [
+    {
+     "quote": "The initial production period shall be for a period of two (2) months to commence on November 4, 1998 (the \"Production Period\"), and the remaining term of this Agreement shall be for a period of twenty four (24) months to commence on the tentative launch date of January 4, 1999, unless terminated earlier as provided herein (the \"Promotion Period\"), (The Production Period and the Promotion Period shall be collectively referred to as the \"Initial Term\").",
+     "page": 1
+    },
+    {
+     "quote": "FMC agrees to pay iVillage, upon signing of this Agreement, an upfront, non-refundable, non-recoupable production and set up fee in the amount of [*].",
+     "page": 5
+    }
+   ]
+  }
+ }
+}

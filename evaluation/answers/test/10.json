@@ -1,0 +1,48 @@
+{
+ "title": "TALLGRASSENERGY,LP_02_20_2020-EX-99.26-JOINT FILING AGREEMENT",
+ "reader": "gemini",
+ "seconds": 1.8,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "PRAIRIE ECI ACQUIROR LP",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "IN WITNESS WHEREOF, the undersigned hereby execute this Joint Filing Agreement as of February 19, 2020. PRAIRIE ECI ACQUIROR LP By: BIP Holdings Manager L.L.C., its general partner",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2020-02-19",
+    "currency": null,
+    "quote": "IN WITNESS WHEREOF, the undersigned hereby execute this Joint Filing Agreement as of February 19, 2020.",
+    "page": 1
+   }
+  ],
+  "obligations": [
+   {
+    "side": "both",
+    "summary": "Agree to the joint filing on behalf of each of them of any filing required by such party under Section 13 of the Exchange Act.",
+    "quote": "Pursuant to and in accordance with the Securities Exchange Act of 1934, as amended, and the rules and regulations thereunder (the \"Exchange Act\") the undersigned hereby agree to the joint filing on behalf of each of them of any filing required by such party under Section 13 of the Exchange Act or any rule or regulation thereunder (including any amendment, restatement, supplement, and/or exhibit thereto) with respect to securities of Tallgrass Energy, LP, a Delaware limited partnership, and further agree to the filing, furnishing, and/or incorporation by reference of this Agreement as an exhibit thereto.",
+    "page": 1
+   }
+  ],
+  "gist": {
+   "text": "Multiple parties agree to joint filings under the Exchange Act starting February 19, 2020, with no fees or end date specified.",
+   "quotes": [
+    {
+     "quote": "the undersigned hereby agree to the joint filing on behalf of each of them of any filing required by such party under Section 13 of the Exchange Act or any rule or regulation thereunder",
+     "page": 1
+    },
+    {
+     "quote": "IN WITNESS WHEREOF, the undersigned hereby execute this Joint Filing Agreement as of February 19, 2020.",
+     "page": 1
+    }
+   ]
+  }
+ }
+}

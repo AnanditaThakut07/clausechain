@@ -1,0 +1,135 @@
+{
+ "title": "EmbarkComInc_19991008_S-1A_EX-10.10_6487661_EX-10.10_Co-Branding Agreement",
+ "reader": "gemini",
+ "seconds": 4.2,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Snap Technologies, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Co-Branding Agreement (this \"Agreement\"), dated as of June 8, 1999, is made by and between Snap Technologies, Inc. a California corporation having its principal place of business at 111 Townsend St., San Francisco, CA 94107 (\"Snap\"), and, United Airlines, Inc., a Delaware corporation having its principal place of business at 1200 E. Algonquin Road, Elk Grove Township, IL 60007 (\"Sponsor\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "United Airlines, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Co-Branding Agreement (this \"Agreement\"), dated as of June 8, 1999, is made by and between Snap Technologies, Inc. a California corporation having its principal place of business at 111 Townsend St., San Francisco, CA 94107 (\"Snap\"), and, United Airlines, Inc., a Delaware corporation having its principal place of business at 1200 E. Algonquin Road, Elk Grove Township, IL 60007 (\"Sponsor\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "1999-06-08",
+    "currency": null,
+    "quote": "This Co-Branding Agreement (this \"Agreement\"), dated as of June 8, 1999, is made by and between Snap Technologies, Inc. a California corporation having its principal place of business at 111 Townsend St., San Francisco, CA 94107 (\"Snap\"), and, United Airlines, Inc., a Delaware corporation having its principal place of business at 1200 E. Algonquin Road, Elk Grove Township, IL 60007 (\"Sponsor\").",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 18.0,
+    "date": null,
+    "currency": null,
+    "quote": "The Term shall commence on the date of this Agreement and, unless earlier terminated or extended as provided below, shall end as of December 31, 2000.",
+    "page": 5
+   },
+   {
+    "key": "expiry_date",
+    "text": null,
+    "number": null,
+    "date": "2000-12-31",
+    "currency": null,
+    "quote": "The Term shall commence on the date of this Agreement and, unless earlier terminated or extended as provided below, shall end as of December 31, 2000.",
+    "page": 5
+   },
+   {
+    "key": "breach_notice_hours",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Either party may terminate the Term upon not less than sixty (60) days prior written notice to the other party of any breach hereof by such other party.",
+    "page": 5
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "Either party may terminate the Term upon not less than sixty (60) days prior written notice to the other party of any breach hereof by such other party.",
+    "page": 5
+   }
+  ],
+  "obligations": [
+   {
+    "side": "supplier",
+    "summary": "Use commercially reasonable efforts to post and maintain the Co-Branded Pages on the Snap Web Site.",
+    "quote": "Following the development thereof, Snap shall use commercially reasonable efforts to post and maintain the Co-Branded Pages on the Snap Web Site.",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Use commercially reasonable efforts to generally promote and market Snap and the Snap Web Site.",
+    "quote": "Commencing upon the date of this Agreement and thereafter throughout the Term Sponsor will use its commercially reasonable efforts (subject to the terms of this Agreement) to generally promote and market Snap and the Snap Web Site.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Not grant any third party any right to sponsor any products or services in the Exclusive Category on or through the Snap Web Site.",
+    "quote": "During the Term, Snap will not grant any third party any right to sponsor any products or services in the Exclusive Category on or through the Snap Web Site.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Distribute marketing messages on behalf of Sponsor to Snap's end users via electronic mail and other methods of communication as mutually agreed by the parties.",
+    "quote": "Snap will distribute marketing messages on behalf of Sponsor to Snap's end users via electronic mail and other methods of communication as mutually agreed by the parties.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Make available to Sponsor necessary end user data as reasonably appropriate for marketing purposes.",
+    "quote": "Furthermore, Snap will make available to Sponsor necessary end user data as reasonably appropriate for marketing purposes, including, without limitation, pre-populating end user data into online frequent flier account applications.",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay Snap the amounts set forth on Exhibit A as the Up-Front Fee.",
+    "quote": "Upon execution of this Agreement, Sponsor will pay Snap the amounts set forth on Exhibit A as the \"Up-Front Fee\" in consideration of Snap's development and integration of travel-related content for use on the Co-Branded Pages and/or the Sponsor Web Site.",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay Snap the quarterly fees as set forth on Exhibit A.",
+    "quote": "Sponsor will pay Snap the quarterly fees as set forth below on Exhibit A hereto.",
+    "page": 5
+   },
+   {
+    "side": "both",
+    "summary": "Not disclose to others or use for any purpose of its own any Confidential Information of the other party.",
+    "quote": "During the Term, and for a period of five (5) years thereafter, the receiving party will not disclose to others or use for any purpose of its own, other than in performance of this Agreement, any Confidential Information of the other party.",
+    "page": 8
+   }
+  ],
+  "gist": {
+   "text": "Snap provides co-branded web pages and travel content for United Airlines sponsorship, ending December 31, 2000.",
+   "quotes": [
+    {
+     "quote": "This Co-Branding Agreement (this \"Agreement\"), dated as of June 8, 1999, is made by and between Snap Technologies, Inc. a California corporation having its principal place of business at 111 Townsend St., San Francisco, CA 94107 (\"Snap\"), and, United Airlines, Inc., a Delaware corporation having its principal place of business at 1200 E. Algonquin Road, Elk Grove Township, IL 60007 (\"Sponsor\").",
+     "page": 1
+    },
+    {
+     "quote": "The Term shall commence on the date of this Agreement and, unless earlier terminated or extended as provided below, shall end as of December 31, 2000.",
+     "page": 5
+    }
+   ]
+  }
+ }
+}

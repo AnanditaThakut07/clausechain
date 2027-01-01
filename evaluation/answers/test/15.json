@@ -1,0 +1,150 @@
+{
+ "title": "XpresspaGroupInc_20190401_10-K_EX-10.28_11599457_EX-10.28_Marketing Agreement",
+ "reader": "gemini",
+ "seconds": 6.5,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Calm.com, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS PRODUCT SALE AND MARKETING AGREEMENT (this \"Agreement\") is made this 12th day of November, 2018 (the \"Effective Date\"), by and between Calm.com, Inc., a Delaware corporation, having offices at 140 2nd Street, 3rd Floor, San Francisco, California 94105 (\"Calm\") and XpresSpa Group, Inc., a Delaware corporation, having offices at 780 Third Avenue, 12th Floor, New York, New York 10017 (\"XSPA\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "XpresSpa Group, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS PRODUCT SALE AND MARKETING AGREEMENT (this \"Agreement\") is made this 12th day of November, 2018 (the \"Effective Date\"), by and between Calm.com, Inc., a Delaware corporation, having offices at 140 2nd Street, 3rd Floor, San Francisco, California 94105 (\"Calm\") and XpresSpa Group, Inc., a Delaware corporation, having offices at 780 Third Avenue, 12th Floor, New York, New York 10017 (\"XSPA\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2018-11-12",
+    "currency": null,
+    "quote": "THIS PRODUCT SALE AND MARKETING AGREEMENT (this \"Agreement\") is made this 12th day of November, 2018 (the \"Effective Date\"), by and between Calm.com, Inc., a Delaware corporation, having offices at 140 2nd Street, 3rd Floor, San Francisco, California 94105 (\"Calm\") and XpresSpa Group, Inc., a Delaware corporation, having offices at 780 Third Avenue, 12th Floor, New York, New York 10017 (\"XSPA\").",
+    "page": 1
+   },
+   {
+    "key": "expiry_date",
+    "text": null,
+    "number": null,
+    "date": "2019-07-31",
+    "currency": null,
+    "quote": "Unless this Agreement is terminated earlier in accordance with the terms of Section 12, the term of this Agreement shall commence on the Effective Date and shall continue until July 31, 2019 (the \"Initial Term\").",
+    "page": 1
+   },
+   {
+    "key": "renewal_months",
+    "text": null,
+    "number": 6.0,
+    "date": null,
+    "currency": null,
+    "quote": "Following the Initial Term, this Agreement shall automatically renew for successive terms of six (6) months (each a \"Renewal Term\", and together with the Initial Term, the \"Term\") unless written notice is given by either Party no later than thirty (30) days in advance of the expiration of the Initial Term or the applicable Renewal Term.",
+    "page": 1
+   },
+   {
+    "key": "renewal_notice_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "Following the Initial Term, this Agreement shall automatically renew for successive terms of six (6) months (each a \"Renewal Term\", and together with the Initial Term, the \"Term\") unless written notice is given by either Party no later than thirty (30) days in advance of the expiration of the Initial Term or the applicable Renewal Term.",
+    "page": 1
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 20.0,
+    "date": null,
+    "currency": null,
+    "quote": "With respect to Products sold in Stores in the Territory, XSPA shall deliver to Calm within twenty (20) days after each calendar month, a statement (\"Monthly Statement\") identifying (i) the total sales of each Product during said calendar month and (ii) the total commission paid to XSPA employees or contractors under Section 8.02, which shall include a breakdown by each individual Product and Store.",
+    "page": 8
+   },
+   {
+    "key": "liability_cap",
+    "text": null,
+    "number": 2000000.0,
+    "date": null,
+    "currency": "USD",
+    "quote": "THE MAXIMUM LIABILITY OF EACH PARTY IN ANY WAY RELATED TO THIS AGREEMENT SHALL NOT EXCEED $2,000,000.00 (EXCLUDING ANY AMOUNTS DUE AND PAYABLE PURSUANT TO SECTION 8 HEREUNDER).",
+    "page": 12
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Use commercially reasonable efforts to display, market, promote, offer for sale and sell the Products set forth on Exhibit A in all Stores throughout the Territory.",
+    "quote": "XSPA shall use its commercially reasonable efforts to display, market, promote, offer for sale and sell the Products set forth on Exhibit A in all Stores throughout the Territory.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Display Calm branded marketing materials in each Store, including the items set forth on Exhibit C.",
+    "quote": "display Calm branded marketing materials in such Store (which marketing materials shall be highly visible beyond the lease line as determined in Calm's sole discretion), including the items set forth on Exhibit C;",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Distribute free of charge as free gifts with purchase certain Calm branded gift products as mutually selected by Calm and XSPA.",
+    "quote": "distribute free of charge as free gifts with purchase certain Calm branded gift products (the \"Gifts\"), as mutually selected by Calm and XSPA;",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Distribute free trial or discount inserts for Calm digital product subscriptions to customers of such Store.",
+    "quote": "distribute free trial or discount inserts for Calm digital product subscriptions (the \"Inserts\") to customers of such Store (it being understood that such Inserts shall contain a unique promotional code enabling Calm to attribute purchases to such Store); and",
+    "page": 3
+   },
+   {
+    "side": "both",
+    "summary": "Send at least two emails to each of their respective email marketing lists during the Initial Term that concern one or more of the Products.",
+    "quote": "sending at least two (2) emails to each of their respective email marketing lists during the Initial Term that concern one or more of the Products,",
+    "page": 3
+   },
+   {
+    "side": "both",
+    "summary": "Make at least four posts across each of their respective social media channels during the Initial Term that concern one or more of the Products.",
+    "quote": "making at least four (4) posts across each of their respective social media channels during the Initial Term that concern one or more of the Products",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay to Calm on a monthly basis an amount equal to fifty percent of the Retail Price for all Products sold in the Stores minus fifty percent of any commission actually paid or payable to employees or contractors.",
+    "quote": "XSPA shall pay to Calm on a monthly basis an amount equal to (i) fifty percent (50%) of the Retail Price for all Products sold in the Stores in the Territory during the applicable month minus (ii) fifty percent (50%) of any commission actually paid or payable to XSPA employee(s) or contractor(s) attributable to sales of such Products during such month; provided that in no event shall such commission be greater than fifteen percent (15%) of the Retail Price for the applicable Product.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Pay to XSPA on a monthly basis a retail commission of $20.00 for each sale of Calm digital product subscriptions that result from XSPA's distribution of Inserts.",
+    "quote": "Calm shall pay to XSPA on a monthly basis a retail commission of $20.00 for each sale of Calm digital product subscriptions (excluding, for the avoidance of doubt, any free trial subscriptions) that result from XSPA's distribution of Inserts and a customer's use of the unique promotional discount code set forth therein in accordance with the terms and conditions set forth herein",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Deliver to Calm within twenty days after each calendar month a Monthly Statement identifying total sales and total commissions paid.",
+    "quote": "XSPA shall deliver to Calm within twenty (20) days after each calendar month, a statement (\"Monthly Statement\") identifying (i) the total sales of each Product during said calendar month and (ii) the total commission paid to XSPA employees or contractors under Section 8.02, which shall include a breakdown by each individual Product and Store.",
+    "page": 8
+   }
+  ],
+  "gist": {
+   "text": "Calm supplies products for retail sale in XpresSpa stores through July 31, 2019, with six-month automatic renewals and revenue sharing.",
+   "quotes": [
+    {
+     "quote": "Unless this Agreement is terminated earlier in accordance with the terms of Section 12, the term of this Agreement shall commence on the Effective Date and shall continue until July 31, 2019 (the \"Initial Term\").",
+     "page": 1
+    },
+    {
+     "quote": "Following the Initial Term, this Agreement shall automatically renew for successive terms of six (6) months (each a \"Renewal Term\", and together with the Initial Term, the \"Term\") unless written notice is given by either Party no later than thirty (30) days in advance of the expiration of the Initial Term or the applicable Renewal Term.",
+     "page": 1
+    }
+   ]
+  }
+ }
+}

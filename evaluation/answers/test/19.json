@@ -1,0 +1,175 @@
+{
+ "title": "GLOBALTECHNOLOGIESLTD_06_08_2020-EX-10.16-CONSULTING AGREEMENT",
+ "reader": "gemini",
+ "seconds": 7.2,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Global Technologies, Ltd",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Consulting Agreement (the \"Agreement\") is made and entered into as of this 2nd day of January 2020, by and between Global Technologies, Ltd (hereinafter the \"Company\"), a Delaware corporation whose address is 501 1st Ave N., Suite 901, St. Petersburg, FL 33701 and Timothy Cabrera (hereinafter the \"Consultant\"), an individual whose address is 11718 SE Federal Hwy., Suite 372, Hobe Sound, FL 33455 (individually, a \"Party\"; collectively, the \"Parties\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Timothy Cabrera",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Consulting Agreement (the \"Agreement\") is made and entered into as of this 2nd day of January 2020, by and between Global Technologies, Ltd (hereinafter the \"Company\"), a Delaware corporation whose address is 501 1st Ave N., Suite 901, St. Petersburg, FL 33701 and Timothy Cabrera (hereinafter the \"Consultant\"), an individual whose address is 11718 SE Federal Hwy., Suite 372, Hobe Sound, FL 33455 (individually, a \"Party\"; collectively, the \"Parties\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2020-01-02",
+    "currency": null,
+    "quote": "This Agreement shall be in full force and effect commencing on January 2, 2020 and shall remain in effect for one (1) year or until Consultant completes the services requested.",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 12.0,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement shall be in full force and effect commencing on January 2, 2020 and shall remain in effect for one (1) year or until Consultant completes the services requested.",
+    "page": 1
+   },
+   {
+    "key": "expiry_date",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement shall be in full force and effect commencing on January 2, 2020 and shall remain in effect for one (1) year or until Consultant completes the services requested.",
+    "page": 1
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Either Party shall have the right to terminate this Agreement with notice, and the effective date of termination shall be the date such notice is received (by mail, overnight delivery, or fax) by the terminated Party.",
+    "page": 1
+   },
+   {
+    "key": "annual_fee",
+    "text": null,
+    "number": 250000.0,
+    "date": null,
+    "currency": "USD",
+    "quote": "As Consultant's entire compensation for its performance under this agreement, the Company shall pay Consultant $250,000,00 cash compensation.",
+    "page": 2
+   }
+  ],
+  "obligations": [
+   {
+    "side": "both",
+    "summary": "Cooperate and keep each other informed.",
+    "quote": "Upon execution of this Agreement, the Company agrees to cooperate with Consultant in carrying out the purposes of this Agreement, keep Consultant informed of any developments of importance pertaining to the Company's business and abide by this Agreement in its entirety.",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "Devote reasonable time and efforts to affairs of the company.",
+    "quote": "Consultant shall devote such time and efforts to the affairs of the Company as is reasonably necessary to render the services contemplated by this Agreement.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay Consultant $250,000,00 cash compensation.",
+    "quote": "As Consultant's entire compensation for its performance under this agreement, the Company shall pay Consultant $250,000,00 cash compensation.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Be solely responsible for all tax returns and payments.",
+    "quote": "The Consultant will be solely responsible for all tax returns and payments required to be filed with or made to any federal, state or local tax authority with respect to the Consultant's performance of services and receipt of fees under this Agreement.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Accept exclusive liability for complying with applicable state and federal laws governing self-employed individuals.",
+    "quote": "The Consultant agrees to accept exclusive liability for complying with all applicable state and federal laws governing self-employed individuals, including obligations such as payment of taxes, social security, disability and other contributions based on fees paid to the Consultant under this Agreement.",
+    "page": 3
+   },
+   {
+    "side": "supplier",
+    "summary": "Indemnify and defend the company against taxes and contributions.",
+    "quote": "The Consultant hereby agrees to indemnify and defend the Company against any and all such taxes or contributions, including penalties and interest.",
+    "page": 3
+   },
+   {
+    "side": "both",
+    "summary": "Keep proprietary information secret and confidential.",
+    "quote": "The Consultant and the Company acknowledge that each will have access to proprietary information regarding the business operations of the other and agree to keep all such information secret and confidential and not to use or disclose any such information to any individual or organization without the non-disclosing Parties prior written consent.",
+    "page": 3
+   },
+   {
+    "side": "both",
+    "summary": "Indemnify, defend, and hold harmless the other party from claims caused by negligent acts or omissions.",
+    "quote": "Each Party (the \"Indemnifying Party\") agrees to indemnify, defend, and hold harmless the other Party (the \"Indemnified Party\") from and against any and all claims, damages, and liabilities, including any and all expense and costs, legal or otherwise, caused by the negligent act or omission of the Indemnifying Party, its subcontractors, agents, or employees, incurred by the Indemnified Party in the investigation and defense of any claim, demand, or action arising out of the work performed under this Agreement; including breach of the Indemnifying Party of this Agreement.",
+    "page": 3
+   },
+   {
+    "side": "supplier",
+    "summary": "Comply with all federal and state laws, not make unauthorized representations, and not use unapproved materials.",
+    "quote": "Consultant covenants and agrees with the Company that, in performing Consulting Services under this Agreement, Consultant will: (a) Comply with all federal and state laws; (b) Not make any representations other than those authorized by the Company; and (c) Not publish, circulate or otherwise use any materials or documents other than materials provided by or otherwise approved by the Company.",
+    "page": 3
+   },
+   {
+    "side": "both",
+    "summary": "Conform all actions to applicable Federal and State securities laws.",
+    "quote": "Each Party agrees that all actions, direct or indirect, taken by it and its respective agents, employees and affiliates in connection with this Agreement and any financing or underwriting hereunder shall conform to all applicable Federal and State securities laws.",
+    "page": 5
+   },
+   {
+    "side": "both",
+    "summary": "Try in good faith to settle disputes by mediation before resorting to arbitration or litigation.",
+    "quote": "If a dispute arises out of or relates to this contract, or the breach thereof, and if the dispute cannot be settled through negotiation, the parties agree first to try in good faith to settle the dispute by mediation administered by the American Arbitration Association under its Commercial Mediation Procedures before resorting to arbitration, litigation, or some other dispute resolution procedure.",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Treat opportunity information as confidential information.",
+    "quote": "The Company further acknowledges and agrees that the identity of the subject Opportunities, and all other information concerning an Opportunity (including without limitation, all mailing information, phone and fax numbers, email addresses and other contact information) introduced hereunder are the property of Consultant, and shall be treated as confidential information by the Company, it affiliates, officers, directors, shareholders, employees, agents, representatives, successors and assigns.",
+    "page": 7
+   },
+   {
+    "side": "buyer",
+    "summary": "Not use opportunity information without prior written approval.",
+    "quote": "The Company shall not use such information, except in the context of any arrangement with Consultant in which Consultant is directly and actively involved, and never without Consultant's prior written approval.",
+    "page": 8
+   },
+   {
+    "side": "buyer",
+    "summary": "Not enter into or arrange any business relationship or contact persons regarding an opportunity except through Consultant.",
+    "quote": "The Company further agrees that neither it nor its employees, affiliates or assigns, shall enter into, or otherwise arrange (either for it/him/herself, or any other person or entity) any business relationship, contact any person regarding such Opportunity, either directly or indirectly, or any of its affiliates, or accept any compensation or advantage in relation to such Opportunity except as directly though Consultant, without the prior written approval of Consultant.",
+    "page": 8
+   }
+  ],
+  "gist": {
+   "text": "Global Technologies retains Timothy Cabrera for consulting services for a $250,000 fee for one year or until completion.",
+   "quotes": [
+    {
+     "quote": "This Consulting Agreement (the \"Agreement\") is made and entered into as of this 2nd day of January 2020, by and between Global Technologies, Ltd (hereinafter the \"Company\"), a Delaware corporation whose address is 501 1st Ave N., Suite 901, St. Petersburg, FL 33701 and Timothy Cabrera (hereinafter the \"Consultant\"), an individual whose address is 11718 SE Federal Hwy., Suite 372, Hobe Sound, FL 33455 (individually, a \"Party\"; collectively, the \"Parties\").",
+     "page": 1
+    },
+    {
+     "quote": "This Agreement shall be in full force and effect commencing on January 2, 2020 and shall remain in effect for one (1) year or until Consultant completes the services requested.",
+     "page": 1
+    },
+    {
+     "quote": "As Consultant's entire compensation for its performance under this agreement, the Company shall pay Consultant $250,000,00 cash compensation.",
+     "page": 2
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "title": "OAKTREECAPITALGROUP,LLC_03_02_2020-EX-10.8-Services Agreement",
+ "reader": "gemini",
+ "seconds": 6.0,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Oaktree Capital Management, L.P.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Oaktree Capital Management, L.P. a Delaware limited partnership of 333 South Grand Avenue, 28th Floor, Los Angeles, CA 90071 (\"Oaktree US\"); and",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Oaktree Capital Management (International) Limited",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Oaktree Capital Management (International) Limited, a private limited company (registered number 11311066) registered in England and Wales of Verde, 10 Bressenden Place, London, SW1E 5DH (the \"Sub-Advisor\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2018-09-25",
+    "currency": null,
+    "quote": "THIS SERVICES AGREEMENT (this \"Agreement\") is made on 25 September 2018",
+    "page": 1
+   },
+   {
+    "key": "expiry_date",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "In relation to each Fund, this Agreement shall terminate on the earlier of (a) the expiration of the term of such Fund or (b) the date, if any, on which Oaktree US (or any affiliate it has substituted in its stead in accordance with such Fund's Fund Agreement) is removed as general partner of such Fund or (c) the Sub-Advisor ceasing to be authorised and regulated by the FCA.",
+    "page": 6
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement may be terminated, either in respect of a Fund or in its entirety, by either Oaktree US or the Sub-Advisor for any reason upon 30 days' written notice to the other.",
+    "page": 6
+   }
+  ],
+  "obligations": [
+   {
+    "side": "supplier",
+    "summary": "Act honestly, with due skill, care and diligence and fairly and in the best interest of the Partnership in carrying out its obligations under this Agreement.",
+    "quote": "The Sub-Advisor shall act honestly, with due skill, care and diligence and fairly and in the best interest of the Partnership in carrying out its obligations under this Agreement and shall use all reasonable endeavours to perform its obligations under this Agreement in accordance with FSMA, the FCA Rules and any other laws, regulations, guidelines and guidance as may be in force from time to time and applicable to the Funds and their business or to the Sub-Advisor (\"Applicable Law\").",
+    "page": 3
+   },
+   {
+    "side": "supplier",
+    "summary": "Maintain proper and complete records relating to the services to be provided under this Agreement for such period of time as may be required under Applicable Law.",
+    "quote": "The Sub-Advisor shall maintain proper and complete records relating to the services to be provided under this Agreement for such period of time as may be required under Applicable Law, including (as applicable, in respect of the relevant Discretionary Funds) records with respect to the acquisition, holding and disposal of securities on behalf of the Funds, details of all brokers used and the aggregate dollar amount of brokerage commission paid in that regard to each broker.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Keep confidential the records and other information pertaining to Oaktree US and the Funds or the investment assets the subject of this Agreement.",
+    "quote": "Except as expressly authorised in this Agreement or as required by Applicable Law, regulation or court order, or as directed by Oaktree US in writing, the Sub-Advisor shall keep confidential the records and other information pertaining to Oaktree US and the Funds or the investment assets the subject of this Agreement (save for any records or information pertaining to the Sub-Advisor's own employees and affiliates, which shall be excluded from the obligations contained in this clause).",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Return to Oaktree US all such records upon termination of this Agreement.",
+    "quote": "Upon termination of this Agreement, the Sub-Advisor shall promptly, upon demand, return to Oaktree US all such records, except that the Sub-Advisor may retain copies for its records as may be required by Applicable Law, regulation or court order, and provided that the Sub-Advisor's confidentiality obligations shall continue in full force and effect with respect to such retained records not within the public domain.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Provide to Oaktree US promptly upon request any information available in the records maintained by the Sub-Advisor relating to the Funds in such form as Oaktree US shall request.",
+    "quote": "The Sub-Advisor shall provide to Oaktree US promptly upon request any information available in the records maintained by the Sub-Advisor relating to the Funds in such form as Oaktree US shall request.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Hold Oaktree US Indemnities harmless and indemnify it for certain Losses under the specified conditions.",
+    "quote": "then the Sub-Advisor will hold Oaktree US Indemnities harmless and indemnify it for such Losses; provided that the Sub-Advisor shall not be liable for actions or omissions to act ordered by Oaktree US to which the Sub-Advisor objected in writing at the time of such order.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Take all reasonable steps within its power to remain an authorised person for the purposes of FSMA in respect of the services to be provided by it hereunder.",
+    "quote": "The Sub-Advisor hereby undertakes to Oaktree US that it will take all reasonable steps within its power to remain an authorised person for the purposes of FSMA in respect of the services to be provided by it hereunder, with a scope of permission which will permit it to carry out its obligations and exercise its powers under this Agreement, and that it will comply with those FCA Rules which apply to the services to be provided hereunder.",
+    "page": 6
+   },
+   {
+    "side": "supplier",
+    "summary": "Co-operate with Oaktree US and take all reasonable steps requested by Oaktree US in making an orderly transition upon termination.",
+    "quote": "Upon the termination of this Agreement, the Sub-Advisor shall co-operate with Oaktree US and take all reasonable steps requested by Oaktree US in making an orderly transition to allow for continuity of management and to ensure that such termination shall not prejudice the completion of transactions already initiated.",
+    "page": 7
+   },
+   {
+    "side": "supplier",
+    "summary": "Deliver to Oaktree US a full account including a statement of all investments then under management forthwith upon termination.",
+    "quote": "The Sub-Advisor shall forthwith upon termination deliver to Oaktree US a full account including a statement of all investments then under management, the income derived therefrom since the last report to Oaktree US, and the value at which they were acquired.",
+    "page": 7
+   },
+   {
+    "side": "supplier",
+    "summary": "Ensure that any documents relating to Oaktree US assets over which it has control are released as soon as practicable to Oaktree US.",
+    "quote": "The Sub-Advisor shall also ensure that any documents relating to Oaktree US assets over which it has control are released as soon as practicable to Oaktree US or (if so instructed by Oaktree US) to any other party as may be specified by Oaktree US.",
+    "page": 7
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay the Sub-Advisor such fees as may be agreed between the parties from time to time.",
+    "quote": "In consideration of the provision of services under this Agreement, Oaktree US will pay the Sub-Advisor such fees as may be agreed between the parties from time to time (the \"Service Fee\").",
+    "page": 3
+   }
+  ],
+  "gist": {
+   "text": "Oaktree US appoints Oaktree International to provide investment management and marketing services for agreed fees, ending upon fund expiration or 30 days notice.",
+   "quotes": [
+    {
+     "quote": "In relation to each Fund, this Agreement shall terminate on the earlier of (a) the expiration of the term of such Fund or (b) the date, if any, on which Oaktree US (or any affiliate it has substituted in its stead in accordance with such Fund's Fund Agreement) is removed as general partner of such Fund or (c) the Sub-Advisor ceasing to be authorised and regulated by the FCA.",
+     "page": 6
+    },
+    {
+     "quote": "This Agreement may be terminated, either in respect of a Fund or in its entirety, by either Oaktree US or the Sub-Advisor for any reason upon 30 days' written notice to the other.",
+     "page": 6
+    }
+   ]
+  }
+ }
+}

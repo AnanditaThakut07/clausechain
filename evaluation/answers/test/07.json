@@ -1,0 +1,177 @@
+{
+ "title": "AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT",
+ "reader": "gemini",
+ "seconds": 7.5,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Mutual Insurance Corporation of America, a Michigan insurance corporation (MICOA)",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Mutual Insurance Corporation of America, a Michigan insurance corporation (MICOA) and Stratton, Cheeseman & Walsh-Nevada, Inc., a Nevada corporation, (\"Agency\"), (sometimes commonly referred to as the Parties) agree as follows:",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Stratton, Cheeseman & Walsh-Nevada, Inc., a Nevada corporation",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Mutual Insurance Corporation of America, a Michigan insurance corporation (MICOA) and Stratton, Cheeseman & Walsh-Nevada, Inc., a Nevada corporation, (\"Agency\"), (sometimes commonly referred to as the Parties) agree as follows:",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "1999-05-25",
+    "currency": null,
+    "quote": "Signed and effective this 25th day of May, 1999.",
+    "page": 7
+   },
+   {
+    "key": "renewal_months",
+    "text": null,
+    "number": 12.0,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement shall terminate, subject to any automatic renewal or extension for one year as required by law, upon either party giving at least one hundred twenty (120) days advance written notice to the other, if not otherwise contrary to applicable law or this Agreement.",
+    "page": 4
+   },
+   {
+    "key": "renewal_notice_days",
+    "text": null,
+    "number": 120.0,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement shall terminate, subject to any automatic renewal or extension for one year as required by law, upon either party giving at least one hundred twenty (120) days advance written notice to the other, if not otherwise contrary to applicable law or this Agreement.",
+    "page": 4
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "Commissions on premiums shall be paid to the Agency within 30 business days of the month in which such premiums are received and recorded by MICOA, subject to deduction by MICOA of any return commissions due from the Agency.",
+    "page": 2
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 120.0,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement shall terminate, subject to any automatic renewal or extension for one year as required by law, upon either party giving at least one hundred twenty (120) days advance written notice to the other, if not otherwise contrary to applicable law or this Agreement.",
+    "page": 4
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Solicit within the State of Nevada, receive and transmit immediately and directly to MICOA, proposals for health care liability insurance contracts for which a commission is specified in the schedule of commissions provided by Exhibit A, attached and as amended or supplemented by such attachments from time to time.",
+    "quote": "1. Solicit within the State of Nevada, receive and transmit immediately and directly to MICOA, proposals for health care liability insurance contracts for which a commission is specified in the schedule of commissions provided by Exhibit A, attached and as amended or supplemented by such attachments from time to time.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Produce and deliver certificates of insurance and written binders in accordance with MICOA underwriting requirements.",
+    "quote": "2. Produce and deliver certificates of insurance and written binders in accordance with MICOA underwriting requirements.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Refrain from accepting or binding any risk or to otherwise obligate MICOA without specific authority from MICOA.",
+    "quote": "The Agency is not authorized to accept or bind any risk or to otherwise obligate MICOA without specific authority from MICOA.",
+    "page": 1
+   },
+   {
+    "side": "both",
+    "summary": "Provide all usual and customary services of an Agency on all policies placed with MICOA.",
+    "quote": "3. Provide all usual and customary services of an Agency on all policies placed with MICOA subject to the following:",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Not undertake or initiate advertising of any nature in connection with business or policies related to MICOA without the approval of MICOA.",
+    "quote": "b. The Agency will not undertake or initiate advertising of any nature in connection with business or policies related to MICOA without the approval of MICOA.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Promptly report all claims and losses of which the Agency has knowledge and properly notify MICOA when the Agency receives notice of the commencement of any related legal action.",
+    "quote": "4. To promptly report all claims and losses of which the Agency has knowledge and properly notify MICOA when the Agency receives notice of the commencement of any related legal action.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Refrain from admitting or denying liability on the part of the company in connection with any claim or lawsuit.",
+    "quote": "Agency shall refrain from admitting or denying liability on the part of the company in connection with any claim or lawsuit.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Not sell any competing professional liability products in Nevada, without the written consent of MICOA.",
+    "quote": "Agency agrees not to sell any competing professional liability products in Nevada, without the written consent of MICOA.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Participate in MICOA's Nevada Market Managers Group activities and attend all scheduled meetings upon request from MICOA.",
+    "quote": "6. Designated Agent representatives upon request from MICOA will be expected to participate in MICOA's Nevada Market Managers Group activities and to attend all scheduled meetings.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Share on a project basis development costs of all promotional materials and some advertising costs related to Nevada sales, provided that all such expenditures or budgets for them are approved by MICOA in writing in advance.",
+    "quote": "7. MICOA will share on a project basis development costs of all promotional materials and some advertising costs related to Nevada sales, provided that all such expenditures or budgets for them are approved by MICOA in writing in advance.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Maintain valid errors and omissions insurance, with minimum limits of $1,000,000 per incident, and a fidelity and electronic crime policy through an insurer, both of which shall contain terms and limits of coverage acceptable to MICOA covering the Agency's solicitors and each of its employees.",
+    "quote": "The Agency will maintain valid errors and omissions insurance, with minimum limits of $1,000,000 per incident, and a fidelity and electronic crime policy through an insurer, both of which shall contain terms and limits of coverage acceptable to MICOA covering the Agency's solicitors and each of its employees.",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide MICOA a copy of each policy.",
+    "quote": "The Agency shall provide MICOA a copy of each policy; doing so on a regular and current basis shall be a precondition to all of Agency's rights under this Agreement, including but not limited to the payment of all earned commissions.",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Return all supplies, including forms and policies furnished by MICOA and any copies or other reproductions of them, to MICOA or its representative upon demand.",
+    "quote": "4. All supplies, including forms and policies furnished by MICOA and any copies or other reproductions of them, shall remain the property of MICOA and shall be returned to MICOA or its representative upon demand.",
+    "page": 4
+   },
+   {
+    "side": "both",
+    "summary": "Properly notify one another upon receiving notice of the commencement of any action related to such liabilities.",
+    "quote": "3. The Agency and MICOA shall properly notify one another upon receiving notice of the commencement of any action related to such liabilities.",
+    "page": 5
+   },
+   {
+    "side": "both",
+    "summary": "Refrain from voluntarily assuming any liability, making any payment, or incurring any expense without the prior written consent of the other except at its own risk and expense.",
+    "quote": "4. Neither party shall, except at its own risk and expense, voluntarily assume any liability, make any payment or incur any expense without the prior written consent of the other.",
+    "page": 5
+   }
+  ],
+  "gist": {
+   "text": "MICOA appoints Stratton, Cheeseman & Walsh-Nevada as exclusive agent for professional liability products in Nevada, with commissions paid per schedule.",
+   "quotes": [
+    {
+     "quote": "Mutual Insurance Corporation of America, a Michigan insurance corporation (MICOA) and Stratton, Cheeseman & Walsh-Nevada, Inc., a Nevada corporation, (\"Agency\"), (sometimes commonly referred to as the Parties) agree as follows:",
+     "page": 1
+    },
+    {
+     "quote": "In return for the exclusive appointment of Agency by MICOA to sell its professional liability products listed on the attached Commission Schedule in Nevada, Agency agrees not to sell any competing professional liability products in Nevada, without the written consent of MICOA.",
+     "page": 1
+    }
+   ]
+  }
+ }
+}

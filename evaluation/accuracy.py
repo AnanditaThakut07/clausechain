@@ -36,6 +36,7 @@ from app.second_look import SKIPPED, second_look  # noqa: E402
 
 SOURCE = "https://raw.githubusercontent.com/TheAtticusProject/cuad/main/data.zip"
 DATA = HERE / "data" / "CUADv1.json"
+SHOWN = HERE.parent / "frontend" / "src" / "accuracy.json"
 SEED = 2027
 SIZES = {"practice": 15, "test": 50}
 SHORTEST, LONGEST = 3_000, 60_000  # characters: about one to twenty pages
@@ -254,4 +255,7 @@ if __name__ == "__main__":
                 for row in result[kind]:
                     print("-", *(str(cell)[:260] for cell in row), sep=" | ")
         rows = {key: value for key, value in result.items() if key not in ("wrong", "misses")}
+        if chosen == "test":
+            # The front page shows this file, so the numbers there are always the measured ones.
+            SHOWN.write_text(json.dumps(rows, indent=1) + "\n")
         print(json.dumps(rows, indent=1))

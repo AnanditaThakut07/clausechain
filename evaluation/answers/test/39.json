@@ -1,0 +1,162 @@
+{
+ "title": "ANIXABIOSCIENCESINC_06_09_2020-EX-10.1-COLLABORATION AGREEMENT",
+ "reader": "gemini",
+ "seconds": 4.4,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Anixa Biosciences, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Collaboration Agreement (the \"Agreement\") is made as of April 14th, 2020 (the \"Effective Date\") by and between Anixa Biosciences, Inc., a Delaware corporation, located at 3150 Almaden Expressway, Suite 250, San Jose, CA 95118, U.S.A. (\"Anixa\"), and OntoChem GmbH, a German limited liability company, located at Blücherstr.",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "OntoChem GmbH",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "and OntoChem GmbH, a German limited liability company, located at Blücherstr. 24, D-06120 Halle (Saale), Germany (\"OntoChem\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2020-04-14",
+    "currency": null,
+    "quote": "This Collaboration Agreement (the \"Agreement\") is made as of April 14th, 2020 (the \"Effective Date\") by and between Anixa Biosciences, Inc., a Delaware corporation, located at 3150 Almaden Expressway, Suite 250, San Jose, CA 95118, U.S.A. (\"Anixa\"), and OntoChem GmbH, a German limited liability company, located at Blücherstr.",
+    "page": 1
+   },
+   {
+    "key": "renewal_notice_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement may be terminated by Anixa, without cause, upon at least thirty (30) days written notice to OntoChem.",
+    "page": 6
+   },
+   {
+    "key": "annual_fee",
+    "text": null,
+    "number": 10000.0,
+    "date": null,
+    "currency": "USD",
+    "quote": "For each Lead Scaffold selected by Anixa, Anixa will pay OntoChem an annual fee of 10,000 U.S. Dollars, payable within thirty (30) days following each anniversary of the date of the Selection Notice, until five (5) years after the first commercial sale of the first product incorporating a compound from such Lead Scaffold, subject to Section 4.3 with respect to any Terminated Scaffold (as defined below).",
+    "page": 4
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "except that the last such payment will be due within thirty (30) days after completion of all activities under the Research Plan; and",
+    "page": 5
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement may be terminated by Anixa, without cause, upon at least thirty (30) days written notice to OntoChem.",
+    "page": 6
+   },
+   {
+    "key": "liability_cap",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": "EUR",
+    "quote": "Financial reimbursements claimed according to such indemnification shall not exceed payments received by OntoChem under this contract.",
+    "page": 14
+   }
+  ],
+  "obligations": [
+   {
+    "side": "supplier",
+    "summary": "Provide all deliverables set forth in the Research Plan.",
+    "quote": "Without limiting the foregoing, OntoChem will (a) provide all deliverables set forth in the Research Plan (each, a \"Deliverable\") and (b) obtain any authorizations, approvals and licenses required for performance of the Research Plan.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Obtain any authorizations, approvals and licenses required for performance of the Research Plan.",
+    "quote": "Without limiting the foregoing, OntoChem will (a) provide all deliverables set forth in the Research Plan (each, a \"Deliverable\") and (b) obtain any authorizations, approvals and licenses required for performance of the Research Plan.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Provide weekly updates regarding progress under the Research Program.",
+    "quote": "OntoChem will provide Anixa with weekly (or more frequently as requested) updates regarding its progress under the Research Program via teleconference, videoconference or e-mail, and the Parties will make appropriate personnel available in a timely manner to discuss and provide feedback in regard to such updates.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Deliver all data generated under the Research Plan in conjunction with each weekly update.",
+    "quote": "In conjunction with each weekly update described in Section 2.2, OntoChem will deliver to Anixa all data generated under the Research Plan since the preceding update.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Respond promptly to reasonable requests for additional information relating to data.",
+    "quote": "In addition, Anixa will have the right to reasonably request additional information relating to such data, and OntoChem will respond to such requests promptly with any such additional information in its possession or control, provided that, for clarity, OntoChem will not be required to perform any new or additional research in order to generate any such additional information.",
+    "page": 2
+   },
+   {
+    "side": "both",
+    "summary": "Maintain complete and accurate records of all activities performed and all Inventions generated under the Research Program.",
+    "quote": "Each Party will maintain complete and accurate records of all activities performed by or on behalf of such Party under the Research Program and all Inventions made or generated by or on behalf of such Party in the performance of the Research Program.",
+    "page": 3
+   },
+   {
+    "side": "supplier",
+    "summary": "Maintain complete and accurate books and accounting records related to out-of-pocket expenses.",
+    "quote": "OntoChem will maintain complete and accurate books and accounting records related to all out-of-pocket expenses incurred in performing the Research Plan.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Furnish any Deliverable or other work product generated to date if the agreement is terminated prior to completion.",
+    "quote": "In addition, if this Agreement is terminated prior to completion of the Research Program, OntoChem will promptly furnish to Anixa any Deliverable or other work product generated to date and not previously provided to Anixa, including work in process.",
+    "page": 7
+   },
+   {
+    "side": "supplier",
+    "summary": "Promptly return or destroy all materials containing the other party's Confidential Information upon expiration or termination.",
+    "quote": "Upon expiration or termination of this Agreement, or upon written request, each Party will promptly return to the other Party, or upon written request of such other Party destroy, all materials containing such other Party's Confidential Information, provided, however, that the Recipient may retain in confidence (a) one archival copy of the Confidential Information of the Discloser in its legal files solely to permit the Recipient to determine compliance with this Agreement and (b) any portion of the Confidential Information of the Discloser which the Recipient is required by applicable law or regulation to retain.",
+    "page": 10
+   },
+   {
+    "side": "both",
+    "summary": "Promptly notify the other party in writing of each Invention made or generated.",
+    "quote": "Each Party will notify the other Party promptly in writing of each Invention made or generated by such Party.",
+    "page": 12
+   },
+   {
+    "side": "both",
+    "summary": "Maintain liability insurance at levels consistent with industry standards.",
+    "quote": "Each Party will maintain liability insurance, with reputable and financially secure insurance carriers, at levels consistent with industry standards based upon such Party's respective activities and indemnification obligations under this Agreement.",
+    "page": 15
+   }
+  ],
+  "gist": {
+   "text": "Anixa and OntoChem collaborate on COVID-19 drug discovery for 100,002 Euros plus expenses, ending upon completion of the research program.",
+   "quotes": [
+    {
+     "quote": "The Parties will diligently perform their respective activities set forth in the Research Plan (such activities, collectively, the \"Research Program\") in accordance with the timelines set forth therein, with the objective of identifying Hit Compounds and Lead Scaffolds that modulate the applicable Target.",
+     "page": 2
+    },
+    {
+     "quote": "Unless earlier terminated in accordance with Section 4.2 or 4.3, this Agreement will be in effect from the Effective Date until completion of the Research Program.",
+     "page": 6
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "title": "RgcResourcesInc_20151216_8-K_EX-10.3_9372751_EX-10.3_Franchise Agreement",
+ "reader": "gemini",
+ "seconds": 7.8,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "TOWN OF VINTON, VIRGINIA",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS AGREEMENT (\"Agreement\"), made and entered into this 17th day of November, 2015, by and between the TOWN OF VINTON, VIRGINIA, a Virginia municipal corporation (\"Grantor\"), and ROANOKE GAS COMPANY, a Virginia corporation (\"Grantee\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "ROANOKE GAS COMPANY",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS AGREEMENT (\"Agreement\"), made and entered into this 17th day of November, 2015, by and between the TOWN OF VINTON, VIRGINIA, a Virginia municipal corporation (\"Grantor\"), and ROANOKE GAS COMPANY, a Virginia corporation (\"Grantee\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2016-01-01",
+    "currency": null,
+    "quote": "The effective date of the Franchise will be January 1, 2016.",
+    "page": 2
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 240.0,
+    "date": null,
+    "currency": null,
+    "quote": "The term of the Franchise shall be twenty (20) years, commencing on January 1, 2016.",
+    "page": 1
+   },
+   {
+    "key": "expiry_date",
+    "text": null,
+    "number": null,
+    "date": "2035-12-31",
+    "currency": null,
+    "quote": "The term of the Franchise shall be twenty (20) years, commencing on January 1, 2016.",
+    "page": 1
+   }
+  ],
+  "obligations": [
+   {
+    "side": "supplier",
+    "summary": "Pay to Grantor a Franchise Fee calculated pursuant to this Section.",
+    "quote": "Grantee shall pay to Grantor a Franchise Fee which shall be calculated pursuant to this Section.",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "Maintain at least one business office within the Territorial Limits of Grantor during the term of this Franchise.",
+    "quote": "Grantee shall during the term of this Franchise maintain at least one business office within the Territorial Limits of Grantor.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Keep the office open at least forty hours per week for the conduct of business between Grantee and its customers.",
+    "quote": "Such office shall be open at least forty (40) hours per week for the conduct of business between Grantee and its customers.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Not discriminate on the basis of race, religion, color, sex, national origin, age, disability, or any other basis prohibited by state law relating to discrimination in employment.",
+    "quote": "Grantee shall not discriminate on the basis of race, religion, color, sex, national origin, age, disability, or any other basis prohibited by state law relating to discrimination in employment, except where there is a bona fide occupational qualification reasonably necessary to the normal operation of the Grantee.",
+    "page": 2
+   }
+  ],
+  "gist": {
+   "text": "Roanoke Gas Company supplies a gas franchise for a calculated fee over a twenty-year term ending December 31, 2035.",
+   "quotes": [
+    {
+     "quote": "1. GRANT. Grantor hereby grants to Grantee and Grantee hereby accepts a franchise to construct, reconstruct, operate, maintain, repair, and extend a Gas Distribution System within Grantor's Territorial Limits in accordance with the terms and conditions set forth below (\"Franchise\").",
+     "page": 1
+    },
+    {
+     "quote": "The term of the Franchise shall be twenty (20) years, commencing on January 1, 2016.",
+     "page": 1
+    }
+   ]
+  }
+ }
+}

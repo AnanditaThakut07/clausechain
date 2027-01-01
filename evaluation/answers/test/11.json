@@ -1,0 +1,244 @@
+{
+ "title": "EUROPEANMICROHOLDINGSINC_03_06_1998-EX-10.6-DISTRIBUTOR AGREEMENT",
+ "reader": "gemini",
+ "seconds": 7.1,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "WatchGuard Technologies, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement is made and entered into effective as of November 5, 1997 (the \"effective Date), by and between WatchGuard Technologies, Inc., a Delaware corporation (\"WGT\"), and European Micro (\"Distributor\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "European Micro",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement is made and entered into effective as of November 5, 1997 (the \"effective Date), by and between WatchGuard Technologies, Inc., a Delaware corporation (\"WGT\"), and European Micro (\"Distributor\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "1997-11-05",
+    "currency": null,
+    "quote": "This Agreement is made and entered into effective as of November 5, 1997 (the \"effective Date), by and between WatchGuard Technologies, Inc., a Delaware corporation (\"WGT\"), and European Micro (\"Distributor\").",
+    "page": 1
+   },
+   {
+    "key": "expiry_date",
+    "text": null,
+    "number": null,
+    "date": "1997-09-30",
+    "currency": null,
+    "quote": "The Term will commence on the Effective Date of this Agreement and will remain in effect, unless sooner terminated under paragraphs 5.2, 5.3, or 5.4, until the termination date specified in Exhibit A.",
+    "page": 5
+   },
+   {
+    "key": "renewal_months",
+    "text": null,
+    "number": 12.0,
+    "date": null,
+    "currency": null,
+    "quote": "The Term will automatically renew for successive additional periods of one (1) year each, provided that: (a) Distributor has made all Guaranteed Minimum Purchases and has complied with the marketing requirements under paragraph 4.1(b); (b) the parties have agreed in writing upon the Guaranteed Minimum Purchase amounts and Product price discounts for the next subsequent one (1) year renewal period; (c) neither party provided the other party with notice of such party's intention not to renew this Agreement at least thirty (30) days prior to any year's Expiration Date; and (d) neither party provided the other party with such notice as may be required pursuant to paragraphs 5.2, 5.3 or 5.4.",
+    "page": 5
+   },
+   {
+    "key": "renewal_notice_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "The Term will automatically renew for successive additional periods of one (1) year each, provided that: (a) Distributor has made all Guaranteed Minimum Purchases and has complied with the marketing requirements under paragraph 4.1(b); (b) the parties have agreed in writing upon the Guaranteed Minimum Purchase amounts and Product price discounts for the next subsequent one (1) year renewal period; (c) neither party provided the other party with notice of such party's intention not to renew this Agreement at least thirty (30) days prior to any year's Expiration Date; and (d) neither party provided the other party with such notice as may be required pursuant to paragraphs 5.2, 5.3 or 5.4.",
+    "page": 5
+   },
+   {
+    "key": "annual_fee",
+    "text": null,
+    "number": 25000.0,
+    "date": null,
+    "currency": "USD",
+    "quote": "SUPPORT FEE:                                       $25,000 per year",
+    "page": 8
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "Distributor will pay WGT the full amount invoiced within thirty (30) days after the date of WGT's invoice, unless provided otherwise on the applicable invoice, in the lawful money of the United States of America to WGT by wire transfer of immediately available funds to WGT's bank account number 1141139, at the Commerce Bank of Washington, 601 Union Street, Suite 3600, Seattle, WA 98101, ABA routing number 125008013.",
+    "page": 3
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "(c)  for convenience whether or not extended beyond the Initial Term, provided      Distributor gives WGT thirty (30) days' advance written notice and, within      such thirty (30) day period, Distributor pays to WGT a lump-sum payment      equal to fifty (50%) of the unpaid balance of cumulative Guaranteed Minimum      Purchase amounts.",
+    "page": 6
+   },
+   {
+    "key": "liability_cap",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "EXCEPT AS PROVIDED IN PARAGRAPH 15, WGT'S LIABILITY(WHETHER IN CONTRACT, WARRANTY, TORT (INCLUDING NEGLIGENCE WHETHER ACTIVE, PASSIVE, IMPUTED), PRODUCT LIABILITY, STRICT LIABILITY OR OTHER THEORY) UNDER THIS AGREEMENT OR WITH REGARD TO ANY PRODUCT OR OTHER ITEMS FURNISHED UNDER THIS AGREEMENT WILL IN NO EVENT EXCEED THE COMPENSATION PAID TO WGT CONCERNING SUCH PRODUCT UNDER THIS AGREEMENT.",
+    "page": 17
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Pay the Support Fee annually by invoice from WGT on the anniversary of the execution of the Agreement.",
+    "quote": "Payment of the Support Fee is due and payable upon execution of this Agreement by wire transfer of immediately payable funds to the bank and account set forth in paragraph 3.4, and then annually by invoice from WGT on the anniversary of the execution of the Agreement.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay WGT the full amount invoiced within thirty days after the date of WGT's invoice.",
+    "quote": "Distributor will pay WGT the full amount invoiced within thirty (30) days after the date of WGT's invoice, unless provided otherwise on the applicable invoice, in the lawful money of the United States of America to WGT by wire transfer of immediately available funds to WGT's bank account number 1141139, at the Commerce Bank of Washington, 601 Union Street, Suite 3600, Seattle, WA 98101, ABA routing number 125008013.",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Submit each order at least thirty days in advance of the delivery date set forth in each order.",
+    "quote": "Distributor shall submit such order at least thirty (30) days in advance of the delivery date set forth in each order.",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Use its best efforts aggressively to develop sales of the Product in the Territory.",
+    "quote": "Distributor will use its best efforts aggressively to develop sales of the Product in the Territory.",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Keep on hand a reasonable inventory of the Product sufficient to allow for prompt delivery of the Product to resellers.",
+    "quote": "(a)  keep on hand a reasonable inventory of the Product sufficient to allow for      prompt delivery of the Product to resellers;",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Establish a program to market the Product, including participating regularly in local and regional trade shows.",
+    "quote": "(b)  establish a program to market the Product, including, but not limited to,      participating regularly in local and regional trade shows, conventions or      like events in the Territory, and conducting regular local promotional and      other marketing efforts for the Product;",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide quality product support to resellers, including appropriate installation and application advice.",
+    "quote": "(c)  provide quality product support to resellers, including, but not limited      to, providing appropriate installation and application advice and prompt      follow-up service and advice to resellers of the Product upon request;",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide a support center to resellers, including a hotline service to answer reseller questions.",
+    "quote": "(d) provide a support center to resellers, including, but not limited to, a      hotline service to answer reseller questions and to receive and track      complaints and any reports of claimed errors in the Product;",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide quality product technical and sales training to resellers.",
+    "quote": "(e)  provide quality product technical and sales training to resellers;",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Respond promptly to sales leads or referrals furnished by WGT or by other distributors.",
+    "quote": "(f)  respond promptly to sales leads or referrals furnished by WGT or by other      distributors or dealers of WGT;",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Have a designated number of employees attend technical and sales training programs as set forth in Exhibit C.",
+    "quote": "(g)  have a designated number of employees attend such technical and sales      training programs as set forth in Exhibit C;",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Maintain and furnish periodically complete and accurate records of each sale or other distribution of each Product.",
+    "quote": "(h)  maintain and furnish periodically, as WGT may reasonably request, complete      and accurate records of each sale or other distribution of each Product      sold or distributed by Distributor under this Agreement;",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Promptly advise WGT of each complaint that Distributor may receive or becomes aware of concerning the Product.",
+    "quote": "(i)  promptly advise WGT of each complaint that Distributor may receive or      becomes aware of concerning the Product or any portion thereof (including,      but not limited to, warranty claims).",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Secure and maintain, in the name of WGT, any and all registrations, permits, licenses, and approvals required.",
+    "quote": "(j)  secure and maintain, in the name of WGT, any and all registrations,      permits, licenses, approvals and other governmental actions required to      import, handle, market, sell, demonstrate, use and distribute the Product      in the Territory, provide to WGT quarterly progress reports on such action,      and provide WGT copies of all registrations, permits, licenses, approvals,      certificates, correspondence and other documentation related to such      action;",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Hire, train, coordinate and maintain a qualified staff of sufficient size as necessary.",
+    "quote": "(k)  hire, train, coordinate and maintain a qualified staff of sufficient size      and with a level and mix of capabilities as are reasonably necessary to      accomplish the goals contemplated under this Agreement;",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Avoid deceptive, misleading or unethical conduct which are or might be detrimental to WGT or its Product.",
+    "quote": "(l)  avoid deceptive, misleading or unethical conduct which are or might be      detrimental to WGT or its Product, and refrain from making any      representation, warranty or guarantee to any reseller with respect to      specifications, features or capabilities of the Product that is      inconsistent with the literature distributed by WGT or this Agreement;",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Conduct its business in a manner under its own control, provided that Distributor will at all times comply with all applicable laws and regulations.",
+    "quote": "(m)  conduct its business in a manner under its own control, provided that      Distributor will at all times comply with all applicable laws and      regulations and will not engage in, or permit its employees or agents to      engage in, any activities or practices which could reflect negatively upon      the reputation or prospects of WGT or the Product or expose WGT to any      liability of any nature whatsoever; and",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Provide Distributor with sixty days advance notice in the event that it discontinues production of any Product.",
+    "quote": "(a)  provide Distributor with sixty (60) days advance notice in the event that      it discontinues production of any Product;",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Provide Distributor with the training and product support services described in Exhibit C.",
+    "quote": "(b)  provide Distributor with the training and product support services      described in Exhibit C; and",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Furnish Distributor with such demonstration Product, promotional literature, data, and information as WGT deems appropriate.",
+    "quote": "(c)  furnish Distributor with such demonstration Product, promotional      literature, data, information and other items as WGT deems appropriate for      Distributor's promotion, marketing and sale of the Product.",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Furnish WGT with a rolling revised forecast of Product orders at least fifteen days before the beginning of each Quarter.",
+    "quote": "At least fifteen (15) days before the beginning of each Quarter during the Term, Distributor will furnish WGT with a rolling revised forecast of Product orders for the remainder of the Term.",
+    "page": 5
+   }
+  ],
+  "gist": {
+   "text": "European Micro distributes WatchGuard products for $25,000 per year, renewing annually on September 30 unless notice is given.",
+   "quotes": [
+    {
+     "quote": "SUPPORT FEE:                                       $25,000 per year",
+     "page": 8
+    },
+    {
+     "quote": "TERMINATION DATE:                                           September 30, 1997",
+     "page": 9
+    },
+    {
+     "quote": "The Term will automatically renew for successive additional periods of one (1) year each, provided that: (a) Distributor has made all Guaranteed Minimum Purchases and has complied with the marketing requirements under paragraph 4.1(b); (b) the parties have agreed in writing upon the Guaranteed Minimum Purchase amounts and Product price discounts for the next subsequent one (1) year renewal period; (c) neither party provided the other party with notice of such party's intention not to renew this Agreement at least thirty (30) days prior to any year's Expiration Date; and (d) neither party provided the other party with such notice as may be required pursuant to paragraphs 5.2, 5.3 or 5.4.",
+     "page": 5
+    }
+   ]
+  }
+ }
+}

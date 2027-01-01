@@ -1,0 +1,54 @@
+{
+ "set": "test",
+ "contracts": 50,
+ "of": 50,
+ "median_characters": 21469,
+ "median_seconds": 5.5,
+ "facts_from_ai": 276,
+ "quotes_not_in_contract": 3,
+ "sent_to_a_person": 70,
+ "found_by_second_look": 23,
+ "shown": {
+  "party": 95,
+  "effective_date": 37,
+  "expiry_date": 4,
+  "term_months": 21,
+  "renewal_months": 9,
+  "renewal_notice_days": 13,
+  "exit_notice_days": 13
+ },
+ "right": {
+  "party": 95,
+  "effective_date": 34,
+  "expiry_date": 4,
+  "term_months": 19,
+  "renewal_months": 9,
+  "renewal_notice_days": 10,
+  "exit_notice_days": 9
+ },
+ "asked": {
+  "Who signed it": 50,
+  "When it starts": 35,
+  "When it ends": 38,
+  "How it renews": 15,
+  "Liability limit": 22,
+  "Notice to stop renewal": 9,
+  "Notice to leave early": 13
+ },
+ "found": {
+  "Who signed it": 48,
+  "When it starts": 24,
+  "When it ends": 22,
+  "How it renews": 10,
+  "Notice to stop renewal": 9,
+  "Notice to leave early": 9
+ },
+ "shown_to_a_person": {
+  "Liability limit": 17,
+  "When it starts": 7,
+  "When it ends": 11,
+  "Notice to leave early": 3,
+  "How it renews": 1
+ },
+ "date": "2027-01-01"
+}

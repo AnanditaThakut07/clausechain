@@ -1,0 +1,153 @@
+{
+ "title": "ArtaraTherapeuticsInc_20200110_8-K_EX-10.5_11943350_EX-10.5_License Agreement",
+ "reader": "gemini",
+ "seconds": 4.6,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "ArTara, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Sponsored Research and License Agreement (this \"Agreement\") is entered into on November 28, 2018 (the \"Effective Date\"), by and between ArTara, Inc. located at 1 Little West 12t h Street, New York, NY 10014 (\"ArTara\"), and The University of Iowa, located at c/o Division of Sponsored Programs, 2 Gilmore Hall, Iowa City, IA 52242 (\"University\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "The University of Iowa",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Sponsored Research and License Agreement (this \"Agreement\") is entered into on November 28, 2018 (the \"Effective Date\"), by and between ArTara, Inc. located at 1 Little West 12t h Street, New York, NY 10014 (\"ArTara\"), and The University of Iowa, located at c/o Division of Sponsored Programs, 2 Gilmore Hall, Iowa City, IA 52242 (\"University\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2018-11-28",
+    "currency": null,
+    "quote": "This Sponsored Research and License Agreement (this \"Agreement\") is entered into on November 28, 2018 (the \"Effective Date\"), by and between ArTara, Inc. located at 1 Little West 12t h Street, New York, NY 10014 (\"ArTara\"), and The University of Iowa, located at c/o Division of Sponsored Programs, 2 Gilmore Hall, Iowa City, IA 52242 (\"University\").",
+    "page": 1
+   },
+   {
+    "key": "annual_fee",
+    "text": null,
+    "number": 30000.0,
+    "date": null,
+    "currency": "USD",
+    "quote": "During the term of the Project in accordance with the Project Plan, ArTara will provide thirty thousand dollars (US $30,000) per year in funding for the Project, taking into consideration the time spent by University employees required for the Project.",
+    "page": 5
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement may be terminated by ArTara upon thirty (30) days prior written notice to University.",
+    "page": 12
+   }
+  ],
+  "obligations": [
+   {
+    "side": "supplier",
+    "summary": "Retain all Program Data for the sooner to occur of a New Drug Application for the Product being approved or ten years from the Effective Date.",
+    "quote": "University will retain all Program Data for the sooner to occur of a New Drug Application (NDA) for the Product being approved or ten (10) years from the Effective Date.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Assist ArTara in responding to requests for data or access to source data from Regulatory Authorities.",
+    "quote": "University will assist ArTara in responding to such requests for data or access to source data from Regulatory Authorities.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Provide ArTara with a copy of any proposed Publication for review and comment at least thirty days prior to submission thereof for publication.",
+    "quote": "University and/or Principal Investigator shall provide ArTara with a copy of any proposed Publication for review and comment at least […***…] prior to submission thereof for publication.",
+    "page": 8
+   },
+   {
+    "side": "supplier",
+    "summary": "Refrain from submitting such Publication for a maximum of ninety days from date of receipt of such objection in order for ArTara to file patent applications.",
+    "quote": "In the event that ArTara makes such objection, University and/or Principal Investigator shall refrain from submitting such Publication for a maximum of […***…] from date of receipt of such objection in order for ArTara to file patent application(s) directed to patentable subject matter contained in the proposed Publication.",
+    "page": 9
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide thirty thousand dollars per year in funding for the Project.",
+    "quote": "During the term of the Project in accordance with the Project Plan, ArTara will provide thirty thousand dollars (US $30,000) per year in funding for the Project, taking into consideration the time spent by University employees required for the Project.",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Notify University of such requests from Regulatory Authorities as soon as is practicable.",
+    "quote": "ArTara agrees to notify University of such requests as soon as is practicable.",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay a one-time approval milestone to University within forty-five days of an approval of the TARA-002 BLA by the FDA.",
+    "quote": "Within forty-five (45) days of an approval of the TARA-002 BLA by the FDA, ArTara will pay a one- time approval milestone to University pursuant to the usefulness of the Program Data in TARA-002's BLA filing, as set forth below:",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay tiered Royalties based on annual Net Sales of Product in the Indication no later than sixty days following the close of each calendar quarter.",
+    "quote": "ArTara will, no later than […***…] following the close of each calendar quarter, pay tiered Royalties based on annual Net Sales of Product in the Indication as set forth below:",
+    "page": 6
+   },
+   {
+    "side": "buyer",
+    "summary": "Make milestone payments no later than sixty days following the close of the calendar quarter in which each milestone is reached.",
+    "quote": "In the event that Annual Net Sales, as detailed in Section 3.3, surpass certain thresholds, ArTara will make the following payments no later than […***…] following the close of the calendar quarter in which each milestone is reached as set forth below:",
+    "page": 6
+   },
+   {
+    "side": "buyer",
+    "summary": "Add all applicable wire transfer fees to wire transfer payments.",
+    "quote": "ArTara will add all applicable wire transfer fees to wire transfer payments.",
+    "page": 7
+   },
+   {
+    "side": "buyer",
+    "summary": "Return such Confidential Information to Disclosing Party with the exception of one copy in the event the Disclosing Party requests in writing the return of Confidential Information.",
+    "quote": "In the event the Disclosing Party requests in writing the return of Confidential Information, the Receiving Party shall return such Confidential Information to Disclosing Party with the exception of one copy, which may be retained for archival purposes.",
+    "page": 8
+   },
+   {
+    "side": "buyer",
+    "summary": "Obtain and maintain commercial general liability insurance with a reputable and financially secure insurance carrier prior to clinical testing.",
+    "quote": "ArTara, Affiliates, and sublicensees will obtain and maintain commercial general liability insurance with a reputable and financially secure insurance carrier prior to clinical testing, making, using, importing, offering to sell, or selling any licensed Product or engaging in any other act involving any licensed Product or the patent rights, if such act could possibly create risk of a claim against University Indemnitees for personal injury or property damage.",
+    "page": 11
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide University with a certificate of insurance and notices of subsequent renewals at University's request no more than annually.",
+    "quote": "At University's request, such request to be made no more than annually, ArTara will provide University with a certificate of insurance and notices of subsequent renewals for its insurance and that of Affiliates extended rights under this Agreement and of sublicensees.",
+    "page": 11
+   },
+   {
+    "side": "both",
+    "summary": "Maintain in confidence and not use any know-how, data, processes, techniques, formulas, test data and other information disclosed by the other Party during the term of this Agreement and for a period of seven years after its termination or expiration.",
+    "quote": "During the term of this Agreement and for a period of seven (7) years after its termination or expiration each Party (the \"Receiving Party\") shall maintain in confidence and, except as authorized by this Agreement, not use any know-how, data, processes, techniques, formulas, test data and other information disclosed by the other Party (the \"Disclosing Party\") and which for any of the foregoing, if written, is marked \"Confidential\" by the Disclosing Party or, if verbal or visual, is identified in writing as \"Confidential\" at the time of disclosure and reduced to writing by the Disclosing Party within thirty (30) days of the verbal or visual disclosure (\"Confidential Information\").",
+    "page": 8
+   }
+  ],
+  "gist": {
+   "text": "ArTara licenses program data and research from The University of Iowa for an annual fee of $30,000 plus milestones and royalties, ending when terminated.",
+   "quotes": [
+    {
+     "quote": "During the term of the Project in accordance with the Project Plan, ArTara will provide thirty thousand dollars (US $30,000) per year in funding for the Project, taking into consideration the time spent by University employees required for the Project.",
+     "page": 5
+    },
+    {
+     "quote": "This Agreement may be terminated by ArTara upon thirty (30) days prior written notice to University.",
+     "page": 12
+    }
+   ]
+  }
+ }
+}

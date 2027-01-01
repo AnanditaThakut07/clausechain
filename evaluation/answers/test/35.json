@@ -1,0 +1,106 @@
+{
+ "title": "HOLIDAYRVSUPERSTORESINC_04_15_2002-EX-10.13-ENDORSEMENT AGREEMENT",
+ "reader": "gemini",
+ "seconds": 5.7,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Holiday RV Superstores, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement is made as of the 20th day of March 2002, by and between Holiday RV Superstores, Inc., d/b/a Recreation USA (the \"Company\"), a Delaware corporation having its principal office at 200 East Broward Boulevard, Suite 920, Ft. Lauderdale, Florida 33301, and Affinity Group, Inc. (\"AGI\"), a Delaware corporation having its principal office located at 2575 Vista Del Mar Drive, Ventura, California 93001 (each a \"Party\" and collectively the \"Parties\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Affinity Group, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement is made as of the 20th day of March 2002, by and between Holiday RV Superstores, Inc., d/b/a Recreation USA (the \"Company\"), a Delaware corporation having its principal office at 200 East Broward Boulevard, Suite 920, Ft. Lauderdale, Florida 33301, and Affinity Group, Inc. (\"AGI\"), a Delaware corporation having its principal office located at 2575 Vista Del Mar Drive, Ventura, California 93001 (each a \"Party\" and collectively the \"Parties\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2002-03-20",
+    "currency": null,
+    "quote": "This Agreement is made as of the 20th day of March 2002, by and between Holiday RV Superstores, Inc., d/b/a Recreation USA (the \"Company\"), a Delaware corporation having its principal office at 200 East Broward Boulevard, Suite 920, Ft. Lauderdale, Florida 33301, and Affinity Group, Inc. (\"AGI\"), a Delaware corporation having its principal office located at 2575 Vista Del Mar Drive, Ventura, California 93001 (each a \"Party\" and collectively the \"Parties\").",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 36.0,
+    "date": null,
+    "currency": null,
+    "quote": "Unless otherwise provided for in this Agreement, the term of this Agreement shall be three years, commencing on the date of this Agreement and expiring on the third anniversary date of this Agreement (the \"Termination Date\").",
+    "page": 2
+   },
+   {
+    "key": "expiry_date",
+    "text": null,
+    "number": null,
+    "date": "2005-03-20",
+    "currency": null,
+    "quote": "Unless otherwise provided for in this Agreement, the term of this Agreement shall be three years, commencing on the date of this Agreement and expiring on the third anniversary date of this Agreement (the \"Termination Date\").",
+    "page": 2
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "In the event that the Company desires to terminate the Agreement prior to the Termination Date, it shall provide AGI with at least 60 days prior written notice of its intention to terminate this Agreement and this Agreement shall so terminate following the expiration of this 60-day period, without any further responsibility by either Party except as provided in Section 5.",
+    "page": 2
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Give AGI at least ten business days prior written notice and description of intended use by the Company of the Trademark and the Good Sam name and logo.",
+    "quote": "Therefore, the Company shall give AGI at least ten business days prior written notice and description of intended use by the Company of the Trademark and the Good Sam name and logo, and the Company's use of the Trademarks and the Good Sam name and logo is subject to approval of AGI.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Cease all uses of the Trademarks and the Good Sam logo and name in any fashion upon the termination of this Agreement.",
+    "quote": "Upon the termination of this Agreement, whether by expiration of its term pursuant to Paragraph 6A or otherwise, the Company shall cease all uses of the Trademarks and the Good Sam logo and name in any fashion.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay to AGI a fee in the amount of $1,500,000 concurrently with the execution of this Agreement.",
+    "quote": "As consideration of Endorsement, concurrently with the execution of this Agreement, the Company shall pay to AGI a fee in the amount of $1,500,000.",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Submit to AGI for its review and comment the proposed public announcement or description at least three business days prior to the dissemination of any such public announcement or filing containing the above-required description.",
+    "quote": "At least three business days prior to the dissemination of any such public announcement or filing containing the above-required description, the Company shall submit to AGI for its review and comment the proposed public announcement or description.",
+    "page": 4
+   }
+  ],
+  "gist": {
+   "text": "Holiday RV Superstores licenses the Good Sam name from Affinity Group for $1,500,000 for three years ending March 20, 2005.",
+   "quotes": [
+    {
+     "quote": "This Agreement is made as of the 20th day of March 2002, by and between Holiday RV Superstores, Inc., d/b/a Recreation USA (the \"Company\"), a Delaware corporation having its principal office at 200 East Broward Boulevard, Suite 920, Ft. Lauderdale, Florida 33301, and Affinity Group, Inc. (\"AGI\"), a Delaware corporation having its principal office located at 2575 Vista Del Mar Drive, Ventura, California 93001 (each a \"Party\" and collectively the \"Parties\").",
+     "page": 1
+    },
+    {
+     "quote": "Unless otherwise provided for in this Agreement, the term of this Agreement shall be three years, commencing on the date of this Agreement and expiring on the third anniversary date of this Agreement (the \"Termination Date\").",
+     "page": 2
+    },
+    {
+     "quote": "As consideration of Endorsement, concurrently with the execution of this Agreement, the Company shall pay to AGI a fee in the amount of $1,500,000.",
+     "page": 3
+    }
+   ]
+  }
+ }
+}

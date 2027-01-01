@@ -1,0 +1,189 @@
+{
+ "title": "LECLANCHÉ S.A. - JOINT DEVELOPMENT AND MARKETING AGREEMENT",
+ "reader": "gemini",
+ "seconds": 5.2,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "LECLANCHÉ S.A.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "LECLANCHÉ S.A., being a company organized and existing under the laws of Switzerland, having its registered office at Avenue des Sports 42, 1400 Yverdon-les-Bains, Switzerland (\"Leclanché\"), and",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "OAK RIDGE ENERGY TECHNOLOGIES INC",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "OAK RIDGE ENERGY TECHNOLOGIES INC, being a company organized and existing under the laws of United States of America, having its registered office at 751 North Drive, Suite 9, Melbourne, FL 32934, United States (\"Oak Ridge\"),",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2014-04-06",
+    "currency": null,
+    "quote": "This AGREEMENT is made on April 6, 2014, (\"Effective Date\" between:",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 12.0,
+    "date": null,
+    "currency": null,
+    "quote": "Subject to Article 22.2, this Agreement shall remain in force for an Initial Period of 1 year, which may be renewed by mutual consent for such period as the Parties may agree (\"Term\"), unless it is terminated earlier in accordance with this Agreement or for any of the following reasons:",
+    "page": 9
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "In the absence of a specific payment schedule, all payment terms are 30 days net from date of invoice.",
+    "page": 5
+   }
+  ],
+  "obligations": [
+   {
+    "side": "both",
+    "summary": "Work together to better evaluate the market opportunities in the United States.",
+    "quote": "The Parties shall work together to better evaluate the market opportunities in the United States.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Bear the costs of Mr Srivastava.",
+    "quote": "The costs of Mr Srivastava shall be borne by Oak Ridge.",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Be responsible for developing the sales and marketing for the Products and Services.",
+    "quote": "Oak Ridge shall be responsible for developing the sales and marketing for the Products and Services;",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Dedicate sales and marketing personnel to develop the market.",
+    "quote": "Oak Ridge shall dedicate sales and marketing personnel to develop the market;",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Identify commercial opportunities and work with Leclanché to qualify these opportunities and prepare bids and quotations as necessary.",
+    "quote": "Oak Ridge shall identify commercial opportunities and work with Leclanché to qualify these opportunities and prepare bids and quotations as necessary;",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Participate at fairs and events and generally undertake all promotional activities that are required in order to promote the product.",
+    "quote": "Oak Ridge shall participate at fairs and events and generally undertake all promotional activities that are required in order to promote the product;",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Maintain a regular watch on market developments and share this with Leclanché on a regular basis.",
+    "quote": "Oak Ridge shall maintain a regular watch on market developments and shall share this with Leclanché on a regular basis;",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Maintain a first level technical support capability to address customer requirements and deal with any field issues expeditiously.",
+    "quote": "Oak Ridge shall maintain a first level technical support capability to address customer requirements and deal with any field issues expeditiously;",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Arrange product liability and warranty insurance.",
+    "quote": "Oak Ridge shall arrange product liability and warranty insurance.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Supply the Products and Services.",
+    "quote": "Leclanché shall supply the Products and Services;",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Provide training and documentation.",
+    "quote": "Leclanché shall provide training and documentation;",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Work with Oak Ridge to examine what elements of the Products and Services can be supplied locally by Oak Ridge.",
+    "quote": "Leclanché shall work with Oak Ridge to examine what elements of the Products and Services can be supplied locally by Oak Ridge (e.g. assembly of pre- designed modules);",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Generally support the commercial efforts of Oak Ridge in furtherance of the promotion and sales of the Products and Services.",
+    "quote": "Leclanché shall generally support the commercial efforts of Oak Ridge in furtherance of the promotion and sales of the Products and Services;",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Define the warranty conditions for the Products and Services and work with Oak Ridge to provide the information necessary to secure product liability and warranty insurance cover.",
+    "quote": "Leclanché shall define the warranty conditions for the Products and Services and work with Oak Ridge to provide the information necessary to secure product liability and warranty insurance cover.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Assist Oak Ridge in preparing and submitting commercial bids.",
+    "quote": "Leclanché shall assist Oak Ridge in preparing and submitting commercial bids.",
+    "page": 4
+   },
+   {
+    "side": "both",
+    "summary": "Undertake to work exclusively with each other on specific market opportunities qualified together.",
+    "quote": "the Parties shall undertake to work exclusively with each other on such opportunities;",
+    "page": 4
+   },
+   {
+    "side": "both",
+    "summary": "Share information as is reasonably necessary to ensure that there is no confusion in the market how customer requirements are addressed.",
+    "quote": "The Parties shall nonetheless share information as is reasonably necessary to ensure that there is no confusion in the market how customer requirements are addressed.",
+    "page": 4
+   },
+   {
+    "side": "both",
+    "summary": "Keep strictly secret and confidential any and all confidential information relating to each other's business and/or to the contents of this Agreement.",
+    "quote": "The Parties shall keep strictly secret and confidential any and all confidential information relating to each other's business and/or to the contents of this Agreement and shall not, in any manner whatsoever, disclose or permit any of its agents, representatives, employees, attorneys, accountants or advisors to disclose any confidential information to any person or entity whatsoever without the prior written consent of the other Party.",
+    "page": 5
+   },
+   {
+    "side": "both",
+    "summary": "Not solicit or interfere with employees during the term and for two years following termination.",
+    "quote": "Both Parties agree that during the Term of this Agreement and for a period of two (2) years following the termination, both Parties will not (i) solicit, encourage, or take any other action, which is intended, directly or indirectly, to induce any employee to terminate his or her employment with a Party; or (ii) interfere in any manner with the contractual or employment relationship between the Parties and any their employees.",
+    "page": 5
+   },
+   {
+    "side": "both",
+    "summary": "Comply with all relevant laws and regulations applicable to market trading during the term and for 12 months thereafter.",
+    "quote": "agree to comply with all relevant laws and regulations applicable to market trading during the term of this Agreement and for a period of 12 months thereafter, and in particular agrees not to:",
+    "page": 7
+   }
+  ],
+  "gist": {
+   "text": "Leclanché and Oak Ridge agree to jointly develop and market battery products and services for a term of one year.",
+   "quotes": [
+    {
+     "quote": "JOINT DEVELOPMENT AND MARKETING AGREEMENT",
+     "page": 1
+    },
+    {
+     "quote": "Subject to Article 22.2, this Agreement shall remain in force for an Initial Period of 1 year, which may be renewed by mutual consent for such period as the Parties may agree (\"Term\"), unless it is terminated earlier in accordance with this Agreement or for any of the following reasons:",
+     "page": 9
+    }
+   ]
+  }
+ }
+}

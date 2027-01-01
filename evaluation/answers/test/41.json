@@ -1,0 +1,87 @@
+{
+ "title": "LohaCompanyltd_20191209_F-1_EX-10.16_11917878_EX-10.16_Supply Agreement",
+ "reader": "gemini",
+ "seconds": 4.6,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Shenzhen LOHAS Supply Chain Management Co., Ltd.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "The buyer/End-User: Shenzhen LOHAS Supply Chain Management Co., Ltd.",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "The Contract is valid for 5 years, beginning from and ended on .",
+    "page": 6
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "The Buyer shall open an irrevocable letter of credit with the bank within 30 days after signing the contract, in favor of the Seller, for 100% value of the total contract value.",
+    "page": 3
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Open an irrevocable letter of credit with the bank within 30 days after signing the contract.",
+    "quote": "The Buyer shall open an irrevocable letter of credit with the bank within 30 days after signing the contract, in favor of the Seller, for 100% value of the total contract value.",
+    "page": 3
+   },
+   {
+    "side": "supplier",
+    "summary": "Cover the goods for 110% invoice value against All Risks and War Risk.",
+    "quote": "To be covered by the Seller for 110% invoice value against All Risks and War Risk.",
+    "page": 3
+   },
+   {
+    "side": "supplier",
+    "summary": "Inform the buyers by cable or letter of the estimated date of delivery 3 days before the time of delivery.",
+    "quote": "In case the goods are to be dispatched by parcel post/sea-freight, the Sellers shall, 3 days before the time of delivery, inform the Buyers by cable/letter of the estimated date of delivery, Contract No., commodity, invoiced value, etc.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Advise the buyers by cable or letter of the Contract No., commodity, invoiced value and date of dispatch immediately after dispatch of the goods.",
+    "quote": "The sellers shall, immediately after dispatch of the goods, advise the Buyers by cable/letter of the Contract No., commodity, invoiced value and date of dispatch for the Buyers.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Advise the shipping department of buyer by fax or E-mail within 72 hours after the shipment of the goods.",
+    "quote": "The seller shall within 72 hours after the shipment of the goods, advise the shipping department of buyer by fax or E-mail of Contract No., goods name, quantity, value, number of packages, gross weight, measurements and the estimated arrival time of the goods at the destination.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Guarantee that the commodity complies in all respects with the quality and specification stipulated in this Contract.",
+    "quote": "The Sellers guarantee that the commodity hereof is complies in all respects with the quality and specification stipulated in this Contract.",
+    "page": 4
+   }
+  ],
+  "gist": {
+   "text": "Shenzhen LOHAS contracts for the supply of goods for five years under specific orders with payment by letter of credit or T/T.",
+   "quotes": [
+    {
+     "quote": "This is a framework agreement, the terms and conditions are applied to all purchase orders which signed by this agreement (hereinafter referred to as the \"order\").",
+     "page": 1
+    },
+    {
+     "quote": "The Contract is valid for 5 years, beginning from and ended on .",
+     "page": 6
+    }
+   ]
+  }
+ }
+}

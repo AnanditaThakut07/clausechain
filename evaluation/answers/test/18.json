@@ -1,0 +1,189 @@
+{
+ "title": "REGANHOLDINGCORP_03_31_2008-EX-10-LICENSE AND HOSTING AGREEMENT",
+ "reader": "gemini",
+ "seconds": 5.2,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Transaction Applications Group, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS LICENSE AND HOSTING AGREEMENT (\"Agreement\") is made effective as of the 17t h day of October, 2007 (\"Effective Date\"), by and between Transaction Applications Group, Inc., a Nebraska corporation (\"TAG\"), and Legacy Marketing Group, Inc., a California corporation (\"LMG\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Legacy Marketing Group, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS LICENSE AND HOSTING AGREEMENT (\"Agreement\") is made effective as of the 17t h day of October, 2007 (\"Effective Date\"), by and between Transaction Applications Group, Inc., a Nebraska corporation (\"TAG\"), and Legacy Marketing Group, Inc., a California corporation (\"LMG\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2007-10-17",
+    "currency": null,
+    "quote": "THIS LICENSE AND HOSTING AGREEMENT (\"Agreement\") is made effective as of the 17t h day of October, 2007 (\"Effective Date\"), by and between Transaction Applications Group, Inc., a Nebraska corporation (\"TAG\"), and Legacy Marketing Group, Inc., a California corporation (\"LMG\").",
+    "page": 1
+   },
+   {
+    "key": "expiry_date",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement shall become effective as of the Effective Date and, unless terminated under this Article, shall continue in effect until the Conversion Date (the \"Term\"); provided that, with respect to any LMG Tools identified in Exhibit A as having a license term beyond the Conversion Date, TAG's License to, and LMG's obligation to provide LMG Services for, such LMG Tools shall survive for the period specified in Exhibit A.",
+    "page": 12
+   },
+   {
+    "key": "monthly_fee",
+    "text": null,
+    "number": 783367.0,
+    "date": null,
+    "currency": "USD",
+    "quote": "provided that the total amount to be reimbursed under this Section 4.1(a) shall not exceed $783,367 per quarter, pro-rated for the number of days in any partial quarter of the Term,",
+    "page": 5
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 20.0,
+    "date": null,
+    "currency": null,
+    "quote": "TAG shall make payment within twenty (20) days after receipt of LMG's invoice.",
+    "page": 7
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "In the event that either party materially defaults in the performance of its duties or obligations set forth in this Agreement, and such default is not cured within thirty (30) days after written notice is given to the defaulting party specifying the default, then the party not in default may, by giving written notice thereof to the defaulting party, terminate the Agreement as of a date specified in such notice of termination.",
+    "page": 12
+   }
+  ],
+  "obligations": [
+   {
+    "side": "both",
+    "summary": "Cooperate to obtain necessary licenses and approvals for Other Third Party Software.",
+    "quote": "LMG, with the reasonable cooperation of TAG, will obtain from the applicable third party vendors all licenses, consents, authorizations and approvals that are necessary or appropriate for TAG to so Use the Other Third Party Software for purposes of performing the TPA Services and fulfilling its obligations under the New Customer Contracts, Subcontracts and Administrative Services and Teaming Agreement.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Provide error corrections, operational and support assistance for software and tools.",
+    "quote": "LMG shall provide (or will cause the third party vendor to provide) to TAG all error corrections and all operational and support assistance necessary to cause the LMG Tools, CSC Software and Other Third Party Software to perform in accordance with their Applicable Specifications.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Provide upgrades, modifications, improvements, and enhancements developed for LMG Tools.",
+    "quote": "LMG shall provide (or will cause the third party vendor to provide) to TAG all upgrades, modifications, improvements, enhancements, extensions, and other changes to LMG Tools developed by LMG.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Provide revisions to existing documentation developed for tools and software.",
+    "quote": "LMG shall provide (or will cause the third party vendor to provide) to TAG any revisions to the existing Documentation developed for the LMG Tools, CSC Software and Other Third Party Software or necessary to reflect all corrections, updates, upgrades, modifications, improvements, enhancements, extensions or other changes thereto.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Provide training to TAG regarding use of tools, software, and documentation.",
+    "quote": "LMG shall provide training to TAG with respect to the use of the LMG Tools, Other Third Party Software and Documentation as reasonably requested by TAG.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Host software and tools at the data center facility in Petaluma, California.",
+    "quote": "LMG shall host the LMG Tools, CSC Software and Other Third Party Software at its existing data center facility in Petaluma, California for the period specified in Exhibit A.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Provide notice of scheduled maintenance via email at least 10 days in advance.",
+    "quote": "Notice of scheduled maintenance shall be provided to TAG via email at least ten (10) days before the scheduled maintenance.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Exercise commercially reasonable efforts to maintain employment of retained employees during the retention period.",
+    "quote": "LMG shall exercise commercially reasonable efforts to maintain the employment of the LMG employees identified in Exhibit B (\"Retained Employees\") for the estimated retention period specified in Exhibit B or such other period as TAG may reasonably request (\"Retention Period\").",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Provide reports pertaining to the performance of services and other obligations.",
+    "quote": "LMG shall provide TAG with reports pertaining to the performance of the LMG Services and LMG's other obligations under this Agreement that permit TAG to perform the TPA Services and monitor and manage LMG's performance.",
+    "page": 6
+   },
+   {
+    "side": "supplier",
+    "summary": "Perform obligations in a manner that does not interfere with TPA services or cause default.",
+    "quote": "Accordingly, LMG agrees that LMG will perform its obligations under this Article in a manner that does not degrade, diminish or otherwise interfere with the TPA Services or result in any default by, or liability of, TAG under the New Customer Contracts (including any default or liability with respect to service levels or quality of service).",
+    "page": 6
+   },
+   {
+    "side": "buyer",
+    "summary": "Reimburse LMG for salary, benefits, and costs according to Section 4.1.",
+    "quote": "In consideration of the LMG Services and other obligations to be performed by LMG under this Agreement, TAG will reimburse LMG for the following items.",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Make payment within 20 days after receipt of LMG's invoice.",
+    "quote": "TAG shall make payment within twenty (20) days after receipt of LMG's invoice.",
+    "page": 7
+   },
+   {
+    "side": "supplier",
+    "summary": "Maintain and keep in force minimum required insurance coverages.",
+    "quote": "During the Term of the Agreement, LMG shall maintain and keep in force, at its own expense, the following minimum insurance coverages and minimum limits:",
+    "page": 11
+   },
+   {
+    "side": "supplier",
+    "summary": "Provide reasonable termination assistance upon notice of termination.",
+    "quote": "Commencing upon a notice of termination under Section 6.2 or 6.3 (including notice based upon default by TAG) and continuing for a period, designated by TAG, of up to twelve (12) months thereafter, LMG shall provide to TAG the reasonable termination assistance requested by TAG to allow the LMG Services to continue without interruption or adverse effect and to facilitate the orderly transfer of the LMG Services to TAG or its designee (\"Termination Assistance\").",
+    "page": 13
+   },
+   {
+    "side": "supplier",
+    "summary": "Establish and maintain safeguards against destruction, loss, or unauthorized access to customer data.",
+    "quote": "LMG shall establish and maintain procedures and other safeguards against the destruction, loss, unauthorized access or alteration of Customer Data in the possession of LMG which are (i) no less rigorous than those maintained by LMG as of the Effective Date, and (ii) adequate to meet the requirements of the New Customer Contracts and applicable laws.",
+    "page": 17
+   },
+   {
+    "side": "supplier",
+    "summary": "Maintain a disaster recovery plan and business continuity plan and test them at least once every calendar year.",
+    "quote": "LMG shall maintain a disaster recovery plan and a business continuity plan, and the necessary resources and capabilities covering the data center facilities used by LMG to operate all of the LMG Tools, CSC Software and Other Third Party Software, to fully perform the LMG Services under this Agreement in accordance with its terms and the terms of the New Customer Contracts.",
+    "page": 18
+   },
+   {
+    "side": "supplier",
+    "summary": "Comply with the requirements of all applicable laws, ordinances, and regulations in performance of services.",
+    "quote": "In the performance of LMG Services or the provision of LMG Tools and Documentation pursuant to this Agreement, LMG shall comply with the requirements of all applicable laws, ordinances, and regulations of the United States or any state, country, or other governmental entity.",
+    "page": 20
+   }
+  ],
+  "gist": {
+   "text": "LMG provides license and hosting services to TAG reimbursable up to $783,367 per quarter, ending on the Conversion Date.",
+   "quotes": [
+    {
+     "quote": "This Agreement shall become effective as of the Effective Date and, unless terminated under this Article, shall continue in effect until the Conversion Date (the \"Term\"); provided that, with respect to any LMG Tools identified in Exhibit A as having a license term beyond the Conversion Date, TAG's License to, and LMG's obligation to provide LMG Services for, such LMG Tools shall survive for the period specified in Exhibit A.",
+     "page": 12
+    },
+    {
+     "quote": "provided that the total amount to be reimbursed under this Section 4.1(a) shall not exceed $783,367 per quarter, pro-rated for the number of days in any partial quarter of the Term,",
+     "page": 5
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,207 @@
+{
+ "title": "INTRICONCORP_03_10_2009-EX-10.22-Strategic Alliance Agreement",
+ "reader": "gemini",
+ "seconds": 5.7,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Intricon Corporation",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Strategic Alliance Agreement     Intricon Corporation  1260 Red Fox Road  Arden Hills, Minnesota 55112  United States",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Dynamic Hearing Pty Ltd",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "and                   Dynamic Hearing Pty Ltd  2 Chapel Street, Richmond, VIC 3121  AUSTRALIA",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2008-10-01",
+    "currency": null,
+    "quote": "This Agreement is entered into and is effective as of the 1st day of October, 2008 (Commencement Date) by and between IntriCon  Corporation, a Pennsylvania Corporation having a place of business at 1260 Red Fox Road, Arden Hills, Minnesota 55112 USA (hereinafter  IntriCon) and Dynamic Hearing Pty Ltd a Corporation organized under the laws of Victoria, Australia and having a place of business at 2 Chapel  Street, Richmond, Victoria 3121, Australia (hereinafter Dynamic Hearing) agree to collaborate with each other as a Strategic Alliance.",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "3.1 Term: The initial term of this Agreement shall be five (5) years from the date of execution and may be extended subject to satisfactory  agreement on ongoing commercial terms, to be agreed two (2) months prior to the expiration of this Agreement.",
+    "page": 4
+   },
+   {
+    "key": "annual_fee",
+    "text": null,
+    "number": 300000.0,
+    "date": null,
+    "currency": "USD",
+    "quote": "4.2 IntriCon will pay to Dynamic Hearing a fixed technology access fee of US$300,000 annually (hereinafter \"Access Fee\"), the payment  of the technology access fee to be paid on a quarterly basis at the beginning of each calendar quarter.",
+    "page": 8
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "Any amounts due from per unit royalties and fees for services that exceed the value of the corresponding quarterly payment of the  Second Component, net of any carried forward credit, will be paid within 30 days of the end of that royalty quarter.",
+    "page": 8
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 90.0,
+    "date": null,
+    "currency": null,
+    "quote": "(a) Subject to the provisions of 11.1, IntriCon may terminate this Agreement upon three (3) months written notice to Dynamic  Hearing, such notice stating that IntriCon will cease making payments, either minimum or second component payments or both, and such  termination shall not be considered a breach of this Agreement.",
+    "page": 16
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 90.0,
+    "date": null,
+    "currency": null,
+    "quote": "(b) Subject to the provisions of 11.1, Dynamic Hearing may terminate this Agreement upon three (3) months written notice  to IntriCon of such termination.",
+    "page": 17
+   },
+   {
+    "key": "liability_cap",
+    "text": null,
+    "number": 5000000.0,
+    "date": null,
+    "currency": "USD",
+    "quote": "Dynamic Hearing's aggregate liability to IntriCon for direct loss and damages and all other liability not described herein  arising in connection with this Agreement whether in negligence, tort, equity, contract or otherwise, is limited to  payment of damages recoverable at law or equity up to a maximum of (and, for the sake of clarity must not exceed) $5m;  and",
+    "page": 14
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Obtain and maintain all governmental and regulatory approvals necessary to exercise license rights.",
+    "quote": "(a) obtain and maintain all governmental and regulatory approvals necessary for it to exercise, and comply with all laws and  regulations applicable to the exercise of, its license rights under this Agreement;",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Comply with technical standards required by law and standards established by HIMSA and HIMPP.",
+    "quote": "(b) comply, and ensure that all Products comply, at all times with any technical standards as may reasonably be required  by law, and any licensing requirements, standards, or protocols established by the Hearing Instrument Manufacturers'  Software Association (HIMSA) and the Hearing Instrument Manufacturers'  Patent Partnership (HIMPP), it being  acknowledged that Dynamic Hearing makes no representation or warranty that the exercise of the rights granted under  this Agreement will not infringe any rights held by HIMSA, HIMPP or any other third party.",
+    "page": 6
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay a fixed technology access fee of US$300,000 annually on a quarterly basis.",
+    "quote": "4.2 IntriCon will pay to Dynamic Hearing a fixed technology access fee of US$300,000 annually (hereinafter \"Access Fee\"), the payment  of the technology access fee to be paid on a quarterly basis at the beginning of each calendar quarter.",
+    "page": 8
+   },
+   {
+    "side": "buyer",
+    "summary": "Make minimum annual payments to maintain exclusive rights to Dynamic Hearing Technology for Hearing Aids.",
+    "quote": "4.3 To maintain exclusive rights to Dynamic Hearing Technology for Hearing Aids IntriCon will make minimum annual payments to  Dynamic Hearing as set out in the Minimum Payment Schedule.",
+    "page": 8
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay amounts exceeding the second component quarterly payment within 30 days of the end of that royalty quarter.",
+    "quote": "Any amounts due from per unit royalties and fees for services that exceed the value of the corresponding quarterly payment of the  Second Component, net of any carried forward credit, will be paid within 30 days of the end of that royalty quarter.",
+    "page": 8
+   },
+   {
+    "side": "both",
+    "summary": "Bear its own costs arising out of negotiation, preparation, and execution of this agreement.",
+    "quote": "2)    Each party must bear its own costs arising out of the negotiation, preparation and execution of this Agreement.",
+    "page": 10
+   },
+   {
+    "side": "buyer",
+    "summary": "Keep accurate and complete records of orders received, units sold and returned, and records necessary to substantiate royalty payments.",
+    "quote": "6.1 IntriCon must keep accurate and complete records of orders received, Base Product Units / DSP Features/Modules Sold and  returned and all other records reasonably necessary to substantiate all Royalty Payments to be made to Dynamic Hearing under this Agreement.",
+    "page": 10
+   },
+   {
+    "side": "buyer",
+    "summary": "Make records available for inspection, copying, and audit by an independent auditor appointed by Dynamic Hearing.",
+    "quote": "6.2 IntriCon must make all such records available for inspection, copying and audit by an independent auditor appointed by  Dynamic  Hearing (and to which IntriCon has no reasonable objection) during ordinary business hours at any time during the Term and for a period of one  year following the expiration or earlier termination of this Agreement",
+    "page": 11
+   },
+   {
+    "side": "both",
+    "summary": "Repay any audit overpayment or pay any audit shortfall within 7 days.",
+    "quote": "6.3 If in any audit, the auditor finds an underpayment or an overpayment of fees due under this Agreement, the party who has received  the overpayment or has underpaid will within 7 days repay the excess or pay the shortfall (as the case may be) to the other party.",
+    "page": 11
+   },
+   {
+    "side": "both",
+    "summary": "Not disclose any confidential information to any person except as permitted by the agreement.",
+    "quote": "(a)    not disclose any Confidential Information to any person, except in confidence as permitted by this Agreement;",
+    "page": 11
+   },
+   {
+    "side": "both",
+    "summary": "Not use any confidential information except as reasonably necessary for the permitted purpose.",
+    "quote": "(b)    not use any Confidential Information except as reasonably necessary for the purpose of putting this Agreement into  effect (Permitted Purpose);",
+    "page": 11
+   },
+   {
+    "side": "both",
+    "summary": "Restrict access to confidential information to employees and officers for whom access is reasonably necessary.",
+    "quote": "(c)    restrict access to Confidential Information to those of its employees and officers for whom such access is not  reasonably necessary for the Permitted Purpose;",
+    "page": 11
+   },
+   {
+    "side": "both",
+    "summary": "Ensure employees and officers comply with the confidentiality agreement.",
+    "quote": "(d)    ensure that its employees and officers comply with this Agreement; and",
+    "page": 11
+   },
+   {
+    "side": "both",
+    "summary": "Not reproduce or record confidential information except as reasonably necessary for the permitted purpose.",
+    "quote": "(e)    not reproduce or record, or permit or cause any reproduction or recording of, any Confidential Information except to  the extent reasonably necessary for the Permitted Purpose.",
+    "page": 12
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide all reasonable assistance to Dynamic Hearing in any action regarding licensed subject matter rights.",
+    "quote": "(a)    provide all reasonable assistance to Dynamic Hearing in any action which Dynamic Hearing may take in relation to any  such matters; and",
+    "page": 13
+   },
+   {
+    "side": "buyer",
+    "summary": "Not take any action regarding licensed subject matter rights without prior written consent from Dynamic Hearing.",
+    "quote": "(b)    not take any action in relation to any such matters without the prior written consent of Dynamic Hearing, to be given at  Dynamic Hearing's absolute discretion.",
+    "page": 13
+   },
+   {
+    "side": "buyer",
+    "summary": "Notify Dynamic Hearing immediately upon becoming aware of any third-party infringement claim or threatened infringement.",
+    "quote": "8.2 IntriCon must notify Dynamic Hearing immediately upon becoming aware of:  (a) any claim or allegation that the exercise of the rights under this Agreement constitutes an infringement of the rights of  any third party; and",
+    "page": 13
+   }
+  ],
+  "gist": {
+   "text": "Dynamic Hearing grants IntriCon a 5-year technology license for US$300,000 annually plus royalties, ending or renewing in 5 years.",
+   "quotes": [
+    {
+     "quote": "3.1 Term: The initial term of this Agreement shall be five (5) years from the date of execution and may be extended subject to satisfactory  agreement on ongoing commercial terms, to be agreed two (2) months prior to the expiration of this Agreement.",
+     "page": 4
+    },
+    {
+     "quote": "4.2 IntriCon will pay to Dynamic Hearing a fixed technology access fee of US$300,000 annually (hereinafter \"Access Fee\"), the payment  of the technology access fee to be paid on a quarterly basis at the beginning of each calendar quarter.",
+     "page": 8
+    }
+   ]
+  }
+ }
+}

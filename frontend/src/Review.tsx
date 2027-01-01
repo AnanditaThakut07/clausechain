@@ -95,14 +95,14 @@ function Check({ item, onDone }: { item: ReviewItem; onDone: () => Promise<void>
             <button className="primary" disabled={busy}>Save</button>
             {item.value !== null && <button type="button" onClick={() => setEditing(false)}>Cancel</button>}
             {item.value === null && (
-              <button type="button" disabled={busy} onClick={() => decide({ action: "remove" })}>Not in the contract</button>
+              <button type="button" disabled={busy} onClick={() => decide({ action: "remove" })}>{item.value === null ? "It gives no exact value" : "Not in the contract"}</button>
             )}
           </form>
         ) : (
           <div className="actions">
             <button className="primary" disabled={busy} onClick={() => decide({ action: "confirm" })}>This is right</button>
             <button disabled={busy} onClick={() => setEditing(true)}>Correct it</button>
-            <button disabled={busy} onClick={() => decide({ action: "remove" })}>Not in the contract</button>
+            <button disabled={busy} onClick={() => decide({ action: "remove" })}>{item.value === null ? "It gives no exact value" : "Not in the contract"}</button>
           </div>
         )}
       </div>

@@ -1,0 +1,71 @@
+{
+ "title": "IbioInc_20200313_8-K_EX-10.1_12052678_EX-10.1_Development Agreement",
+ "reader": "gemini",
+ "seconds": 5.1,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "iBio Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "MASTER JOINT DEVELOPMENT AGREEMENT This Master Joint Development Agreement (\"Agreement\") is between iBio Inc., a Public corporation, with a location at iBio Inc., 600 Madison Ave, Suite 01601 NY, NY 10022-1735 and Beijing CC-Pharming Ltd. of Beijing, China (\"CC-Pharming\"), a Chinese Corporation with a location at Shunyi District, Beijing, China, 101312, each of the foregoing being individually referred to as a \"Party\" and collectively as the \"Parties\".",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Beijing CC-Pharming Ltd.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "MASTER JOINT DEVELOPMENT AGREEMENT This Master Joint Development Agreement (\"Agreement\") is between iBio Inc., a Public corporation, with a location at iBio Inc., 600 Madison Ave, Suite 01601 NY, NY 10022-1735 and Beijing CC-Pharming Ltd. of Beijing, China (\"CC-Pharming\"), a Chinese Corporation with a location at Shunyi District, Beijing, China, 101312, each of the foregoing being individually referred to as a \"Party\" and collectively as the \"Parties\".",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2018-08-08",
+    "currency": null,
+    "quote": "Date: August 08, 2018",
+    "page": 11
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Pay CC-Pharming payment obligations upon the specified conditions and milestones.",
+    "quote": "Upon execution of this Agreement and acceptance of iBio's proposal for the development of a Plant-Made Rituximab, and in consideration for providing the technology transfer contemplated herein, CC-Pharming shall pay iBio [***], which shall be paid as follows:",
+    "page": 4
+   },
+   {
+    "side": "both",
+    "summary": "Share equally in the costs of patent protection for Joint Inventions.",
+    "quote": "The parties shall share equally in the costs of patent protection for Joint Inventions.",
+    "page": 4
+   },
+   {
+    "side": "both",
+    "summary": "Provide to the other Party a written invention disclosure of each Agreement Invention made by its employees.",
+    "quote": "Each Party shall promptly provide to the other Party a written invention disclosure of each Agreement Invention made by its employees that results directly from the present Agreement for worked performed under the SOWs herein.",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Maintain all of iBio's Technology and technical information strictly confidential at all times.",
+    "quote": "CC-Pharming represents and warranties that it shall maintain all of iBio's Technology and technical information, how-how, documents, materials, software, vectors, constructs, trade secrets, and other valuable business or scientific information strictly confidential at all times, and shall take all steps necessary to safe-guard iBio's Technology and technical information with reasonable business care and will be of the same types as currently practiced by iBio to maintain its highly confidential information.",
+    "page": 8
+   }
+  ],
+  "gist": {
+   "text": "iBio and CC-Pharming enter into a joint development agreement for biopharmaceuticals.",
+   "quotes": [
+    {
+     "quote": "MASTER JOINT DEVELOPMENT AGREEMENT This Master Joint Development Agreement (\"Agreement\") is between iBio Inc., a Public corporation, with a location at iBio Inc., 600 Madison Ave, Suite 01601 NY, NY 10022-1735 and Beijing CC-Pharming Ltd. of Beijing, China (\"CC-Pharming\"), a Chinese Corporation with a location at Shunyi District, Beijing, China, 101312, each of the foregoing being individually referred to as a \"Party\" and collectively as the \"Parties\".",
+     "page": 1
+    }
+   ]
+  }
+ }
+}

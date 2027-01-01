@@ -1,0 +1,130 @@
+{
+ "title": "PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2",
+ "reader": "gemini",
+ "seconds": 4.0,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "DOT COM LLC, OBA Seattle Software Developers, a Delaware limited liability company",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS SOFTWARE DEVELOPMENT AGREEMENT (Agreement ) is made December 3rd, 2018 (the Effective Date) by and between DOT COM LLC, OBA Seattle Software Developers, a Delaware limited liability company (Developer ), and (Client) Pelican Delivers Inc. for the performance of software design services and software development as detailed herein (Developer and Client are individually referred to herein as a Party, and collectively as the Parties).",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Pelican Delivers Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS SOFTWARE DEVELOPMENT AGREEMENT (Agreement ) is made December 3rd, 2018 (the Effective Date) by and between DOT COM LLC, OBA Seattle Software Developers, a Delaware limited liability company (Developer ), and (Client) Pelican Delivers Inc. for the performance of software design services and software development as detailed herein (Developer and Client are individually referred to herein as a Party, and collectively as the Parties).",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2018-12-03",
+    "currency": null,
+    "quote": "THIS SOFTWARE DEVELOPMENT AGREEMENT (Agreement ) is made December 3rd, 2018 (the Effective Date) by and between DOT COM LLC, OBA Seattle Software Developers, a Delaware limited liability company (Developer ), and (Client) Pelican Delivers Inc. for the performance of software design services and software development as detailed herein (Developer and Client are individually referred to herein as a Party, and collectively as the Parties).",
+    "page": 1
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 14.0,
+    "date": null,
+    "currency": null,
+    "quote": "Either Party may terminate this Agreement at any time during the term of this Agreement for any reason upon two weeks written notice to the other Party.",
+    "page": 9
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Submit all requests for additional services that alter, amend, enhance, add to, or delete any of the Services or Deliverables by means of a written order.",
+    "quote": "(A) Submit to Developer, by means of a written order, all requests r additional services that alter, amend, enhance, add to, or delete any of the Services or Deliverables (a Change Order);",
+    "page": 4
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay fees to Developer for Project Services and Deliverables as Described in the SOW.",
+    "quote": "Client will pay fees to Developer for Project Services and Deliverables as Described in the SOW (the Fees).",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay Fees, Expenses, and any Bonus to Developer via wire to Developer's bank account.",
+    "quote": "Client shall pay Fees, Expenses (if any), and any Bonus to Developer via w re to Developer's bank account at: Chase Bank 1955 156th Avenue NE Bellevue, Washington 98007 425-590-4010 Routing: 325070760 Account :676313880",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Assist Client and execute any documents reasonably necessary to perfect the assignment of rights to Client.",
+    "quote": "Developer agrees to assist Client, as well as execute any documents reasonably necessary, to perfect the assignment of such rights to Client.",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Not market or use any Developer Technology as an independent stand-alone program without the prior written consent of Developer.",
+    "quote": "(ii) agree not to market or use any Developer Technology as an independent \"stand-alone\" program without the prior written consent of Developer.",
+    "page": 5
+   },
+   {
+    "side": "both",
+    "summary": "Not use or disclose Confidential Information of the other Party to any third party, without the written consent of the Disclosing Party.",
+    "quote": "Neither Party shall use or disclose Confidential Information of the other Party to any third party, without the written consent of the Disclosing Party of such Confidential Information.",
+    "page": 7
+   },
+   {
+    "side": "both",
+    "summary": "Undertake reasonable measures to maintain and preserve the Confidential Information of the Disclosing Party in confidence.",
+    "quote": "Receiving Party agrees to undertake reasonable measures to maintain and preserve the Confidential Information of the Disclosing Party in confidence, which measures shall be no less than the measures taken by the Receiving Party to protect its own confidential information and in no vent shall be less than reasonable care.",
+    "page": 7
+   },
+   {
+    "side": "buyer",
+    "summary": "Immediately destroy or erase all copies of documents or materials containing any Confidential Information upon expiration or termination of this Agreement.",
+    "quote": "Upon expiration or termination of this Agreement, Receiving Party will immediately destroy or erase all copies of documents or materials containing any Confidential Information provided by Disclosing Party and, upon the Disclosing Party's request, promptly confirm destruction of same by signing and returning to the Disclosing Party a certificate of destruction reasonably satisfactory to the Disclosing Party.",
+    "page": 7
+   },
+   {
+    "side": "both",
+    "summary": "Immediately notify Disclosing Party of any actual or suspected misuse misappropriation, or unauthorized disclosure of Confidential Information.",
+    "quote": "The Receiving Party further agrees to immediately notify Disclosing Party of any actual or suspected misuse misappropriation, or unauthorized disclosure of Confidential Information, which may come to Receiving Party's attention.",
+    "page": 7
+   },
+   {
+    "side": "both",
+    "summary": "Never to disparage or speak ill of the other party to anyone and or post negative or disparaging comments Online.",
+    "quote": "The Client and the Designer both agree to never to disparage or speak ill of the other party to anyone and or post negative or disparaging comments Online regarding any of the Designer's products, services, affiliates, subsidiaries, officers, directors, employees or shareholders, and will take reasonable steps to prevent and will not knowingly permit any of their respective employees or agents to, disparage or speak ill of such persons.",
+    "page": 9
+   },
+   {
+    "side": "both",
+    "summary": "Not to post on defamatory websites or review websites any negative posts concerning each other, the names of our companies, and our employees.",
+    "quote": "The Client and the Designer both agree not to post on defamatory websites or review websites any negative posts concerning each other, the names of our companies, and our employees.",
+    "page": 9
+   }
+  ],
+  "gist": {
+   "text": "Seattle Software Developers provides software development services to Pelican Delivers for fees detailed in the SOW until completion or termination.",
+   "quotes": [
+    {
+     "quote": "THIS SOFTWARE DEVELOPMENT AGREEMENT (Agreement ) is made December 3rd, 2018 (the Effective Date) by and between DOT COM LLC, OBA Seattle Software Developers, a Delaware limited liability company (Developer ), and (Client) Pelican Delivers Inc. for the performance of software design services and software development as detailed herein",
+     "page": 1
+    },
+    {
+     "quote": "Unless otherwise provided herein, this Agreement will commence on the Effective Date and continue through the completion or termination of Developer's services and work product as mutually agreed upon between the Parties (the Project).",
+     "page": 1
+    },
+    {
+     "quote": "Client will pay fees to Developer for Project Services and Deliverables as Described in the SOW (the Fees).",
+     "page": 5
+    }
+   ]
+  }
+ }
+}

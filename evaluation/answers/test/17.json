@@ -1,0 +1,132 @@
+{
+ "title": "PharmagenInc_20120803_8-KA_EX-10.1_7693204_EX-10.1_Endorsement Agreement",
+ "reader": "gemini",
+ "seconds": 3.2,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Healthcare Distribution Specialists LLC",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "between Healthcare Distribution Specialists LLC (\"HDS\"), a Delaware corporation, and Paul Silas (\"Celebrity), an individual.",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Paul Silas",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "between Healthcare Distribution Specialists LLC (\"HDS\"), a Delaware corporation, and Paul Silas (\"Celebrity), an individual.",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2012-02-20",
+    "currency": null,
+    "quote": "made effective as of February 20, 2012 (\"Effective Date\") between Healthcare Distribution Specialists LLC (\"HDS\"), a Delaware corporation, and Paul Silas (\"Celebrity), an individual.",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 12.0,
+    "date": null,
+    "currency": null,
+    "quote": "The term of this Agreement shall be for one (1) year commencing on the Effective Date and ending on February 19, 2013 (\"Term\").",
+    "page": 1
+   },
+   {
+    "key": "expiry_date",
+    "text": null,
+    "number": null,
+    "date": "2013-02-19",
+    "currency": null,
+    "quote": "The term of this Agreement shall be for one (1) year commencing on the Effective Date and ending on February 19, 2013 (\"Term\").",
+    "page": 1
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 10.0,
+    "date": null,
+    "currency": null,
+    "quote": "(a) CSE, shall invoice HDS for these fees and HDS shall pay such invoice within ten (10) business days following receipt of the CSE invoice.",
+    "page": 2
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Feature the required disclaimer in close proximity to any HDS usage of Celebrity Attributes.",
+    "quote": "In connection with any HDS' usage of Celebrity Attributes as outlined above in Paragraphs 3(A)-(C), HDS will feature the following disclaimer in close proximity to said usage: \"PAUL SILAS IS NOT A MEDICAL AUTHORITY.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide Celebrity with a one year complimentary supply of Clotamin product during the Term.",
+    "quote": "HDS will provide Celebrity with a one (1) year complimentary supply (i.e., at least 365 caplets) of Clotamin product during the Term.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide payment of Fifty Thousand and NO/100 Dollars to Celebrity's agent CSE.",
+    "quote": "HDS will provide payment of Fifty Thousand and NO/100 Dollars ($50,000) made payable to Celebrity's agent. CSE, as follows",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay the CSE invoice within ten business days following receipt.",
+    "quote": "CSE, shall invoice HDS for these fees and HDS shall pay such invoice within ten (10) business days following receipt of the CSE invoice.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide and pay for expenses related to Celebrity's services.",
+    "quote": "If applicable, HDS agrees to provide and pay for the expenses related to Celebrity's services provided in Paragraph 4, which shall include but not be limited to the following:",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Not endorse or make any appearances or advertisements on behalf of any other multivitamin during the Term and in the Territory.",
+    "quote": "Celebrity represents and warrants that during the Term and in the Territory, Celebrity will not endorse or make any appearances or advertisements on behalf of any other multivitamin.",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide and maintain commercial general liability coverage of product liability.",
+    "quote": "HDS agrees to provide and maintain at its own expense, the following insurance coverages: A. Commercial General Liability coverage of product liability with limits no less than $1,000,000 per occurrence and $2,000,000 aggregate.",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide and maintain umbrella or excess liability coverage.",
+    "quote": "HDS agrees to provide and maintain at its own expense, the following insurance coverages: [...] B. Umbrella / Excess Liability coverage inclusive of product liability with limits not less than $5,000,000 per occurrence and aggregate.",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide and maintain media liability insurance.",
+    "quote": "HDS agrees to provide and maintain at its own expense, the following insurance coverages: [...] C. Media Liability insurance with limits not less than $2,000,000 per occurrence and aggregate.",
+    "page": 5
+   }
+  ],
+  "gist": {
+   "text": "Paul Silas provides product endorsement for HDS for fifty thousand dollars plus in-kind products, ending February 19, 2013.",
+   "quotes": [
+    {
+     "quote": "The term of this Agreement shall be for one (1) year commencing on the Effective Date and ending on February 19, 2013 (\"Term\").",
+     "page": 1
+    },
+    {
+     "quote": "HDS will provide payment of Fifty Thousand and NO/100 Dollars ($50,000) made payable to Celebrity's agent. CSE, as follows",
+     "page": 2
+    }
+   ]
+  }
+ }
+}

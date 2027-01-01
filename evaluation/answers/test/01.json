@@ -1,0 +1,151 @@
+{
+ "title": "Zounds Hearing, Inc. - MANUFACTURING DESIGN MARKETING AGREEMENT",
+ "reader": "gemini",
+ "seconds": 4.9,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Zounds Hearing, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This MANUFACTURING, DESIGN AND MARKETING AGREEMENT (this \"Agreement\") is entered into by and between Zounds Hearing, Inc., a Delaware corporation (\"Subcontractor\") and InnerScope Hearing Technologies, Inc., a Nevada corporation, (the \"Manufacturer\") Manufacturer dated effective October 3, 2018 (the \"Effective Date\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "InnerScope Hearing Technologies, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This MANUFACTURING, DESIGN AND MARKETING AGREEMENT (this \"Agreement\") is entered into by and between Zounds Hearing, Inc., a Delaware corporation (\"Subcontractor\") and InnerScope Hearing Technologies, Inc., a Nevada corporation, (the \"Manufacturer\") Manufacturer dated effective October 3, 2018 (the \"Effective Date\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2018-10-03",
+    "currency": null,
+    "quote": "This MANUFACTURING, DESIGN AND MARKETING AGREEMENT (this \"Agreement\") is entered into by and between Zounds Hearing, Inc., a Delaware corporation (\"Subcontractor\") and InnerScope Hearing Technologies, Inc., a Nevada corporation, (the \"Manufacturer\") Manufacturer dated effective October 3, 2018 (the \"Effective Date\").",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 120.0,
+    "date": null,
+    "currency": null,
+    "quote": "Subject to earlier termination as provided in this Agreement, the initial term of this Agreement shall be for a period beginning on the Effective Date and ending ten (10) years thereafter unless this Agreement is terminated earlier as provided herein.",
+    "page": 1
+   },
+   {
+    "key": "renewal_months",
+    "text": null,
+    "number": 12.0,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement will renew automatically thereafter for successive one-year terms unless and until one Party gives notification of termination with at least sixty (60) days written notice.",
+    "page": 1
+   },
+   {
+    "key": "renewal_notice_days",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement will renew automatically thereafter for successive one-year terms unless and until one Party gives notification of termination with at least sixty (60) days written notice.",
+    "page": 1
+   },
+   {
+    "key": "annual_fee",
+    "text": null,
+    "number": 1000000.0,
+    "date": null,
+    "currency": "USD",
+    "quote": "Manufacturer will pay Subcontractor One Million and No/100 USD ($1,000,000) (the \"Technology Access Fee\").",
+    "page": 1
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 15.0,
+    "date": null,
+    "currency": null,
+    "quote": "Royalties shall be paid 50% at time of shipping and the remaining balance of 50% due in 15-days after the Manufacturer's Products have shipped from the manufacturing facility.",
+    "page": 4
+   },
+   {
+    "key": "breach_notice_hours",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Each of the Parties will immediately notify the other of any complaints, adverse events, deaths or serious injuries relating to Manufacturer's Products that are manufactured by Subcontractor.",
+    "page": 13
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Pay Subcontractor One Million and No/100 USD ($1,000,000) as the Technology Access Fee.",
+    "quote": "Manufacturer will pay Subcontractor One Million and No/100 USD ($1,000,000) (the \"Technology Access Fee\").",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide to Subcontractor a purchase order setting forth the proposed quantity of Manufacturer's Products to be purchased and delivery dates.",
+    "quote": "Manufacturer shall provide to Subcontractor a purchase order setting forth the proposed quantity of Manufacturer's Products to be purchased by Manufacturer and delivery dates, which purchase order will be subject to written acceptance by Subcontractor.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay for purchase orders of five hundred units or less with fifty percent at the time of order and the balance before shipping.",
+    "quote": "(i) for purchase orders for less than or equal to a total of five hundred (500) units in any given calendar month, payment of fifty percent (50%) of Product Cost (as defined below) shall be made in full at the time the order is placed and the remaining balance paid in full before the Manufacturer's Products are shipped; and (ii) for purchase orders for more than five hundred (500) units in any given calendar month, payment of one hundred percent (100%) of Product Cost shall be made in full at the time the order is placed.",
+    "page": 2
+   },
+   {
+    "side": "both",
+    "summary": "Report its inventory position to Manufacturer on a monthly basis.",
+    "quote": "Subcontractor agrees to report its inventory position to Manufacturer on a monthly basis, including the following information: quantity of raw material, work in process and any open orders that cannot be cancelled to the supplier lead time.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Maintain all aspects of the leased space including segregation of Manufacturer's Products and meeting all necessary FDA requirements.",
+    "quote": "Subcontractor is solely responsible for maintaining all aspects of such leased space including but not limited to; (i) segregation of Manufacturer's Products with all Manufacturer's Products clearly segregated and marked; and (ii) meeting all necessary requirements deemed appropriate by the FDA and any regulatory authorities for a medical device manufacturer's facility.",
+    "page": 6
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide a copy of the Manufacturer's resale certificate within 15-days of the Effective Date.",
+    "quote": "A copy of the Manufacturer's resale certificate will be provided by Manufacturer within 15-days of the Effective Date.",
+    "page": 6
+   },
+   {
+    "side": "both",
+    "summary": "Use commercially reasonable efforts to keep confidential the existence and terms of this Agreement and related information.",
+    "quote": "Both Parties shall use commercially reasonable efforts to keep confidential (a) the existence and terms of this Agreement and all information concerning the unit number and fees for Manufacturer's Products and inventory, and (b) any and all information concerning customers, suppliers, trade secrets, methods, processes or procedures and any other confidential, financial and business information of the other Party that is marked \"Confidential\" or the like or, if delivered verbally, confirmed in writing to be \"Confidential\" within thirty (30) days of the initial disclosure (\"Confidential Information\") with the same standard of care as it uses for its own Confidential Information.",
+    "page": 10
+   }
+  ],
+  "gist": {
+   "text": "Zounds Hearing provides manufacturing and supply services to InnerScope Hearing for $1,000,000 plus product costs, renewing yearly after ten years.",
+   "quotes": [
+    {
+     "quote": "Subject to earlier termination as provided in this Agreement, the initial term of this Agreement shall be for a period beginning on the Effective Date and ending ten (10) years thereafter unless this Agreement is terminated earlier as provided herein.",
+     "page": 1
+    },
+    {
+     "quote": "This Agreement will renew automatically thereafter for successive one-year terms unless and until one Party gives notification of termination with at least sixty (60) days written notice.",
+     "page": 1
+    },
+    {
+     "quote": "Manufacturer will pay Subcontractor One Million and No/100 USD ($1,000,000) (the \"Technology Access Fee\").",
+     "page": 1
+    }
+   ]
+  }
+ }
+}

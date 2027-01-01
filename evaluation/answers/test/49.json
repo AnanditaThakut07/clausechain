@@ -1,0 +1,207 @@
+{
+ "title": "MARSHALLHOLDINGSINTERNATIONAL,INC_04_14_2004-EX-10.15-ENDORSEMENT AGREEMENT",
+ "reader": "gemini",
+ "seconds": 4.7,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Bruce Jenner",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This ENDORSEMENT AGREEMENT (the \"Agreement\") is made this 1st day of                                                                --- November, 2003 by and between Bruce Jenner, Individual (\"CELEBRITY\"), with his offices located in California; and The Right Solution, a Nevada Corporation (the COMPANY), with its offices located at 3035 East Patrick Lane, Suite 14, Las Vegas, Nevada 89120.",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "The Right Solution",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This ENDORSEMENT AGREEMENT (the \"Agreement\") is made this 1st day of                                                                --- November, 2003 by and between Bruce Jenner, Individual (\"CELEBRITY\"), with his offices located in California; and The Right Solution, a Nevada Corporation (the COMPANY), with its offices located at 3035 East Patrick Lane, Suite 14, Las Vegas, Nevada 89120.",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2003-11-01",
+    "currency": null,
+    "quote": "This ENDORSEMENT AGREEMENT (the \"Agreement\") is made this 1st day of                                                                --- November, 2003 by and between Bruce Jenner, Individual (\"CELEBRITY\"), with his offices located in California; and The Right Solution, a Nevada Corporation (the COMPANY), with its offices located at 3035 East Patrick Lane, Suite 14, Las Vegas, Nevada 89120.",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 12.0,
+    "date": null,
+    "currency": null,
+    "quote": "The COMPANY agrees to a one year engagement to contract the CELEBRITY to      speak at the company meetings and seminars along with endorsement of the      Company products.",
+    "page": 1
+   },
+   {
+    "key": "monthly_fee",
+    "text": null,
+    "number": 6000.0,
+    "date": null,
+    "currency": "USD",
+    "quote": "CELEBRITY will receive $6,000 per month for entire duration of the      agreement.",
+    "page": 1
+   }
+  ],
+  "obligations": [
+   {
+    "side": "supplier",
+    "summary": "Limit speaking engagements to six for the year and five conference calls per month.",
+    "quote": "The CELEBRITY will be limited to six speaking engagements for the year and      five conference calls per month at the company's discretion.",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "Assist in getting a distributorship started through contacts and fan mail.",
+    "quote": "The CELEBRITY will assist in getting a distributorship started through his      contacts and fan mail.",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "Maintain the annual membership fee to keep the distributorship on going.",
+    "quote": "This distributorship will be      independent of the endorsement terms of the agreement and will remain on      going as long as the CELEBRITY maintains the annual membership fee.",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "Maintain the distributorship by paying annual dues of $15.00 to keep stock options in place.",
+    "quote": "These stock options will remain in place until certificates are issued once      volumes are met as long as the CELEBRITY maintains the distributorship by      paying the annual dues of $15.00.",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "Keep the terms of the agreement confidential unless written permission is granted.",
+    "quote": "The terms of this agreement will remain confidential between CELEBRITY           and the COMPANY unless written permission is granted for release by           both parties.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Work with Jack Zufelt to develop a business strategy within 30 days of the signing of this agreement.",
+    "quote": "Work with Jack Zufelt to develop a business strategy that can be implemented within 30 days of the signing of this agreement.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Identify marketing platform to recruit new distributors.",
+    "quote": "Identify marketing platform to recruit new distributors",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Develop a recruiting packet for new recruits that are duplicable with most tools coming from the corporate website and / or inventory.",
+    "quote": "Develop a recruiting packet for new recruits that are duplicable with           most tools coming from the corporate website and / or inventory.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Be available for phone conferences and meeting participating at any level deemed necessary by the COMPANY.",
+    "quote": "CELEBRITY will be available for phone conferences and meeting           participating at any level deemed necessary by the COMPANY.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Be available for conference calls not to exceed five per month and at the discretion of his schedule.",
+    "quote": "CELEBRITY will be available for conference calls not to exceed five           per month and at the discretion of his schedule.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Be responsible for payment of all federal, state, and local taxes on compensation paid under this Agreement, and business license fees.",
+    "quote": "Accordingly, CELEBRITY      will be responsible for payment of all federal, state, and local taxes on      compensation paid under this Agreement, including income and social      security taxes, unemployment insurance, and any other taxes due relative to      Distributor's Personnel and any and all business license fees as may be      required.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Flag the CELEBRITY center at level six for a six month period.",
+    "quote": "The COMPANY will flag the CELEBRITY center at level six for a six      month period.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide the necessary time to work with the business on products, strategies and opportunity.",
+    "quote": "COMPANY will provide the necessary time to work with the      business on products, strategies and opportunity.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide products at no cost for personal use by the CELEBRITY throughout the duration of this agreement.",
+    "quote": "The COMPANY will provide products at no cost for use by the CELEBRITY      for personal use throughout the duration of this agreement.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay $10,000 upfront to begin representation and support of the CELEBRITY.",
+    "quote": "COMPANY will      pay $10,000 upfront to begin representation and support of the CELEBRITY.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay CELEBRITY $6,000 per month for the entire duration of the agreement.",
+    "quote": "CELEBRITY will receive $6,000 per month for entire duration of the      agreement.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Give stock to the CELEBRITY which will be restricted for one year from issuance.",
+    "quote": "The COMPANY will give stock to the CELEBRITY which will be      restricted for one year from issuance and will be as follows:",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide travel arrangements and accommodations.",
+    "quote": "Travel arrangements and accommodations will be provided by the           COMPANY.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide first class accommodations when available.",
+    "quote": "This will be first class accommodations when available.",
+    "page": 2
+   },
+   {
+    "side": "both",
+    "summary": "Keep the terms of the agreement confidential unless written permission is granted by both parties.",
+    "quote": "The terms of this agreement will remain confidential between CELEBRITY           and the COMPANY unless written permission is granted for release by           both parties.",
+    "page": 2
+   },
+   {
+    "side": "both",
+    "summary": "Notify the other party if subsequent obligations are incurred which could compromise efforts and obligations under this agreement.",
+    "quote": "CELEBRITY and the COMPANY each agree to notify the           other party if, subsequent to the date of this Agreement, either party           incurs obligations which could compromise its efforts and obligations           under this Agreement.",
+    "page": 3
+   },
+   {
+    "side": "both",
+    "summary": "Take actions and execute and deliver documents at their own expense as reasonably necessary to effectuate the purposes of this agreement.",
+    "quote": "At any time and from time to time,           each party agrees, at its or their expense, to take actions and to           execute and deliver documents as may be reasonably necessary to           effectuate the purposes of this Agreement.",
+    "page": 3
+   },
+   {
+    "side": "both",
+    "summary": "Execute an original of this agreement upon request if facsimile, telecopy or other reproduction was initially delivered.",
+    "quote": "At the request of any party hereto, all           parties agree to execute an original of this Agreement as well as any           facsimile, telecopy or other reproduction hereof.",
+    "page": 5
+   }
+  ],
+  "gist": {
+   "text": "Bruce Jenner provides endorsement services for a one year term for $6,000 per month.",
+   "quotes": [
+    {
+     "quote": "The COMPANY agrees to a one year engagement to contract the CELEBRITY to      speak at the company meetings and seminars along with endorsement of the      Company products.",
+     "page": 1
+    },
+    {
+     "quote": "CELEBRITY will receive $6,000 per month for entire duration of the      agreement.",
+     "page": 1
+    }
+   ]
+  }
+ }
+}

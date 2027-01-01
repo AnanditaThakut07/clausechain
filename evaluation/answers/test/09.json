@@ -1,0 +1,93 @@
+{
+ "title": "ADMA BioManufacturing, LLC -  Amendment #3 to Manufacturing Agreement ",
+ "reader": "gemini",
+ "seconds": 5.7,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "ADMA BioManufacturing, LLC",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Amendment #3 to the Manufacturing Agreement (this \"Amendment #3\") is made effective as of December 21, 2017 (\"Amendment Effective Date\"), by and between ADMA BioManufacturing, LLC, a Delaware limited liability company, having a place of business at 5800 Park of Commerce Boulevard NW, Boca Raton, Florida 33487 USA (\"ADMA\") and Sanofi Pasteur S.A., a company existing and organized under the laws of France (\"Sanofi Pasteur\"), having its registered head office at 14, espace Henry Vallee, 69007, Lyon, France.",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Sanofi Pasteur S.A.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Amendment #3 to the Manufacturing Agreement (this \"Amendment #3\") is made effective as of December 21, 2017 (\"Amendment Effective Date\"), by and between ADMA BioManufacturing, LLC, a Delaware limited liability company, having a place of business at 5800 Park of Commerce Boulevard NW, Boca Raton, Florida 33487 USA (\"ADMA\") and Sanofi Pasteur S.A., a company existing and organized under the laws of France (\"Sanofi Pasteur\"), having its registered head office at 14, espace Henry Vallee, 69007, Lyon, France.",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2017-12-21",
+    "currency": null,
+    "quote": "This Amendment #3 to the Manufacturing Agreement (this \"Amendment #3\") is made effective as of December 21, 2017 (\"Amendment Effective Date\"), by and between ADMA BioManufacturing, LLC, a Delaware limited liability company, having a place of business at 5800 Park of Commerce Boulevard NW, Boca Raton, Florida 33487 USA (\"ADMA\") and Sanofi Pasteur S.A., a company existing and organized under the laws of France (\"Sanofi Pasteur\"), having its registered head office at 14, espace Henry Vallee, 69007, Lyon, France.",
+    "page": 1
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Sanofi Pasteur agrees to purchase and ADMA to manufacture [***] Batches of Product, which Batches will be produced over a period from Q3 2018 to Q3 2019.",
+    "quote": "Sanofi Pasteur agrees to purchase and ADMA to manufacture [***] Batches of Product, which Batches will be produced over a period from Q3 2018 to Q3 2019.",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "ADMA agrees that Sanofi Pasteur shall be entitled to obtain from ADMA as liquidated damages, and not a penalty, amounting to $[***] ([***]) USD.",
+    "quote": "Should ADMA fail to supply a minimum of [***] Batches of Product (the \"Minimum Volume\") of Product during the time period as specified in this Amendment #3, ADMA agrees that Sanofi Pasteur shall be entitled to obtain from ADMA as liquidated damages, and not a penalty, amounting to $[***] ([***]) USD.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "ADMA shall pay to Sanofi Pasteur an amount equal to $[***] ([***]) USD for each Batch of Product that is less than the agreed upon quantity in Exhibit A, as liquidated damages, and not as a penalty.",
+    "quote": "In addition to the Minimum Volume of Product to be manufactured by ADMA, should ADMA deliver the Minimum Volume of Product but fail to meet the Updated Supply Plan as provided in Exhibit A as attached hereto and made an integral part hereof, then it is agreed upon by the Parties that ADMA shall pay to Sanofi Pasteur an amount equal to $[***] ([***]) USD for each Batch of Product that is less than the agreed upon quantity in Exhibit A, as liquidated damages, and not as a penalty.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "The remaining Source Plasma shall be immediately returned to Sanofi Pasteur, under ADMA's liability and expenses.",
+    "quote": "In such a case, the remaining Source Plasma shall be immediately returned to Sanofi Pasteur, under ADMA's liability and expenses.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Sanofi Pasteur agrees to pay ADMA an amount of seven million (7,000,000 USD) in five installments.",
+    "quote": "Sanofi Pasteur agrees to pay ADMA an amount of seven million (7,000,000 USD) (the \"Compensation Fee\") in five installments and will be invoiced as follows",
+    "page": 3
+   },
+   {
+    "side": "buyer",
+    "summary": "The initial payment described in Section 5(a) above shall be due no later than December 31, 2017.",
+    "quote": "provided, however, that the initial payment described in Section 5(a) above shall be due no later than December 31,2017.",
+    "page": 3
+   },
+   {
+    "side": "both",
+    "summary": "The Parties shall use best efforts to complete such amendment to the Quality Agreement within 60 days after the Amendment Effective Date.",
+    "quote": "The Parties shall use best efforts to complete such amendment to the Quality Agreement within 60 days after the Amendment Effective Date.",
+    "page": 5
+   }
+  ],
+  "gist": {
+   "text": "Sanofi Pasteur pays ADMA a 7,000,000 USD compensation fee for updated manufacturing supply terms.",
+   "quotes": [
+    {
+     "quote": "Sanofi Pasteur agrees to purchase and ADMA to manufacture [***] Batches of Product, which Batches will be produced over a period from Q3 2018 to Q3 2019.",
+     "page": 1
+    },
+    {
+     "quote": "Sanofi Pasteur agrees to pay ADMA an amount of seven million (7,000,000 USD) (the \"Compensation Fee\") in five installments and will be invoiced as follows",
+     "page": 3
+    }
+   ]
+  }
+ }
+}

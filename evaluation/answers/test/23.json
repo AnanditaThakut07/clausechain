@@ -1,0 +1,163 @@
+{
+ "title": "COOLTECHNOLOGIES,INC_10_25_2017-EX-10.71-Strategic Alliance Agreement",
+ "reader": "gemini",
+ "seconds": 4.5,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Cool Technologies Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Strategic Alliance Agreement (this \"Agreement\") is entered into as of the 26t h day of May, 2017 (hereinafter referred to as the effective date of the Agreement), by and between Cool Technologies Inc.., a Nevada corporation (hereinafter referred to as \"COOL TECH\"), and VETERAN TECHNOLOGY GROUP, LLC, a Missouri corporation (hereinafter referred to as \"VET TECH\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "VETERAN TECHNOLOGY GROUP, LLC",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This Strategic Alliance Agreement (this \"Agreement\") is entered into as of the 26t h day of May, 2017 (hereinafter referred to as the effective date of the Agreement), by and between Cool Technologies Inc.., a Nevada corporation (hereinafter referred to as \"COOL TECH\"), and VETERAN TECHNOLOGY GROUP, LLC, a Missouri corporation (hereinafter referred to as \"VET TECH\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2017-05-26",
+    "currency": null,
+    "quote": "This Strategic Alliance Agreement (this \"Agreement\") is entered into as of the 26t h day of May, 2017 (hereinafter referred to as the effective date of the Agreement), by and between Cool Technologies Inc.., a Nevada corporation (hereinafter referred to as \"COOL TECH\"), and VETERAN TECHNOLOGY GROUP, LLC, a Missouri corporation (hereinafter referred to as \"VET TECH\").",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement shall be effective as of the date first set forth above and, shall expire on the later of (i) five (5) years from the date hereof, or (ii) with respect to any projects identified in any contract for which VET TECH is billing the client directly, upon the completion of COOL TECH's Services and receipt of payment by COOL TECH from VET TECH for said services.",
+    "page": 2
+   },
+   {
+    "key": "renewal_months",
+    "text": null,
+    "number": 12.0,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement shall be automatically renewed for successive one year periods unless either party gives written notice of termination to the other party at least thirty (30) days prior to the date of expiration.",
+    "page": 2
+   },
+   {
+    "key": "renewal_notice_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "This Agreement shall be automatically renewed for successive one year periods unless either party gives written notice of termination to the other party at least thirty (30) days prior to the date of expiration.",
+    "page": 2
+   },
+   {
+    "key": "exit_notice_days",
+    "text": null,
+    "number": 60.0,
+    "date": null,
+    "currency": null,
+    "quote": "Notwithstanding the foregoing, this Agreement shall be earlier terminated (x) by mutual agreement of the parties, or (y) at any time upon sixty (60) days advance written notice to the other party.",
+    "page": 2
+   }
+  ],
+  "obligations": [
+   {
+    "side": "supplier",
+    "summary": "Take all steps necessary to market and produce its Mobile Generation Program and its other services for clients referred to COOL TECH by VET TECH.",
+    "quote": "COOL TECH shall, in a professional manner, take all steps necessary to market and produce its Mobile Generation Program and its other services (collectively the \"COOL TECH Services\") for clients referred to COOL TECH by VET TECH.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Bill COOL TECH the pre-agreed amount for the engagement as adjusted by any client-approved change orders under certain circumstances.",
+    "quote": "Notwithstanding the foregoing, VET TECH may, at its election, bill the client directly for COOL TECH Services and under such circumstances COOL TECH shall bill VET TECH the pre-agreed amount for the engagement as adjusted by any client-approved change orders.",
+    "page": 1
+   },
+   {
+    "side": "supplier",
+    "summary": "Be held to the same billing and payment terms as is dictated under the Federal Acquisition Regulation guidelines and requirements for any Government Sales brought by VET TECH.",
+    "quote": "For any Government Sales brought by VET TECH COOL TECH agrees to be held to the same billing and payment terms as is dictated under the Federal Acquisition Regulation (FAR) guidelines and requirements; otherwise, COOL TECH will bill the client directly.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Include reference to COOL TECH in each contract and proposal involving COOL TECH Services.",
+    "quote": "VET TECH agrees to include reference to COOL TECH in each contract and proposal involving COOL TECH Services.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Take all steps necessary to market and perform its business management consulting, GAIT Software and other AI services for clients referred to VET TECH by COOL TECH.",
+    "quote": "VET TECH shall, in a professional manner, take all steps necessary to market and perform its business management consulting, GAIT Software and other AI services (collectively the \"VET TECH Services\") for clients referred to VET TECH by COOL TECH.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Bill VET TECH the pre-agreed amount for the engagement as adjusted by any client-approved change orders under certain circumstances.",
+    "quote": "Notwithstanding the foregoing, COOL TECH may, at its election, bill the client directly for VET TECH Services and under such circumstances VET TECH shall bill COOL TECH the pre-agreed amount for the engagement as adjusted by any client-approved change orders; otherwise, VET TECH will bill the client directly.",
+    "page": 2
+   },
+   {
+    "side": "supplier",
+    "summary": "Include reference to VET TECH in each contract and proposal involving VET TECH Services.",
+    "quote": "COOL TECH agrees to include reference to VET TECH in each contract and proposal involving VET TECH Services.",
+    "page": 2
+   },
+   {
+    "side": "both",
+    "summary": "Designate a partner, officer or other senior person to be responsible for the overall administration of this Agreement.",
+    "quote": "Each party shall designate a partner, officer or other senior person to be responsible for the overall administration of this Agreement.",
+    "page": 3
+   },
+   {
+    "side": "both",
+    "summary": "Indemnify, defend and hold the other harmless from and against any and all third-party suits, actions, investigations and proceedings resulting solely and directly from the indemnifying party's negligence or willful misconduct.",
+    "quote": "Each of VET TECH and COOL TECH, at its own expense, shall indemnify, defend and hold the other, its partners, shareholders, directors, officers, employees, and agents harmless from and against any and all third-party suits, actions, investigations and proceedings, and related costs and expenses (including reasonable attorney's fees) resulting solely and directly from the indemnifying party's negligence or willful misconduct.",
+    "page": 4
+   },
+   {
+    "side": "both",
+    "summary": "Give the other prompt written notice of any claim or other matter as to which it believes this indemnification provision is applicable.",
+    "quote": "Each of VET TECH and COOL TECH agrees to give the other prompt written notice of any claim or other matter as to which it believes this indemnification provision is applicable.",
+    "page": 4
+   },
+   {
+    "side": "both",
+    "summary": "Cooperate with the other in the defense of any such claim or other matter.",
+    "quote": "Each party further agrees to cooperate with the other in the defense of any such claim or other matter.",
+    "page": 4
+   },
+   {
+    "side": "both",
+    "summary": "Not engage in any attempt whatsoever, to hire, or to engage as independent contractors, the other's employees or independent contractors during the term of this Agreement and for a period of six months following expiration or termination.",
+    "quote": "COOL TECH and VET TECH agree not to engage in any attempt whatsoever, to hire, or to engage as independent contractors, the other's employees or independent contractors during the term of this Agreement and for a period of six (6) months following expiration or termination of this Agreement except as may be mutually agreed in writing.",
+    "page": 4
+   }
+  ],
+  "gist": {
+   "text": "Cool Tech and Veteran Technology Group form a strategic business alliance with no fixed fee, renewing annually unless ended with 60 days notice.",
+   "quotes": [
+    {
+     "quote": "WHEREAS, COOL TECH and VET TECH wish to enter into a strategic alliance to market and perform certain complementary business consulting services;",
+     "page": 1
+    },
+    {
+     "quote": "This Agreement shall be effective as of the date first set forth above and, shall expire on the later of (i) five (5) years from the date hereof, or (ii) with respect to any projects identified in any contract for which VET TECH is billing the client directly, upon the completion of COOL TECH's Services and receipt of payment by COOL TECH from VET TECH for said services.",
+     "page": 2
+    },
+    {
+     "quote": "This Agreement shall be automatically renewed for successive one year periods unless either party gives written notice of termination to the other party at least thirty (30) days prior to the date of expiration.",
+     "page": 2
+    }
+   ]
+  }
+ }
+}

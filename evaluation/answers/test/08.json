@@ -1,0 +1,69 @@
+{
+ "title": "GluMobileInc_20070319_S-1A_EX-10.09_436630_EX-10.09_Content License Agreement3",
+ "reader": "gemini",
+ "seconds": 9.8,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Fox Mobile Entertainment, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Reference is hereby made to that certain fully executed Wireless Content License Agreement Number 12965 dated as of December 16, 2004, as amended November 11, 2005, (\"Agreement\"), between Fox Mobile Entertainment, Inc. (\"Fox\"), as Administrator for Twentieth Century Fox Film Corporation (\"Trademark Licensor\") and Glu Mobile, Inc. f/k/a Sorrent, Inc. (\"Licensee\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "Glu Mobile, Inc. f/k/a Sorrent, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "Reference is hereby made to that certain fully executed Wireless Content License Agreement Number 12965 dated as of December 16, 2004, as amended November 11, 2005, (\"Agreement\"), between Fox Mobile Entertainment, Inc. (\"Fox\"), as Administrator for Twentieth Century Fox Film Corporation (\"Trademark Licensor\") and Glu Mobile, Inc. f/k/a Sorrent, Inc. (\"Licensee\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "2006-03-27",
+    "currency": null,
+    "quote": "AMENDMENT NO. 2 Dated as of March 27, 2006",
+    "page": 1
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Pay Fox a royalty at the rate of ***** percent (*****%) of Gross Receipts from sale and distribution of the IA2 Audio and Video Wireless Products.",
+    "quote": "From the first unit sold, Fox shall earn a royalty at the rate of ***** percent (*****%) of Licensee's Gross Receipts (as defined in the Agreement) from Licensee's sale and distribution of the IA2 Audio and Video Wireless Products.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Do not recoup any portion of the Ice Age 2 Guarantee through sale and distribution of the IA2 Audio and Video Wireless Products.",
+    "quote": "For the avoidance of doubt, Licensee may not recoup any portion of the Ice Age 2 Guarantee (as defined in Amendment 1) through its sale and distribution of the IA2 Audio and Video Wireless Products.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Do not receive a share of any revenues and have no claim to any revenues earned and collected by Fox for the IA2 Audio and Video Wireless Products distributed through direct-to-consumer distribution channels.",
+    "quote": "Licensee shall not be entitled to receive a share of any revenues and shall have no claim to any revenues earned and collected by Fox, or a third-party Fox designates, for the IA2 Audio and Video Wireless Products which Fox distributes through its and its assigns' direct-to-consumer distribution channels.",
+    "page": 2
+   }
+  ],
+  "gist": {
+   "text": "Fox licenses wireless content to Glu Mobile for a royalty percentage, amending a prior agreement.",
+   "quotes": [
+    {
+     "quote": "Fox grants to Licensee a limited, non-exclusive right and license to distribute the following Wireless Products in connection with the Property \"ICE AGE: THE MELTDOWN\" in the United States",
+     "page": 1
+    },
+    {
+     "quote": "From the first unit sold, Fox shall earn a royalty at the rate of ***** percent (*****%) of Licensee's Gross Receipts (as defined in the Agreement) from Licensee's sale and distribution of the IA2 Audio and Video Wireless Products.",
+     "page": 1
+    }
+   ]
+  }
+ }
+}

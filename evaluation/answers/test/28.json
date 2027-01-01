@@ -1,0 +1,102 @@
+{
+ "title": "IdeanomicsInc_20151124_8-K_EX-10.2_9354744_EX-10.2_Content License Agreement",
+ "reader": "gemini",
+ "seconds": 5.9,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "Beijing Sun Seven Stars Culture Development Limited",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS CONTENT LICENSE AGREEMENT (this \"Agreement\"), dated as of ___________, 2015 (the \"Effective Date\"), is entered into between Beijing Sun Seven Stars Culture Development Limited, a P.R.C. company with an address at Eastern Fangzheng Road, Southern Dongying Village, Hancunhe Town, Fangshan District, Beijing City, P.R.C. (\"Licensor\"), and YOU ON DEMAND HOLDINGS, INC., a Nevada corporation with an address at 375 Greenwich Street, Suite 516, New York, New York 10013 (\"Licensee\").",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "YOU ON DEMAND HOLDINGS, INC.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS CONTENT LICENSE AGREEMENT (this \"Agreement\"), dated as of ___________, 2015 (the \"Effective Date\"), is entered into between Beijing Sun Seven Stars Culture Development Limited, a P.R.C. company with an address at Eastern Fangzheng Road, Southern Dongying Village, Hancunhe Town, Fangshan District, Beijing City, P.R.C. (\"Licensor\"), and YOU ON DEMAND HOLDINGS, INC., a Nevada corporation with an address at 375 Greenwich Street, Suite 516, New York, New York 10013 (\"Licensee\").",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "THIS CONTENT LICENSE AGREEMENT (this \"Agreement\"), dated as of ___________, 2015 (the \"Effective Date\"), is entered into between Beijing Sun Seven Stars Culture Development Limited, a P.R.C. company with an address at Eastern Fangzheng Road, Southern Dongying Village, Hancunhe Town, Fangshan District, Beijing City, P.R.C. (\"Licensor\"), and YOU ON DEMAND HOLDINGS, INC., a Nevada corporation with an address at 375 Greenwich Street, Suite 516, New York, New York 10013 (\"Licensee\").",
+    "page": 1
+   },
+   {
+    "key": "term_months",
+    "text": null,
+    "number": 240.0,
+    "date": null,
+    "currency": null,
+    "quote": "The Term of this Agreement (the \"Term\") shall commence on the Effective Date listed above and continue for twenty (20) years, unless sooner terminated as provided in Section 7(b).",
+    "page": 5
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Use commercially reasonable efforts to remove such Title from Licensee's services upon receiving written notice from Licensor that Licensor no longer has the rights to provide a Title.",
+    "quote": "If Licensee receives written notice from Licensor that Licensor no longer has the rights to provide a Title to Licensee, Licensee shall use commercially reasonable efforts to remove such Title from Licensee's services.",
+    "page": 3
+   },
+   {
+    "side": "supplier",
+    "summary": "Make the Titles available either online or by hard drive within fifteen (15) days after the Effective Date or on December 31, 2015 (whichever is earlier).",
+    "quote": "Within fifteen (15) days after the Effective Date or on December 31, 2015 (whichever is earlier), Licensor shall (at Licensor's sole expense), make the Titles available either online or by hard drive to Licensee or the third-party vendor specified by Licensee to provide or deliver the Titles from Licensee's or its third-party vendor's facilities.",
+    "page": 4
+   },
+   {
+    "side": "both",
+    "summary": "Use commercially reasonable efforts to notify the other and to remedy any technical problems in a timely manner.",
+    "quote": "In the event of technical problems with any of the Titles, each party shall use commercially reasonable efforts to notify the other and to remedy any such problems in a timely manner.",
+    "page": 4
+   },
+   {
+    "side": "supplier",
+    "summary": "Promptly provide written notice to Licensee listing each Additional Title if Licensor develops or obtains rights to license any Additional Title during the Term.",
+    "quote": "Licensor will promptly provide written notice to Licensee in which Licensor lists each Additional Title.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Use its partners and media channels to expand distribution of Licensee's VOD services to more cable MSOs and all other permitted platforms.",
+    "quote": "Licensor will use its partners and media channels to expand distribution of Licensee's VOD services to more cable MSOs and all other platforms for which Licensee is permitted to distribute the Titles under Section 2(a)(i).",
+    "page": 5
+   },
+   {
+    "side": "both",
+    "summary": "Defend, indemnify and hold the other party and its Affiliates harmless from and against judgments, settlements, damages, penalties, costs and expenses arising out of third party claims relating to breach of representations, warranties, covenants or obligations.",
+    "quote": "Each party shall defend, indemnify and hold the other party and its Affiliates, and their respective directors, officers, employees, agents, successors, assigns, licensees and distributors harmless from and against any and all judgments, settlements, damages, penalties, costs and expenses (including, but not limited to, reasonable attorneys' fees) arising out of any third party claims relating to the Indemnifying Party's breach or alleged breach of any of its representations, warranties, covenants or obligations hereunder.",
+    "page": 8
+   },
+   {
+    "side": "both",
+    "summary": "Not disclose to any third party any Confidential Information disclosed by the other party during the Term and for two (2) years thereafter.",
+    "quote": "Each party agrees that, during the Term and for two (2) years thereafter: (i) it will not disclose to any third party any Confidential Information disclosed to it by the other party except as expressly permitted in this Agreement;",
+    "page": 9
+   }
+  ],
+  "gist": {
+   "text": "Beijing Sun Seven Stars licenses video programming to You On Demand Holdings for share consideration, lasting for twenty years.",
+   "quotes": [
+    {
+     "quote": "No royalty or fees of any kind shall be owed by Licensee under this Agreement. The consideration for the licenses granted by Licensor to Licensee under this Agreement is the issuance of the IP Common Shares as defined in the Securities Purchase Agreement, dated as of November 23, 2015, by and among the Licensee and the Licensor (the \"Share Consideration\").",
+     "page": 6
+    },
+    {
+     "quote": "The Term of this Agreement (the \"Term\") shall commence on the Effective Date listed above and continue for twenty (20) years, unless sooner terminated as provided in Section 7(b).",
+     "page": 5
+    }
+   ]
+  }
+ }
+}

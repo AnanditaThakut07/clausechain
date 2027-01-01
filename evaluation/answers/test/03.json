@@ -1,0 +1,129 @@
+{
+ "title": "PcquoteComInc_19990721_S-1A_EX-10.11_6377149_EX-10.11_Co-Branding Agreement1",
+ "reader": "gemini",
+ "seconds": 4.6,
+ "answer": {
+  "terms": [
+   {
+    "key": "party",
+    "text": "PC QUOTE, INC.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This agreement is made effective   Oct. 11, 1996 by and between PC QUOTE, INC. (hereinafter referred to as \"PCQ\"), a Delaware Corporation with its principal place of business at 300 South Wacker Drive, Chicago, Illinois 60605 and AB Wately, Inc. (hereinafter referred to as \"ABW\") with its principal place of business at 33 West 17th Street, New York, NY  10011.",
+    "page": 1
+   },
+   {
+    "key": "party",
+    "text": "AB Wately, Inc.",
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "This agreement is made effective   Oct. 11, 1996 by and between PC QUOTE, INC. (hereinafter referred to as \"PCQ\"), a Delaware Corporation with its principal place of business at 300 South Wacker Drive, Chicago, Illinois 60605 and AB Wately, Inc. (hereinafter referred to as \"ABW\") with its principal place of business at 33 West 17th Street, New York, NY  10011.",
+    "page": 1
+   },
+   {
+    "key": "effective_date",
+    "text": null,
+    "number": null,
+    "date": "1996-10-11",
+    "currency": null,
+    "quote": "This agreement is made effective   Oct. 11, 1996 by and between PC QUOTE, INC. (hereinafter referred to as \"PCQ\"), a Delaware Corporation with its principal place of business at 300 South Wacker Drive, Chicago, Illinois 60605 and AB Wately, Inc. (hereinafter referred to as \"ABW\") with its principal place of business at 33 West 17th Street, New York, NY  10011.",
+    "page": 1
+   },
+   {
+    "key": "payment_days",
+    "text": null,
+    "number": 30.0,
+    "date": null,
+    "currency": null,
+    "quote": "ABW agrees to pay said charges within thirty (30) days of the monthly invoice date.",
+    "page": 2
+   },
+   {
+    "key": "liability_cap",
+    "text": null,
+    "number": null,
+    "date": null,
+    "currency": null,
+    "quote": "LIABILITY UNDER THIS AGREEMENT FROM ANY AND ALL CAUSES, INCLUDING, BUT NOT LIMITED TO, PROGRAM MALFUNCTION OR OPERATIONAL NEGLIGENCE, SHALL BE LIMITED TO GENERAL MONEY DAMAGES IN AN AMOUNT NOT TO EXCEED THE TOTAL CHARGES PAID BY ABW FOR THE SERVICES DURING THE MOST RECENT TWELVE (12) MONTHS OF THE AGREEMENT.",
+    "page": 4
+   }
+  ],
+  "obligations": [
+   {
+    "side": "buyer",
+    "summary": "Send executed subscriber agreements to PCQ before access to quote servers is provided to clients.",
+    "quote": "ABW agrees to sign up all new subscribers to the co-branded service, including execution of all applicable service and exchange agreements, will send to PCQ the executed subscriber agreements before access to the quote servers will be provided to ABW clients by PCQ.",
+    "page": 1
+   },
+   {
+    "side": "buyer",
+    "summary": "Do not provide unauthorized access, reproduce, or redistribute the service.",
+    "quote": "ABW will not provide any unauthorized access to the co-branded service, nor reproduce or redistribute the service in any way.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Include the text All quotes provided by PC Quote, Inc. in co-branded pages displaying quotes.",
+    "quote": "ABW agrees to include the following in the co-branded pages displaying quotes:  \"All quotes provided by PC Quote, Inc.\"",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Include the specified disclaimer on the access page to the co-branded service.",
+    "quote": "ABW also agrees to include the following disclaimer on the access page to the co-branded service:",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Pay monthly charges within thirty days of the monthly invoice date.",
+    "quote": "ABW agrees to pay said charges within thirty (30) days of the monthly invoice date.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Provide a complete list of all clients using the specified format with each payment.",
+    "quote": "ABW will provide a complete list of all clients using the format described in Schedule B with each payment.",
+    "page": 2
+   },
+   {
+    "side": "buyer",
+    "summary": "Field all initial customer support requests and assist clients to the best of knowledge and ability.",
+    "quote": "ABW agrees to field all initial customer support requests and assist its clients to the best of its knowledge and ability.",
+    "page": 3
+   },
+   {
+    "side": "both",
+    "summary": "Hold proprietary information and trade secrets in the same manner as own information.",
+    "quote": "ABW agrees to hold said information in the same manner as ABW deals with its own proprietary information and trade secrets.",
+    "page": 5
+   },
+   {
+    "side": "buyer",
+    "summary": "Do not attempt any reverse engineering of the Hyperfeed.",
+    "quote": "Furthermore, ABW agrees not to attempt any reverse engineering of the HYPERFEED to decode the signals used by PCQ in transmitting the information.",
+    "page": 5
+   },
+   {
+    "side": "supplier",
+    "summary": "Hold information belonging to ABW in the same manner as own proprietary information and trade secrets.",
+    "quote": "PCQ agrees to hold such information in the same manner as PCQ deals with its own proprietary information and trade secrets.",
+    "page": 5
+   }
+  ],
+  "gist": {
+   "text": "PC Quote supplies software and data feeds to AB Watley for a monthly fee under a continuing agreement.",
+   "quotes": [
+    {
+     "quote": "PCQ agrees to allow ABW to co-brand the PCQ SOFTWARE in order to provide a value added service on ABW's World Wide Web site.",
+     "page": 1
+    },
+    {
+     "quote": "ABW will commence payment of a monthly fee for the right to permit access by ABW's clients to said SOFTWARE and HYPERFEED.",
+     "page": 2
+    }
+   ]
+  }
+ }
+}

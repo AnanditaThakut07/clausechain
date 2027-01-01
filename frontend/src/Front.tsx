@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import accuracy from "./accuracy.json";
 import type { Finding, SignCheck } from "./api";
 import { Evidence } from "./Evidence";
 import example from "./example.json";
@@ -40,6 +41,7 @@ export function Front() {
           </div>
           <Evidence check={RESULT} title="5 promises are not backed" example />
         </section>
+        <Tested />
         <Moments />
         <Ending />
       </main>
@@ -301,6 +303,56 @@ function Moments() {
       <p className="honest">
         <strong>When it is not sure, it says so.</strong> A term without proof is never used in a check.
         It waits for you, and everything you and the AI do is kept in the audit log.
+      </p>
+    </section>
+  );
+}
+
+const total = (counts: Record<string, number>) => Object.values(counts).reduce((sum, count) => sum + count, 0);
+const ASKED = total(accuracy.asked);
+const ANSWERED = total(accuracy.found);
+const HANDED = total(accuracy.shown_to_a_person);
+const RESULTS = [
+  { kind: "answered", count: ANSWERED, text: "answered, with the sentence that proves it" },
+  { kind: "handed", count: HANDED, text: "not sure, so it showed you the sentence" },
+  { kind: "missed", count: ASKED - ANSWERED - HANDED, text: "missed" },
+];
+
+/** One thread for every question the lawyers had answered, including the ones ClauseChain missed. */
+function Tested() {
+  const box = useRef<HTMLElement>(null);
+  const [seen, setSeen] = useState(calm());
+  const [only, setOnly] = useState<string | null>(null);
+  useEffect(() => {
+    const watch = new IntersectionObserver(([entry]) => {
+      if (!entry!.isIntersecting) return;
+      watch.disconnect();
+      setSeen(true);
+    }, { threshold: 0.35 });
+    watch.observe(box.current!);
+    return () => watch.disconnect();
+  }, []);
+
+  return (
+    <section className={seen ? "band tested seen" : "band tested"} ref={box}>
+      <div className="band-head">
+        <h2>Tested on {accuracy.contracts} real contracts. <em>Misses included.</em></h2>
+        <p>Lawyers had already marked the answers by hand. Each thread below is one question, such as “When does it end?”</p>
+      </div>
+      <div className={only ? `strands only-${only}` : "strands"} aria-hidden="true">
+        {RESULTS.flatMap((result) => Array.from({ length: result.count }, (_, index) => <i key={`${result.kind}${index}`} className={result.kind} />))
+          .map((strand, index) => <span key={index} style={{ "--at": index } as CSSProperties}>{strand}</span>)}
+      </div>
+      <ul className="strand-key">
+        {RESULTS.map((result) => (
+          <li key={result.kind} className={result.kind} onMouseEnter={() => setOnly(result.kind)} onMouseLeave={() => setOnly(null)}>
+            <strong>{result.count}</strong> {result.text}
+          </li>
+        ))}
+      </ul>
+      <p className="tested-foot">
+        When it showed a fact as proven, it matched the lawyers <strong>{total(accuracy.right)} times out of {total(accuracy.shown)}</strong>.{" "}
+        <a href="https://github.com/AnanditaThakut07/clausechain#how-accurate-is-it">See how we tested</a>
       </p>
     </section>
   );
