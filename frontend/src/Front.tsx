@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import type { Finding, SignCheck } from "./api";
 import { Evidence } from "./Evidence";
 import example from "./example.json";
+import { Rope, type Moment } from "./Rope";
 import { Stage, type StageLink } from "./Stage";
 
 /**
@@ -27,6 +28,7 @@ export function Front() {
       </header>
       <main>
         <Opening />
+        <Problem />
         <Outage />
         <Repair />
         <section className="band">
@@ -54,40 +56,56 @@ const CUSTOMER = (value: ReactNode) => (
   <><small>You promise Meridian Retail</small><p>The Provider shall keep the platform available for at least {value} of each calendar month.</p></>
 );
 
-/** Two promises tied together. The thread cannot hold, because they do not say the same thing. */
+const LINES: Record<Moment, string> = {
+  whole: "While it works, nobody looks.",
+  fraying: "Then your vendor has a bad day.",
+  thread: "And your promise hangs by a thread.",
+};
+
+/** Words rise into place one after another. */
+function Rise({ text, from = 0 }: { text: string; from?: number }) {
+  return text.split(" ").map((word, index) => (
+    <span className="rise" key={index}><span style={{ "--i": index + from } as CSSProperties}>{word}</span>{" "}</span>
+  ));
+}
+
+/** What the vendor promised on the left, what you promised on the right, and the rope between them. */
 function Opening() {
-  const [broken, setBroken] = useState(calm);
-  useEffect(() => {
-    if (broken) return;
-    const timer = setTimeout(() => setBroken(true), 2600);
-    return () => clearTimeout(timer);
-  }, [broken]);
+  const [moment, setMoment] = useState<Moment>("whole");
   const story = () => document.getElementById("outage")?.scrollIntoView({ behavior: calm() ? "auto" : "smooth" });
 
   return (
-    <section className={broken ? "opening snapped" : "opening"}>
-      <div className="opening-words">
-        <h1>Before you promise it, <em>check you can keep it.</em></h1>
-        <div>
-          <p>Your vendor promises you one thing. You promise your customer more. ClauseChain reads both contracts and finds the gap before you sign.</p>
-          <div className="actions">
-            <a className="button primary" href={TRY}>Try it with sample contracts</a>
-            <button onClick={story}>Watch a promise break</button>
-          </div>
+    <section className={`opening ${moment}`}>
+      <h1><Rise text="Before you promise it," /> <em><Rise text="check you can keep it." from={4} /></em></h1>
+      <div className="rope-wrap">
+        <Rope onMoment={setMoment} />
+        <p className="tag"><strong>99.5%</strong> your vendor promises you</p>
+        <p className="tag"><strong>99.9%</strong> you promise your customer</p>
+        <p className="rope-line" key={moment} aria-hidden="true">{LINES[moment]}</p>
+      </div>
+      <div className="opening-foot">
+        <p>ClauseChain reads your customer and vendor contracts together, and finds the promises you cannot keep before you sign them.</p>
+        <div className="actions">
+          <a className="button primary" href={TRY}>Try it with sample contracts</a>
+          <button onClick={story}>Watch a promise break</button>
         </div>
       </div>
-      <div className="tied">
-        <Stage
-          live={false}
-          pull
-          nodes={[
-            { id: "v", side: "vendor", label: "", body: VENDOR(<mark>99.5%</mark>) },
-            { id: "c", side: "customer", label: "", body: CUSTOMER(<mark>99.9%</mark>) },
-          ]}
-          links={[{ id: "v", vendor: "v", customer: "c", state: "strained", broken }]}
-        />
-        <p className="tied-note">The gap is yours to pay for.</p>
-      </div>
+    </section>
+  );
+}
+
+const PROBLEM = "Your hosting company promises you 99.5%. You promise your customer 99.9%. It looks like nothing. It can be almost three hours a month, and every minute of it is yours to pay for.".split(" ");
+
+/** The problem in one breath. Each word lights up as the page moves. */
+function Problem() {
+  const section = useRef<HTMLElement>(null);
+  const text = useRef<HTMLParagraphElement>(null);
+  useScrolled(section, (part) => text.current!.style.setProperty("--lit", String(Math.min(part * 1.15, 1) * (PROBLEM.length + 3))));
+  return (
+    <section className="problem" ref={section}>
+      <p ref={text}>
+        {PROBLEM.map((word, index) => <span key={index} style={{ "--i": index } as CSSProperties}>{word} </span>)}
+      </p>
     </section>
   );
 }
@@ -139,7 +157,7 @@ function Outage() {
   }));
 
   return (
-    <section className="outage-story" id="outage" ref={section}>
+    <section className="outage-story" id="outage" ref={section} style={{ "--heat": minutes / LENGTH } as CSSProperties}>
       <div className="outage-view">
         <div className="outage-words">
           <p className="clock"><strong>{Math.floor(minutes / 60)}:{String(minutes % 60).padStart(2, "0")}</strong> hours down</p>
@@ -206,7 +224,10 @@ function Repair() {
             {agreed ? <path key="whole" d="M20 0V100" /> : <><path d="M20 0C20 14 23 22 33 27" /><path d="M20 100C20 86 17 78 7 73" /></>}
           </svg>
           <div className="slip">{VENDOR(<mark>99.5%</mark>)}</div>
-          <p className="stamp" aria-hidden="true">Meridian Retail agreed</p>
+          <div className="signed" aria-hidden="true">
+            <svg viewBox="0 0 220 70"><path pathLength={1} d="M8 52C22 20 34 6 38 12C43 20 24 56 30 56C37 56 48 18 56 18C62 18 50 54 57 54C66 54 72 36 80 36C86 36 74 54 83 54C92 54 96 30 104 32C109 34 99 54 108 54C117 54 124 10 133 8C141 7 121 54 131 55C142 56 146 38 154 38C160 38 152 54 161 53C174 51 186 34 212 30" /></svg>
+            <p>Agreed by Meridian Retail</p>
+          </div>
         </div>
       </div>
       <ol ref={list}>
@@ -249,29 +270,12 @@ function Moments() {
   );
 }
 
-/** The two promises from the opening, now saying the same thing. */
+/** The rope from the opening, woven whole again. */
 function Ending() {
-  const box = useRef<HTMLElement>(null);
-  const [joined, setJoined] = useState(calm);
-  useEffect(() => {
-    const watch = new IntersectionObserver(([entry]) => entry!.isIntersecting && setJoined(true), { threshold: 0.55 });
-    watch.observe(box.current!);
-    return () => watch.disconnect();
-  }, []);
   return (
-    <section className="ending" ref={box}>
-      <div className="tied">
-        <Stage
-          live={false}
-          pull
-          nodes={[
-            { id: "v", side: "vendor", label: "", body: VENDOR(<mark>99.5%</mark>) },
-            { id: "c", side: "customer", label: "", body: CUSTOMER(joined ? <ins>99.5%</ins> : <mark>99.9%</mark>) },
-          ]}
-          links={[{ id: "v", vendor: "v", customer: "c", state: "holds", broken: !joined }]}
-        />
-      </div>
-      <h2>Make promises that hold.</h2>
+    <section className="ending">
+      <Rope mend />
+      <h2>Make promises <em>that hold.</em></h2>
       <a className="button primary" href={TRY}>Try it with sample contracts</a>
       <p className="muted">Free, with no account. The samples are fictional, so nothing of yours is needed.</p>
     </section>
