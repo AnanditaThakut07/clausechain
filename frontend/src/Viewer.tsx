@@ -1,8 +1,16 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { api, type Contract, type ContractDetail, type Obligation, type Source, type Term } from "./api";
 
-/** The promises that are compared, and when the contract ends. The rest waits behind a button. */
-const MAIN = ["uptime_percent", "breach_notice_hours", "payment_days", "exit_notice_days", "liability_cap", "expiry_date"];
+/** The promises that are compared, and when the contract ends, in everyday words. The rest waits behind a button. */
+const PLAIN: Record<string, { vendor: string; customer: string }> = {
+  uptime_percent: { vendor: "uptime they promise you", customer: "uptime you promise them" },
+  breach_notice_hours: { vendor: "to tell you about a data breach", customer: "for you to report a data breach" },
+  payment_days: { vendor: "for you to pay them", customer: "for them to pay you" },
+  exit_notice_days: { vendor: "notice for you to leave", customer: "notice for them to leave" },
+  liability_cap: { vendor: "the most they would pay you", customer: "the most you would owe them" },
+  expiry_date: { vendor: "when it ends", customer: "when it ends" },
+};
+const MAIN = Object.keys(PLAIN);
 
 const READERS = { gemini: "Read by Gemini", groq: "Read by Groq", basic: "Basic reading, without AI" };
 
@@ -16,6 +24,8 @@ interface Item extends Source {
 }
 
 const termItem = (term: Term): Item & { key: string } => ({ ...term, rowId: `term-${term.id}` });
+/** Where the sentence stands in the contract. Cards follow the same order, so their strings do not cross. */
+const place = (item: Item) => (item.page ?? 1e6) * 1e6 + (item.boxes[0] ? item.boxes[0][1] * 1e5 : item.start ?? 0);
 const dutyItem = (duty: Obligation): Item => ({
   ...duty,
   rowId: `duty-${duty.id}`,
@@ -36,6 +46,7 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
   const [tab, setTab] = useState<"terms" | "duties">("terms");
   const [selected, setSelected] = useState<string>();
   const [full, setFull] = useState(false);
+  const [near, setNear] = useState<string>(); // the one under the mouse
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const body = useRef<HTMLDivElement>(null);
@@ -83,16 +94,23 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
   const duties = detail?.obligations ?? [];
   const items = tab === "terms" ? terms : duties.map(dutyItem);
   const term = items.find((item) => item.rowId === selected);
-  const proven = terms.filter((item) => !item.review_reason);
+  const proven = terms
+    .filter((item) => !item.review_reason)
+    .map((item) => ({ ...item, label: PLAIN[item.key]?.[contract.role] ?? item.label }))
+    .sort((a, b) => place(a) - place(b));
   const main = proven.filter((item) => MAIN.includes(item.key));
   const short = main.length > 2 && main.length < proven.length;
   const review = items.filter((item) => item.review_reason);
 
   function open(next: "terms" | "duties") {
     setTab(next);
-    const first = next === "terms" ? main[0] ?? terms[0] : duties[0] && dutyItem(duties[0]);
+    const first = next === "terms" ? main.find((item) => item.key === MAIN[0]) ?? main[0] ?? terms[0] : duties[0] && dutyItem(duties[0]);
     setSelected(first?.rowId);
   }
+
+  const facts = full || !short ? proven : main;
+  /** Everything on screen that has a sentence behind it gets a string. */
+  const shown = [...review, ...(tab === "terms" ? facts : items)].filter((item, index, all) => item.page && all.findIndex((other) => other.rowId === item.rowId) === index);
 
   const group = (title: string, rows: Item[]) =>
     !!rows.length && (
@@ -100,7 +118,10 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
         {title && <h3>{title}</h3>}
         <ul>
           {rows.map((item) => (
-            <Row key={item.rowId} item={item} open={item.rowId === term?.rowId} onOpen={() => setSelected(item.rowId)} />
+            <Row
+              key={item.rowId} item={item} open={item.rowId === term?.rowId}
+              onOpen={() => setSelected(item.rowId)} onNear={(on) => setNear(on ? item.rowId : undefined)}
+            />
           ))}
         </ul>
       </>
@@ -111,6 +132,7 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
       <header>
         <div>
           <h2>{contract.role === "vendor" ? `What ${contract.counterparty} promises you` : `What you promise ${contract.counterparty}`}</h2>
+          <p className="muted">{contract.read_by ? `AI found ${terms.length} facts. Yellow is the sentence that proves each one.` : "AI is looking for the promises in this contract."}</p>
         </div>
         <div className="actions">
           {(contract.read_by === "basic" || failed) && (
@@ -121,11 +143,8 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
       {error && <p className="error" role="alert">{error}</p>}
       <div className="reader" ref={body}>
         <section className="terms" aria-label="What the contract says">
-          {!contract.read_by && (
-            <p className="muted">
-              {failed ? "This contract could not be read. Choose “Read with AI” to try again." : "Finding the key terms…"}
-            </p>
-          )}
+          {!contract.read_by && failed && <p className="muted">This contract could not be read. Choose “Read with AI” to try again.</p>}
+          {!contract.read_by && !failed && <ul className="finding" aria-label="Reading">{MAIN.map((key, index) => <li key={key} style={{ animationDelay: `${index * 0.15}s` }} />)}</ul>}
           {!!detail?.read_by && (
             <div className="tabs">
               <button aria-pressed={tab === "terms"} onClick={() => open("terms")}>Key facts</button>
@@ -135,7 +154,7 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
             </div>
           )}
           {group("Check these yourself", review)}
-          {tab === "terms" && group("", full || !short ? proven : main)}
+          {tab === "terms" && group("", facts)}
           {tab === "terms" && short && (
             <button className="fold" onClick={() => setFull(!full)}>{full ? "Show fewer facts" : `Show all ${proven.length} facts`}</button>
           )}
@@ -162,35 +181,26 @@ export function Viewer({ contract, openTerm, failed, onRead, onDelete }: Props) 
             <button onClick={onDelete}>Delete contract</button>
           </details>
         </section>
-        <Pages detail={detail} contract={contract} term={term} />
-        <Thread container={body} term={term} />
+        <Pages detail={detail} contract={contract} term={term} items={shown} near={near} scanning={!contract.read_by && !failed} onPick={setSelected} />
+        <Threads container={body} items={shown} selected={term?.rowId} near={near} />
       </div>
     </article>
   );
 }
 
-function Row({ item, open, onOpen }: { item: Item; open: boolean; onOpen: () => void }) {
+function Row({ item, open, onOpen, onNear }: { item: Item; open: boolean; onOpen: () => void; onNear: (on: boolean) => void }) {
   return (
-    <li className={open ? "term open" : "term"}>
+    <li className={open ? "term open" : "term"} data-row={item.rowId} onPointerEnter={() => onNear(true)} onPointerLeave={() => onNear(false)}>
       <button onClick={onOpen} aria-expanded={open}>
+        {item.value && <strong className={item.value.length > 14 ? "long" : undefined}>{item.value}</strong>}
         <span className={item.value ? undefined : "sentence"}>{item.label}</span>
-        {item.value && <strong>{item.value}</strong>}
       </button>
       {open && (
-        <div className="proof">
+        <div className={item.review_reason ? "proof" : "proof small-only"}>
           <blockquote>{item.quote}</blockquote>
-          {item.review_reason ? (
-            <p className="reason">{item.review_reason} <a href="#/review">Settle it in To check</a></p>
-          ) : (
-            <p className="muted">
-              {item.checked_at ? "Checked by a person" : `Exact words found on page ${item.page}`}
-            </p>
-          )}
+          {item.review_reason && <p className="reason">{item.review_reason} <a href="#/review">Decide in To check</a></p>}
           {item.page && (
-            <button
-              className="jump"
-              onClick={() => document.querySelector(".mark")?.scrollIntoView({ block: "center" })}
-            >
+            <button className="jump" onClick={() => document.querySelector(".mark")?.scrollIntoView({ block: "center" })}>
               Show in contract
             </button>
           )}
@@ -200,7 +210,19 @@ function Row({ item, open, onOpen }: { item: Item; open: boolean; onOpen: () => 
   );
 }
 
-function Pages({ detail, contract, term }: { detail?: ContractDetail; contract: Contract; term?: Item }) {
+const leftmost = (item: Item) => item.boxes.reduce((best, box, index) => (box[0] < item.boxes[best]![0] - 0.01 ? index : best), 0);
+
+interface PagesProps {
+  detail?: ContractDetail;
+  contract: Contract;
+  term?: Item;
+  items: Item[];
+  near?: string;
+  scanning: boolean;
+  onPick: (rowId: string) => void;
+}
+
+function Pages({ detail, contract, term, items, near, scanning, onPick }: PagesProps) {
   const scroller = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -214,7 +236,7 @@ function Pages({ detail, contract, term }: { detail?: ContractDetail; contract: 
 
   return (
     <div
-      className="sheets"
+      className={scanning ? "sheets scanning" : "sheets"}
       ref={scroller}
       tabIndex={0}
       role="region"
@@ -227,19 +249,25 @@ function Pages({ detail, contract, term }: { detail?: ContractDetail; contract: 
             <figure className="sheet" key={page.number}>
               {/* The page is a picture, so screen readers get the extracted text below. */}
               <img src={api.pageUrl(contract.id, page.number)} alt="" loading="lazy" width="1400" height="1980" />
-              {here?.boxes.map(([left, top, width, height], index) => (
-                <span
-                  className="mark"
-                  key={`${here.rowId}-${index}`}
-                  style={{
-                    left: `${left * 100}%`,
-                    top: `${top * 100}%`,
-                    width: `${width * 100}%`,
-                    height: `${height * 100}%`,
-                    animationDelay: `${index * 120}ms`,
-                  }}
-                />
-              ))}
+              {/* The proof of every fact on screen. Each can also be picked from its row, so this is for the mouse. */}
+              {/* A string is tied to the line that starts furthest left, so it does not run over the text. */}
+              {[...items.filter((item) => item !== term && item.rowId !== here?.rowId), ...(here ? [here] : [])].filter((item) => item.page === page.number).map((item) =>
+                item.boxes.map(([left, top, width, height], index) => (
+                  <span
+                    className={item.rowId === here?.rowId ? "mark" : item.rowId === near ? "hint near" : "hint"}
+                    data-proof={index === leftmost(item) ? item.rowId : undefined}
+                    key={`${item.rowId}-${index}-${item.rowId === here?.rowId}`}
+                    onClick={() => onPick(item.rowId)}
+                    style={{
+                      left: `${left * 100}%`,
+                      top: `${top * 100}%`,
+                      width: `${width * 100}%`,
+                      height: `${height * 100}%`,
+                      animationDelay: `${index * 120}ms`,
+                    }}
+                  />
+                )),
+              )}
               <figcaption className="sr-only">Page {page.number}. {page.text}</figcaption>
             </figure>
           );
@@ -249,7 +277,7 @@ function Pages({ detail, contract, term }: { detail?: ContractDetail; contract: 
         return (
           <div className="sheet text" key={page.number}>
             {page.text.slice(0, start)}
-            {here && <mark className="mark">{page.text.slice(start, end)}</mark>}
+            {here && <mark className="mark" data-proof={here.rowId}>{page.text.slice(start, end)}</mark>}
             {page.text.slice(end)}
           </div>
         );
@@ -258,42 +286,54 @@ function Pages({ detail, contract, term }: { detail?: ContractDetail; contract: 
   );
 }
 
-/** The red thread: joins the selected term to the words in the contract that prove it. */
-function Thread({ container, term }: { container: React.RefObject<HTMLDivElement | null>; term?: Item }) {
-  const line = useRef<SVGPathElement>(null);
-  const ends = useRef<SVGGElement>(null);
+interface ThreadsProps {
+  container: React.RefObject<HTMLDivElement | null>;
+  items: Item[];
+  selected?: string;
+  near?: string;
+}
+
+/** One string from every fact to the sentence that proves it. The picked one is red, the others are quiet. */
+function Threads({ container, items, selected, near }: ThreadsProps) {
+  const svg = useRef<SVGSVGElement>(null);
 
   useLayoutEffect(() => {
     const box = container.current;
-    const path = line.current;
-    if (!box || !path) return;
+    const pages = box?.querySelector<HTMLElement>(".sheets");
+    const list = box?.querySelector<HTMLElement>(".terms");
+    if (!box || !pages || !list) return;
 
     function draw() {
-      const row = box!.querySelector<HTMLElement>(".term.open > button");
-      const mark = box!.querySelector<HTMLElement>(".mark");
-      const pages = box!.querySelector<HTMLElement>(".sheets");
-      const list = box!.querySelector<HTMLElement>(".terms");
-      let d = "";
-      if (row && mark && pages && list) {
-        const origin = box!.getBoundingClientRect();
-        const from = row.getBoundingClientRect();
-        const to = mark.getBoundingClientRect();
-        const view = pages.getBoundingClientRect();
-        const listView = list.getBoundingClientRect();
-        // When an end is scrolled out of view, the thread runs to the edge it left by.
-        const clamp = (y: number, area: DOMRect) =>
-          Math.min(Math.max(y, area.top + 8), area.bottom - 8) - origin.top;
-        const x1 = from.right - origin.left;
-        const y1 = clamp(from.top + from.height / 2, listView);
-        const x2 = to.left - origin.left - 4;
-        const y2 = clamp(to.top + to.height / 2, view);
-        const bend = (x2 - x1) / 2;
-        d = `M${x1} ${y1} C${x1 + bend} ${y1} ${x2 - bend} ${y2} ${x2} ${y2}`;
-        ends.current?.children[0]?.setAttribute("transform", `translate(${x1} ${y1})`);
-        ends.current?.children[1]?.setAttribute("transform", `translate(${x2} ${y2})`);
+      const origin = box!.getBoundingClientRect();
+      const view = pages!.getBoundingClientRect();
+      const listView = list!.getBoundingClientRect();
+      for (const line of svg.current?.children ?? []) {
+        const id = (line as SVGGElement).dataset.id;
+        const row = box!.querySelector<HTMLElement>(`[data-row="${id}"] > button`);
+        const mark = box!.querySelector<HTMLElement>(`[data-proof="${id}"]`);
+        let d = "";
+        if (row && mark) {
+          const from = row.getBoundingClientRect();
+          const to = mark.getBoundingClientRect();
+          const start = from.top + from.height / 2;
+          const end = to.top + to.height / 2;
+          const inside = (y: number, area: DOMRect) => y > area.top && y < area.bottom;
+          // When an end is scrolled out of view, the picked string runs to the edge it left by. Others are hidden.
+          if (id === selected || (inside(start, listView) && inside(end, view))) {
+            const clamp = (y: number, area: DOMRect) => Math.min(Math.max(y, area.top + 8), area.bottom - 8) - origin.top;
+            const x1 = from.right - origin.left;
+            const y1 = clamp(start, listView);
+            const x2 = to.left - origin.left - 4;
+            const y2 = clamp(end, view);
+            const bend = (x2 - x1) / 2;
+            d = `M${x1} ${y1} C${x1 + bend} ${y1} ${x2 - bend} ${y2} ${x2} ${y2}`;
+            line.children[1]!.setAttribute("transform", `translate(${x1} ${y1})`);
+            line.children[2]!.setAttribute("transform", `translate(${x2} ${y2})`);
+          }
+        }
+        line.children[0]!.setAttribute("d", d);
+        line.toggleAttribute("hidden", !d);
       }
-      path!.setAttribute("d", d);
-      ends.current?.toggleAttribute("hidden", !d);
     }
 
     draw();
@@ -307,10 +347,22 @@ function Thread({ container, term }: { container: React.RefObject<HTMLDivElement
     };
   });
 
+  // The picked string is drawn last, on top of the others.
+  const ordered = [...items].sort((a, b) => Number(a.rowId === selected) - Number(b.rowId === selected));
   return (
-    <svg className="thread" aria-hidden="true">
-      <path key={term?.rowId} ref={line} pathLength={1} />
-      <g ref={ends}><circle r="5" /><circle r="5" /></g>
+    <svg className="thread" aria-hidden="true" ref={svg}>
+      {ordered.map((item) => (
+        <g
+          key={`${item.rowId} ${item.rowId === selected}`}
+          data-id={item.rowId}
+          className={item.rowId === selected ? "on" : item.rowId === near ? "near" : undefined}
+          style={{ "--wait": `${item.rowId === selected ? 0 : 0.25 + items.indexOf(item) * 0.16}s` } as CSSProperties}
+        >
+          <path pathLength={1} />
+          <circle r="4.5" />
+          <circle r="4.5" />
+        </g>
+      ))}
     </svg>
   );
 }

@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
 import { api, type Contract, type Role } from "./api";
 import { Viewer } from "./Viewer";
 
 const GROUPS: { role: Role; title: string; note: string; empty: string }[] = [
-  { role: "vendor", title: "Your vendors", note: "what they promise you", empty: "No vendor contracts yet." },
-  { role: "customer", title: "Your customers", note: "what you promise them", empty: "No customer contracts yet." },
+  { role: "vendor", title: "Your vendors", note: "promise you", empty: "No vendor contracts yet." },
+  { role: "customer", title: "Your customers", note: "are promised by you", empty: "No customer contracts yet." },
 ];
 
 export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: string }) {
@@ -103,12 +103,14 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
             {GROUPS.map((group) => {
               const items = contracts.filter((item) => item.role === group.role);
               return (
-                <div key={group.role} className={`group ${group.role}`}>
+                <Fragment key={group.role}>
+                {group.role === "customer" && <div className="you"><b>You</b></div>}
+                <div className={`group ${group.role}`}>
                   <h2>{group.title} <small>{group.note}</small></h2>
                   {!items.length && <p className="muted">{group.empty}</p>}
                   <ul>
                     {items.map((item) => (
-                      <li key={item.id} className={item.id === reading ? "reading" : undefined}>
+                      <li key={item.id} className={item.id === reading ? "reading" : item.read_by ? "read" : undefined}>
                         <button
                           className="contract"
                           aria-pressed={item.id === selected}
@@ -121,6 +123,7 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
                     ))}
                   </ul>
                 </div>
+                </Fragment>
               );
             })}
             <button className="add" onClick={() => dialog.current?.showModal()}>Add contract</button>

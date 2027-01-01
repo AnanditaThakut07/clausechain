@@ -83,7 +83,7 @@ function help(screen: string, now: Progress | undefined): Help {
     if (now && !now.read) return { title, hint: "A promise has two sides. Add a contract from the other side too." };
     return {
       title,
-      hint: "Click a fact to see the sentence that proves it.",
+      hint: "Every promise is tied to the sentence that proves it. Click one to follow its string.",
       next: now && { label: "Next: can I keep it?", href: "#/sign" },
     };
   }
