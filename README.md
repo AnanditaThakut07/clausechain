@@ -6,36 +6,64 @@ ClauseChain checks a new customer contract against your existing vendor contract
 sign it, so you do not promise something your vendors do not back up. Built for the Product Space
 Agentic AI Hackathon 2027, Problem Statement 4.
 
-**Live demo:** https://clausechain.vercel.app
+**Live demo:** https://clausechain.vercel.app. Press **Show me** and Kadi, a chain link, walks you through it
+in about a minute. No account is needed and the sample companies are fictional.
 
-## What works today
+![Kadi points at the outage result: you owe ₹2,00,000 and your vendor pays you ₹20,000](docs/outage.png)
 
-- Ask "Can I sign this?" and an agent compares uptime, breach notice, payment, exit notice and
-  liability with the vendors behind the service, and shows each gap in rupees with a fix
-- Let the agent write safer wording for every gap, approve or edit each clause, and get one ready email
-  for each company to ask
-- Read each contract in one sentence, with links to the clauses it came from
-- Drop in the version the other company sent back and see every change, old to new. Changes you asked
-  for and changes nobody mentioned are kept apart, and you see how many gaps are left if you accept
-- Ask a question in your own words and get a short answer with the sentences that prove it
-- Open on a front page where scrolling runs one vendor outage and shows what it costs, with no server
-  needed to display it
-- Add vendor and customer contracts as PDF or Word files, or load five fictional samples
-- See every contract on a living map, play a vendor outage, and watch which customer promises snap,
-  when, and what you would owe and could claim back
-- Trace any verdict in an evidence graph, from the exact contract words through each check to the result
-- Find 16 key terms, such as dates, fees, uptime, credits, notice periods and liability limits
-- Click a term to see the exact words behind it highlighted in the original contract
-- Send anything unproven to a person, with the reason
-- List the terms a contract does not mention
-- List what you must do and what the other company must do
-- See every start, notice deadline, renewal and end date on one timeline
-- Get alerts 30 days before a notice deadline, mark what you decided, and export every date to your
-  calendar with reminders at 30, 14, 7 and 1 days
-- Confirm, correct or remove anything the contract did not prove, in one queue
-- Turn a real outage into an exact credit claim, with the last day to send it and a ready email
-- See everything that waits for your yes in one list. Nothing is used or sent before you approve it
-- Keep a sealed history of every step, showing whether you, the AI or code did it, and download it
+## The problem
+
+A customer asks for 99.9% uptime and you sign. Your hosting vendor only promised you 99.5%. Each contract
+looks fine alone. Together they leave almost three hours a month that you pay for. ClauseChain reads both
+sides, finds promises you cannot keep, and helps you fix them before you sign.
+
+## Every requirement, and where to see it
+
+| Problem Statement 4 asks for | Where it is |
+|---|---|
+| Upload contracts | **Contracts**, Add contract. PDF or Word |
+| Parties, dates, renewal, payment, termination, services | **Contracts**, Key facts. 16 kinds of term |
+| Obligations of each party | **Contracts**, Who does what |
+| A source for every insight | Click any fact. A string runs to the exact words in the contract |
+| Short summary | The sentence at the top of each contract, with its clauses |
+| Questions in plain language | **Ask** |
+| Compare versions | **Contracts**, What changed |
+| Timeline, renewals and deadlines | **Deadlines**, with calendar export |
+| Alerts | **Deadlines**, 30 days before a notice date |
+| Flag clauses for human review | **To check** |
+
+## What it adds
+
+- **Can I keep it?** An agent compares a customer contract with the vendor contracts behind it and shows each
+  gap, in rupees where the contract allows it
+- **Better wording.** AI writes the smallest change that closes the gap, code checks it, and you approve it
+- **What if a vendor fails?** Play an outage on a live map and watch which promises break, and what you owe
+- **Claim it back.** Paste the vendor's outage message to get the amount, the last day to ask and the email
+- **Changes nobody mentioned.** A returned contract is compared sentence by sentence, and changes you did not
+  ask for come first
+- **A second look.** If the AI skips an important subject, plain search finds the sentence and hands it to you
+- **A sealed audit log** that shows whether you, the AI or code did each step
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  F[PDF or Word] --> R[AI reads<br/>Gemini, Groq as backup]
+  R --> C{Code checks<br/>quote, number, date}
+  C -- proven --> P[Proven facts]
+  C -- not proven --> H[To check<br/>a person decides]
+  H --> P
+  P --> G[Gaps and wording]
+  P --> O[Outage and claims]
+  P --> D[Deadlines and alerts]
+  P --> Q[Questions and versions]
+  G & O & Q --> Y[You approve]
+  Y --> L[Sealed audit log]
+```
+
+AI reads and writes language. Tested code does every date, amount and comparison. Nothing is sent for you.
+
+React and TypeScript on Vercel, FastAPI and SQLAlchemy on Render, with Postgres or SQLite.
 
 ## How accurate is it?
 
@@ -180,5 +208,7 @@ Run the tests with `pytest` inside `backend`.
 - Scanned PDFs without a text layer are not supported.
 - With AI on, contract text is sent to Google or Groq. Do not use real confidential contracts on a
   free AI plan.
+- AI replies are kept in the database for a week and reused for the exact same request, so a free AI
+  plan lasts longer. Set `KEEP_AI_REPLIES=no` to turn this off.
 - A matching quote proves that the words are in the contract, not that they were understood correctly.
 - All sample companies and contracts are fictional.

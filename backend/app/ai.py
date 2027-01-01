@@ -14,6 +14,7 @@ from pydantic import BaseModel, ValidationError, field_validator
 
 from .config import settings
 from .quotes import join_lines
+from .replies import remembered
 from .terms import TERMS
 
 log = logging.getLogger("clausechain.ai")
@@ -302,7 +303,14 @@ def read(pages: list[str]) -> tuple[str, Answer]:
 
 
 def ask(instructions: str, prompt: str, schema: dict) -> dict:
-    """Ask for JSON, trying each Gemini model in turn and then Groq."""
+    """Ask for JSON, unless the same request was answered this week."""
+    return remembered(
+        [instructions, prompt, schema], lambda: _ask_now(instructions, prompt, schema)
+    )
+
+
+def _ask_now(instructions: str, prompt: str, schema: dict) -> dict:
+    """Try each Gemini model in turn and then Groq."""
     attempts = []
     if settings.gemini_api_key:
         attempts += [(_gemini_json, model) for model in settings.gemini_models]

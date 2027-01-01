@@ -32,7 +32,8 @@ def base():
 
 @pytest.fixture(autouse=True)
 def no_ai(monkeypatch):
-    """Tests never call a real AI service, whatever keys the machine has."""
+    """Tests never call a real AI service, whatever keys the machine has, or reuse a reply."""
+    monkeypatch.setattr("app.replies.settings", replace(settings, keep_replies=False))
     monkeypatch.setattr(ai, "settings", replace(settings, gemini_api_key="", groq_api_key=""))
 
 

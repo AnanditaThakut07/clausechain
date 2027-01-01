@@ -6,7 +6,7 @@ export interface Progress extends Summary {
   played: boolean;
 }
 
-type Step = { name: string; screen: string; asks: string; what: string; done: (now: Progress) => boolean };
+type Step = { name: string; screen: string; asks: string; done: (now: Progress) => boolean };
 
 /** The whole product in order. Each step uses what the one before it found. */
 export const STEPS: Step[] = [
@@ -14,28 +14,24 @@ export const STEPS: Step[] = [
     name: "Contracts",
     screen: "contracts",
     asks: "What was promised?",
-    what: "AI reads your contracts and finds every promise, with the sentence that proves it.",
     done: (now) => now.read && !now.unread,
   },
   {
     name: "Check",
     screen: "sign",
     asks: "Can I keep it?",
-    what: "Those promises are compared. Where you promised too much, you get better wording to ask for.",
     done: (now) => now.checked,
   },
   {
     name: "Outage",
     screen: "map",
     asks: "What if a vendor fails?",
-    what: "Switch a vendor off and see which customers you let down, and what you owe.",
     done: (now) => now.played,
   },
   {
     name: "Deadlines",
     screen: "timeline",
     asks: "What is coming up?",
-    what: "See the last day to say no before a contract renews by itself.",
     done: (now) => now.decided,
   },
 ];
@@ -103,7 +99,7 @@ function help(screen: string, now: Progress | undefined): Help {
   if (screen === "timeline") {
     const title = "What is coming up?";
     if (empty) return { title, next: samples };
-    if (now?.decided) return { title, hint: "Your choice is saved, and its alert has stopped.", next: { label: "Finish", href: "#/start" } };
+    if (now?.decided) return { title, hint: "Your choice is saved, and its alert has stopped.", next: { label: "See your contracts", href: "#/contracts" } };
     return { title, hint: "A red dot is your last day to act." };
   }
   if (screen === "claim") return { title: "What can I claim back?" };
@@ -146,7 +142,6 @@ export function Menu({ screen, now, onAsk }: { screen: string; now?: Progress; o
   const here = (name: string) => (screen === name || (name === "map" && screen === "claim") ? ("page" as const) : undefined);
   return (
     <nav aria-label="Main">
-      <a className="plain" href="#/start" aria-current={here("start")}>Start here</a>
       <ol>
         {STEPS.map((step, index) => {
           const done = !!now && step.done(now);

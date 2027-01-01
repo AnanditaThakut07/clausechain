@@ -81,7 +81,11 @@ export function Contracts({ openId, openTerm }: { openId?: string; openTerm?: st
   }, [files]);
 
   // Contracts are read one at a time, so a free AI plan's rate limit is not hit at once.
-  const reading = contracts?.find((item) => !item.read_by && !failed.includes(item.id))?.id;
+  const waiting = contracts?.filter((item) => !item.read_by && !failed.includes(item.id));
+  // The one being read is finished first. After it comes the one on screen.
+  const current = useRef<string>(undefined);
+  const reading = (waiting?.find((item) => item.id === current.current) ?? waiting?.find((item) => item.id === selected) ?? waiting?.[0])?.id;
+  useEffect(() => { current.current = reading; }, [reading]);
   useEffect(() => {
     if (!reading) return;
     api.readTerms(reading).then(update, () => setFailed((ids) => [...ids, reading]));

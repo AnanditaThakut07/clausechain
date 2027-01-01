@@ -8,6 +8,7 @@ cannot be reached, code runs the checks that are left.
 import json
 import logging
 from datetime import UTC, datetime, timedelta
+from functools import partial
 
 import httpx
 from sqlalchemy import select
@@ -20,6 +21,7 @@ from .models import AuditEvent, Document, SignCheck, SupportLink
 from .parsing import quote_boxes
 from .quotes import numbers_in
 from .reading import check as check_claims
+from .replies import remembered
 from .schemas import Finding
 from .terms import TERMS
 
@@ -337,17 +339,14 @@ def _converse(run: Run, model: str) -> None:
         }
     ]
     for _ in range(MAX_TURNS):
-        message = ai.patiently(
-            ai.call_gemini,
-            model,
-            {
-                "systemInstruction": {"parts": [{"text": _GOAL}]},
-                "contents": messages,
-                "tools": [{"functionDeclarations": _declarations(list(run.vendors))}],
-                "toolConfig": {"functionCallingConfig": {"mode": "ANY"}},
-                "generationConfig": {"temperature": 0},
-            },
-        )
+        request = {
+            "systemInstruction": {"parts": [{"text": _GOAL}]},
+            "contents": messages,
+            "tools": [{"functionDeclarations": _declarations(list(run.vendors))}],
+            "toolConfig": {"functionCallingConfig": {"mode": "ANY"}},
+            "generationConfig": {"temperature": 0},
+        }
+        message = remembered([request], partial(ai.patiently, ai.call_gemini, model, request))
         calls = [part["functionCall"] for part in message["parts"] if "functionCall" in part]
         if not calls:
             return

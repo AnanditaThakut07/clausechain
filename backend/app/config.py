@@ -28,6 +28,7 @@ class Settings:
     groq_model: str = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
     ai_timeout: float = float(os.getenv("AI_TIMEOUT_SECONDS", "25"))
     ai_retry_wait: float = 2.0
+    keep_replies: bool = os.getenv("KEEP_AI_REPLIES", "yes") == "yes"
 
 
 settings = Settings()

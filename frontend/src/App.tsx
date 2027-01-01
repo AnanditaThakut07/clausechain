@@ -11,6 +11,8 @@ import { Review } from "./Review";
 import { Sign } from "./Sign";
 import { Start } from "./Start";
 import { Timeline } from "./Timeline";
+import { Kadi } from "./Kadi";
+import { startTour, Tour, useTour } from "./Tour";
 
 const SCREENS = ["start", "contracts", "sign", "map", "claim", "timeline", "review", "audit"] as const;
 type Screen = (typeof SCREENS)[number];
@@ -36,6 +38,7 @@ export function App() {
 
   const now = useProgress();
   const [asking, setAsking] = useState(false);
+  const tour = useTour(now?.contracts);
 
   if (screen === "front") return <><Light /><Front /></>;
 
@@ -48,6 +51,9 @@ export function App() {
           ClauseChain
         </a>
         <Menu screen={screen} now={now} onAsk={() => setAsking(true)} />
+        {screen !== "start" && tour.able && tour.step === undefined && (
+          <button className="call-kadi" onClick={startTour}><Kadi /><span>Show me around</span></button>
+        )}
         <p className="rail-note">Supports your decisions. Does not give legal advice.</p>
       </header>
       <main>
@@ -62,6 +68,7 @@ export function App() {
         {screen === "audit" && <Audit />}
       </main>
       <Ask open={asking} onClose={() => setAsking(false)} />
+      {tour.step !== undefined && screen !== "start" && <Tour index={tour.step} go={tour.go} />}
     </div>
   );
 }
