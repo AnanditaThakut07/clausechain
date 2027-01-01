@@ -29,7 +29,7 @@ interface Props {
 }
 
 interface Point { x: number; y: number; px: number; py: number }
-interface Rope { points: Point[]; cut: boolean; rest: number; offset: number }
+interface Rope { points: Point[]; cut: boolean; rest: [number, number]; offset: number }
 interface Spark { x: number; y: number; vx: number; vy: number; life: number }
 interface Card { x: number; y: number; w: number; h: number; dx: number; dy: number; phase: number }
 
@@ -37,6 +37,8 @@ const COUNT = 22;
 const MID = COUNT / 2;
 const COLOURS = { holds: "#45d6a8", strained: "#ffb25e", suggested: "#ffb25e", plain: "#7f95a6" };
 const BROKEN = "#ff6168";
+/** Space kept free between a thread and the edge of the stage. */
+const EDGE = 44;
 
 export function Stage({ nodes, links, onPick, live = true }: Props) {
   const box = useRef<HTMLDivElement>(null);
@@ -137,7 +139,7 @@ export function Stage({ nodes, links, onPick, live = true }: Props) {
             const y = a.y + (b.y - a.y) * t;
             return { x, y, px: x, py: y };
           });
-          rope = { points, cut: !!link.broken, rest: 0, offset: Math.random() };
+          rope = { points, cut: !!link.broken, rest: [0, 0], offset: Math.random() };
           ropes.set(link.id, rope);
         }
         const { points } = rope;
@@ -149,7 +151,23 @@ export function Stage({ nodes, links, onPick, live = true }: Props) {
           // The two halves spring back towards their cards.
           for (let i = 1; i < COUNT - 1; i++) points[i]!.px += i < MID ? 9 : -9;
         } else if (!link.broken) rope.cut = false;
-        if (!rope.cut) rope.rest = (Math.hypot(b.x - a.x, b.y - a.y) * 1.035) / (COUNT - 1);
+        const floor = stage.clientHeight - EDGE;
+        const room = Math.max(floor - Math.max(a.y, b.y), 0);
+        // With little room below, a thread is also lighter, so it does not stretch past the edge.
+        const weight = rope.cut ? 0.16 : 0.16 * Math.min(1, 0.2 + room / 110);
+        if (rope.cut) {
+          // Each half pulls in until its loose end hangs inside the stage, clear of the cards.
+          [a, b].forEach((pin, side) => {
+            const hang = Math.min(Math.max(floor - pin.y, 45) * 1.05, stage.clientWidth * 0.3) / (MID - 1);
+            if (rope.rest[side]! > hang) rope.rest[side]! += (hang - rope.rest[side]!) * (calm ? 1 : 0.04);
+          });
+        } else {
+          // A thread sags as far as there is room under it. Its length follows from the sag.
+          const span = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+          const sag = Math.min(span * 0.1, room * 0.6);
+          const rest = (span * (1 + (8 / 3) * (sag / span) ** 2)) / (COUNT - 1);
+          rope.rest = [rest, rest];
+        }
 
         points.forEach((point, i) => {
           const wind = calm ? 0 : Math.sin(time * 1.3 + i * 0.4 + rope.offset * 6) * 0.025;
@@ -157,8 +175,10 @@ export function Stage({ nodes, links, onPick, live = true }: Props) {
           const vy = (point.y - point.py) * 0.965;
           point.px = point.x;
           point.py = point.y;
-          point.x += vx + wind;
-          point.y += vy + 0.16;
+          // A loose end leans towards the middle, so a broken thread is not hidden by its card.
+          const lean = rope.cut && stage.clientWidth >= 700 ? 0.1 + rope.offset * 0.14 : 0;
+          point.x += vx + wind + (i < MID ? lean : -lean);
+          point.y += vy + weight;
         });
         for (let pass = 0; pass < 14; pass++) {
           Object.assign(points[0]!, a);
@@ -168,7 +188,7 @@ export function Stage({ nodes, links, onPick, live = true }: Props) {
             const p = points[i]!;
             const q = points[i + 1]!;
             const gap = Math.hypot(q.x - p.x, q.y - p.y) || 0.01;
-            const pull = ((gap - rope.rest) / gap) * 0.5;
+            const pull = ((gap - rope.rest[i < MID ? 0 : 1]) / gap) * 0.5;
             p.x += (q.x - p.x) * pull;
             p.y += (q.y - p.y) * pull;
             q.x -= (q.x - p.x) * pull;

@@ -204,16 +204,16 @@ export function Network() {
                 </button>
               </div>
             )}
+            {!!map.links.length && !draft && (
+              <div className="legend">
+                {links.some((link) => link.state === "holds") && <span className="holds">You can keep every promise</span>}
+                {links.some((link) => link.state === "strained") && <span className="strained">You promised more than this vendor did</span>}
+                {links.some((link) => link.state === "plain") && <span className="plain">Not settled</span>}
+                {links.some((link) => link.broken) && <span className="broken">Promise broken</span>}
+                <button className="fold" onClick={() => setDraft(map.links.map(({ customer_id, vendor_id }) => ({ customer_id, vendor_id })))}>Change connections</button>
+              </div>
+            )}
           </div>
-          {!!map.links.length && !draft && (
-            <div className="legend">
-              {links.some((link) => link.state === "holds") && <span className="holds">You can keep every promise</span>}
-              {links.some((link) => link.state === "strained") && <span className="strained">You promised more than this vendor did</span>}
-              {links.some((link) => link.state === "plain") && <span className="plain">Not settled</span>}
-              {links.some((link) => link.broken) && <span className="broken">Promise broken</span>}
-              <button className="fold" onClick={() => setDraft(map.links.map(({ customer_id, vendor_id }) => ({ customer_id, vendor_id })))}>Change connections</button>
-            </div>
-          )}
           {draft && (
             <Connections vendors={vendors} customers={customers} draft={draft} busy={!!busy} onToggle={toggle} onSave={save} onCancel={() => setDraft(undefined)} />
           )}
@@ -286,9 +286,8 @@ function NodeBody({ node, map, down, hit }: { node: MapNode; map: ContractMap; d
     : 0;
   return (
     <>
-      <small>{node.role === "vendor" ? "Vendor" : "Customer"}</small>
       <strong>{node.name}</strong>
-      <span>{node.uptime ? `${node.uptime} uptime` : "No uptime promise"}</span>
+      <span>{node.role === "vendor" ? "Vendor" : "Customer"}, {node.uptime ? `${node.uptime} uptime` : "no uptime promise"}</span>
       {down && <em>Down</em>}
       {hit && <em>{node.credit ? `${node.credit} owed` : "Promise broken"}</em>}
       {!hit && !!gaps && <em className="quiet">{gaps} {gaps === 1 ? "gap" : "gaps"}</em>}

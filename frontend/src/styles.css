@@ -383,9 +383,9 @@ a { color: inherit; text-underline-offset: 3px; }
 
 .network { display: grid; gap: 1rem; margin-top: 0.75rem; }
 .stage-wrap { position: relative; border-radius: 14px; }
-.stage { position: relative; height: clamp(24rem, calc(100dvh - 32rem), 34rem); overflow: hidden; border: 1px solid #22303c; border-radius: 14px; background: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.055) 1px, transparent 1.5px) 0 0 / 26px 26px, linear-gradient(160deg, #131d27, #0d141b); }
+.stage { position: relative; height: clamp(20rem, calc(100dvh - 31.75rem), 36rem); overflow: hidden; border: 1px solid #22303c; border-radius: 14px; background: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.055) 1px, transparent 1.5px) 0 0 / 26px 26px, linear-gradient(160deg, #131d27, #0d141b); }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.node { position: absolute; left: 0; top: 0; display: grid; justify-items: start; width: 11.5rem; min-height: 0; padding: 0.7rem 0.9rem; text-align: left; border: 1px solid #33475a; border-radius: 10px; background: linear-gradient(160deg, #22303d, #182430); box-shadow: 0 14px 34px -14px rgb(0 0 0 / 0.9); transition: border-color 0.3s, box-shadow 0.3s, background 0.3s; will-change: transform; }
+.node { position: absolute; left: 0; top: 0; display: grid; justify-items: start; width: 12.5rem; min-height: 0; padding: 0.7rem 0.9rem; text-align: left; border: 1px solid #33475a; border-radius: 10px; background: linear-gradient(160deg, #22303d, #182430); box-shadow: 0 14px 34px -14px rgb(0 0 0 / 0.9); transition: border-color 0.3s, box-shadow 0.3s, background 0.3s; will-change: transform; }
 .live .node { cursor: grab; touch-action: none; }
 .live .node:active { cursor: grabbing; translate: none; }
 .node small, .node span { color: var(--muted); font-size: 0.8rem; line-height: 1.35; }
@@ -460,7 +460,7 @@ dialog .choice { display: flex; align-items: center; gap: 0.5rem; min-height: 2.
 .banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 0.8rem 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); }
 .legend { align-items: center; margin-top: 0.75rem; }
 .legend .fold, .legend a { margin-left: auto; }
-.network .legend { margin: 0; }
+.network .legend { position: absolute; left: 50%; bottom: 0.5rem; translate: -50% 0; width: max-content; margin: 0; }
 .legend .dot-red::before, .legend .dot-white::before { box-sizing: border-box; width: 0.9rem; height: 0.9rem; border: 3px solid var(--ink); border-radius: 50%; background: none; }
 .legend .dot-red::before { border-color: var(--thread); background: var(--thread); }
 .dates { margin-top: 0.75rem; }
@@ -479,7 +479,8 @@ dialog .choice { display: flex; align-items: center; gap: 0.5rem; min-height: 2.
 .lead button { justify-self: stretch; }
 .clock { font: 450 1.6rem/1 var(--serif); font-variant-numeric: tabular-nums; }
 .clock small { margin-left: 0.4rem; font: 400 0.9rem "Instrument Sans Variable", sans-serif; color: var(--muted); }
-.runner { min-height: 2.5rem; }
+.runner { min-height: 2.3rem; }
+.lead { margin-bottom: 0.4rem; }
 .runner > span { color: var(--muted); font-size: 0.875rem; line-height: 1.3; }
 .runner > span b { display: block; color: var(--ink); font-size: 1rem; }
 .runner > strong { color: var(--hold); font-weight: 600; }
@@ -596,6 +597,7 @@ dialog .choice { display: flex; align-items: center; gap: 0.5rem; min-height: 2.
   .head { flex-wrap: wrap; padding: 1.25rem 1rem 0; }
   .path small { display: none; }
   .legend .fold, .legend a { margin-left: 0; }
+  .network .legend { position: static; translate: none; width: auto; margin-top: 0.5rem; }
   .rail-note { display: none; }
   .page { padding: 1.25rem 1rem; }
   .viewer header { flex-wrap: wrap; }
