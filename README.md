@@ -1,54 +1,187 @@
+<div align="center">
+
 # ClauseChain
 
-**Before you promise it, check you can keep it.**
+### Before you promise it, check you can keep it.
 
-ClauseChain checks a new customer contract against your existing vendor contracts before you
-sign it, so you do not promise something your vendors do not back up. Built for the Product Space
-Agentic AI Hackathon 2027, Problem Statement 4.
+ClauseChain reads your customer contracts and your vendor contracts together,<br/>
+finds the promises you cannot keep, and helps you fix them before you sign.
 
-**Live demo:** https://clausechain.vercel.app. Press **Show me** and Kadi, a chain link, walks you through it
-in about a minute. No account is needed and the sample companies are fictional.
+[![Live app](https://img.shields.io/badge/live%20app-clausechain.vercel.app-ff5f6d?style=for-the-badge&labelColor=0b1117)](https://clausechain.vercel.app)
+[![API docs](https://img.shields.io/badge/API-OpenAPI%20docs-ffb05c?style=for-the-badge&labelColor=0b1117)](https://clausechain-api.onrender.com/docs)
+[![Accuracy](https://img.shields.io/badge/tested%20on-50%20real%20contracts-3fcf9f?style=for-the-badge&labelColor=0b1117)](docs/accuracy.md)
 
-![Kadi points at the outage result: you owe ₹2,00,000 and your vendor pays you ₹20,000](docs/outage.png)
+[![CI](https://github.com/AnanditaThakut07/clausechain/actions/workflows/ci.yml/badge.svg)](https://github.com/AnanditaThakut07/clausechain/actions/workflows/ci.yml)
+![Python 3.13](https://img.shields.io/badge/python-3.13-3776ab)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688)
+![React](https://img.shields.io/badge/React%20%2B%20Vite-20232a)
+![Tests](https://img.shields.io/badge/tests-217%20passing-5fd47a)
+![Samples](https://img.shields.io/badge/sample%20companies-fictional-8f8f8f)
+
+**Product Space Agentic AI Hackathon '27 · Problem Statement 4: Contract Review and Obligation Tracking**<br/>
+Built by Anandita Thakur
+
+[Live app](https://clausechain.vercel.app) ·
+[API](https://clausechain-api.onrender.com/docs) ·
+[How it works](docs/how-it-works.md) ·
+[Accuracy test](docs/accuracy.md)
+
+<!-- VIDEO: when the demo video is ready, add · [Demo video](LINK) to the line above -->
+
+<a href="https://clausechain.vercel.app"><img src="docs/screens/front.jpg" alt="ClauseChain front page: a rope between the 99.5% your vendor promises you and the 99.9% you promise your customer" width="100%"/></a>
+
+</div>
+
+<br/>
+
+<table>
+<tr>
+<td align="center" width="25%"><h2>180 / 192</h2>facts shown as proven<br/>matched the lawyers (<b>94%</b>)</td>
+<td align="center" width="25%"><h2>50</h2>real contracts in the test,<br/>never used to build it</td>
+<td align="center" width="25%"><h2>3 of 3</h2>invented quotes<br/>were caught by code</td>
+<td align="center" width="25%"><h2>0</h2>emails sent<br/>without you</td>
+</tr>
+</table>
+
+<p align="center"><sub>Measured on contracts that lawyers had already marked by hand. It also missed 21 of 182 answers, which is shown openly: <a href="docs/accuracy.md">docs/accuracy.md</a>.</sub></p>
+
+> [!NOTE]
+> The API runs on a free server that sleeps when idle. A scheduled ping keeps it awake, but if it has slept, the first
+> visit can take up to a minute. No account is needed, and every sample company is fictional.
+
+---
+
+## Contents
+
+- [The problem](#the-problem)
+- [What ClauseChain does](#what-clausechain-does)
+- [Try it in two minutes](#try-it-in-two-minutes)
+- [Every requirement, and where it lives](#every-requirement-and-where-it-lives)
+- [Beyond the brief](#beyond-the-brief)
+- [The app](#the-app)
+- [Architecture](#architecture)
+- [How accurate is it?](#how-accurate-is-it)
+- [Run it locally](#run-it-locally)
+- [API](#api)
+- [Repository layout](#repository-layout)
+- [Tech stack](#tech-stack)
+- [Honest notes](#honest-notes)
 
 ## The problem
 
-A customer asks for 99.9% uptime and you sign. Your hosting vendor only promised you 99.5%. Each contract
-looks fine alone. Together they leave almost three hours a month that you pay for. ClauseChain reads both
-sides, finds promises you cannot keep, and helps you fix them before you sign.
+A customer asks for **99.9%** uptime, and you sign. Your hosting vendor only promised you **99.5%**.
 
-## Every requirement, and where to see it
+| In one 30-day month | Allowed downtime |
+|---|---:|
+| What you promised your customer | 43 minutes |
+| What your vendor promised you | 3 hours 36 minutes |
+| **The gap, which you pay for** | **2 hours 53 minutes** |
 
-| Problem Statement 4 asks for | Where it is |
+Each contract looks fine alone. The danger is **between** them, so reading one contract at a time never shows it.
+The same gap hides in payment days, breach notices, exit notices and liability limits. You usually find it on the day
+your vendor goes down.
+
+## What ClauseChain does
+
+1. **Reads every contract** and ties each fact to the exact sentence that proves it. What it cannot prove goes to a
+   person.
+2. **Checks a new contract before you sign.** An agent compares what you promise with what your vendors promise you,
+   and shows each gap, in rupees where the contract allows it.
+3. **Writes the fix.** AI writes the smallest change that closes the gap, code checks it, and you approve it.
+4. **Plays the bad day.** Take a vendor down on a live map and watch which promises snap, and what you would owe.
+5. **Gets your money back.** Paste the vendor's outage message and get the amount, the last day to ask, and the email.
+6. **Catches quiet changes.** When a contract comes back, every changed sentence is shown, and the ones nobody
+   mentioned come first.
+7. **Watches the dates** and warns you 30 days before a notice deadline.
+
+## Try it in two minutes
+
+1. Open the **[live app](https://clausechain.vercel.app)** and scroll to watch one vendor outage break a promise.
+2. Press **Try it with sample contracts**, then **Show me**. Kadi, a link in the chain, shows you around by tying a
+   red string to the next button to press.
+3. Follow the string: see a promise and its proof, check it, and approve better wording.
+4. Press **Play the outage**. In this story you owe ₹2,00,000 and your vendor pays you ₹20,000.
+5. Open the customer's reply. They agreed to your change, and also raised your penalty from 10% to 25% without
+   saying so.
+
+Got lost? Press **Show me around** in the menu and Kadi comes back.
+
+## Every requirement, and where it lives
+
+| Problem Statement 4 asks for | In the app | Code |
+|---|---|---|
+| **Upload contracts** | Contracts, **Add contract** (PDF or Word) | [`parsing.py`](backend/app/parsing.py), [`documents.py`](backend/app/documents.py) |
+| **Parties, dates, renewal, payment, termination, services** | Contracts, **Key facts** (16 kinds of term) | [`ai.py`](backend/app/ai.py), [`terms.py`](backend/app/terms.py) |
+| **Obligations of each party** | Contracts, **Who does what** | [`reading.py`](backend/app/reading.py) |
+| **A source for every insight** | Click any fact and a string runs to its exact words | [`quotes.py`](backend/app/quotes.py), [`Viewer.tsx`](frontend/src/Viewer.tsx) |
+| **Short summary** | The sentence at the top of each contract, with its clauses | [`reading.py`](backend/app/reading.py) |
+| **Questions in plain language** | **Ask** | [`questions.py`](backend/app/questions.py) |
+| **Compare versions** | Contracts, **What changed** | [`versions.py`](backend/app/versions.py) |
+| **Timeline, renewals, deadlines and alerts** | **Deadlines**, with calendar export | [`timeline.py`](backend/app/timeline.py) |
+| **Flag clauses for human review** | **To check** | [`review.py`](backend/app/review.py), [`approvals.py`](backend/app/approvals.py) |
+
+## Beyond the brief
+
+| What it adds | Why it matters | Code |
+|---|---|---|
+| **Can I keep it?** | Finds the risk between contracts, which no single contract shows | [`agent.py`](backend/app/agent.py), [`compare.py`](backend/app/compare.py) |
+| **Better wording** | A gap is only useful if you can fix it. Every new clause is checked by code | [`redraft.py`](backend/app/redraft.py) |
+| **Outage map** | Shows who is hit, when, and what it costs | [`network.py`](backend/app/network.py) |
+| **Claim it back** | Credits expire if nobody asks in time | [`claims.py`](backend/app/claims.py) |
+| **A second look** | If the AI skips an important subject, plain search finds the sentence | [`second_look.py`](backend/app/second_look.py) |
+| **Sealed audit log** | Shows whether you, the AI or code did each step, and whether it was edited | [`audit.py`](backend/app/audit.py) |
+| **Kadi, the guide** | Anyone can learn the app in a minute without reading a manual | [`Tour.tsx`](frontend/src/Tour.tsx) |
+
+## The app
+
+<p align="center"><img src="docs/screens/outage.jpg" alt="Kadi points at the outage result: you owe ₹2,00,000 and your vendor pays you ₹20,000" width="100%"/><br/>
+<b>What if a vendor fails?</b> Three promises break. Kadi, the guide, ties the string to what matters.</p>
+
+| | |
 |---|---|
-| Upload contracts | **Contracts**, Add contract. PDF or Word |
-| Parties, dates, renewal, payment, termination, services | **Contracts**, Key facts. 16 kinds of term |
-| Obligations of each party | **Contracts**, Who does what |
-| A source for every insight | Click any fact. A string runs to the exact words in the contract |
-| Short summary | The sentence at the top of each contract, with its clauses |
-| Questions in plain language | **Ask** |
-| Compare versions | **Contracts**, What changed |
-| Timeline, renewals and deadlines | **Deadlines**, with calendar export |
-| Alerts | **Deadlines**, 30 days before a notice date |
-| Flag clauses for human review | **To check** |
+| <img src="docs/screens/contract.jpg" alt="A red string runs from the 99.9% uptime fact to the sentence in the contract that proves it"/> | <img src="docs/screens/evidence.jpg" alt="Evidence graph lighting up one route from the contract words to the verdict"/> |
+| **What was promised?** Click a fact and a string runs to the words that prove it. | **Evidence graph.** Follow any verdict from the contract's words, through each check, to the result. |
+| <img src="docs/screens/check.jpg" alt="Five gaps to fix, with 99.9% promised against 99.5% received drawn to scale"/> | <img src="docs/screens/changes.jpg" alt="The credit quietly raised from 10% to 25%, marked worse for you"/> |
+| **Can I keep it?** Five gaps, drawn to scale, with new wording ready for your yes. | **What changed?** The penalty went from 10% to 25%. Old words are crossed out and new ones marked. |
+| <img src="docs/screens/ask.jpg" alt="An answer about breach notices with the sentence from each contract"/> | <img src="docs/screens/claim.jpg" alt="A ₹20,000 claim with the days left and a ready email"/> |
+| **Ask.** One question across all contracts, answered with the sentences that prove it. | **Claim it back.** The amount, the last day to ask, and an email that quotes the vendor's own clauses. |
+| <img src="docs/screens/deadlines.jpg" alt="Every contract on one timeline with the last day to act in red"/> | <img src="docs/screens/audit.jpg" alt="Audit log showing what you, the AI and code each did"/> |
+| **What is coming up?** Every contract on one timeline. A red dot is your last day to act. | **Audit log.** Who did each step: you, the AI or code. Every entry is sealed to the one before it. |
 
-## What it adds
+## Architecture
 
-- **Can I keep it?** An agent compares a customer contract with the vendor contracts behind it and shows each
-  gap, in rupees where the contract allows it
-- **Better wording.** AI writes the smallest change that closes the gap, code checks it, and you approve it
-- **What if a vendor fails?** Play an outage on a live map and watch which promises break, and what you owe
-- **Claim it back.** Paste the vendor's outage message to get the amount, the last day to ask and the email
-- **Changes nobody mentioned.** A returned contract is compared sentence by sentence, and changes you did not
-  ask for come first
-- **A second look.** If the AI skips an important subject, plain search finds the sentence and hands it to you
-- **A sealed audit log** that shows whether you, the AI or code did each step
-
-## How it fits together
+### System
 
 ```mermaid
 flowchart LR
-  F[PDF or Word] --> R[AI reads<br/>Gemini, Groq as backup]
+  user([You]) --> web
+  subgraph Vercel["Vercel"]
+    web["React app<br/>front page, app, Kadi"]
+  end
+  subgraph Render["Render · Docker · FastAPI"]
+    api["REST API"]
+    read["Reader<br/>and second look"]
+    agent["Agent<br/>plans the checks"]
+    code["Plain code<br/>quotes, dates, money, comparisons"]
+    api --> read --> code
+    api --> agent --> code
+  end
+  subgraph Models["AI services"]
+    gem["Gemini"]
+    groq["Groq<br/>backup"]
+  end
+  web -- "/api" --> api
+  read -.-> gem
+  agent -.-> gem
+  read -. "if Gemini is busy" .-> groq
+  code --> db[("Postgres<br/>contracts and sealed log")]
+```
+
+### From a contract to a decision
+
+```mermaid
+flowchart LR
+  F[PDF or Word] --> R[AI reads]
   R --> C{Code checks<br/>quote, number, date}
   C -- proven --> P[Proven facts]
   C -- not proven --> H[To check<br/>a person decides]
@@ -57,158 +190,164 @@ flowchart LR
   P --> O[Outage and claims]
   P --> D[Deadlines and alerts]
   P --> Q[Questions and versions]
-  G & O & Q --> Y[You approve]
-  Y --> L[Sealed audit log]
+  G & O & Q --> Y{You approve}
+  Y --> L[(Sealed audit log)]
 ```
 
-AI reads and writes language. Tested code does every date, amount and comparison. Nothing is sent for you.
+### One check, end to end
 
-React and TypeScript on Vercel, FastAPI and SQLAlchemy on Render, with Postgres or SQLite.
+```mermaid
+sequenceDiagram
+  autonumber
+  participant Y as You
+  participant A as Agent (AI)
+  participant C as Plain code
+  Y->>A: Can I keep what I promise Meridian Retail?
+  A-->>Y: These vendors look involved. Right?
+  Y->>A: Yes, run the checks
+  A->>C: Compare uptime, payment, notice, liability
+  C-->>A: 5 gaps, each with its proof
+  A-->>Y: A short summary, its numbers checked by code
+  Y->>A: Write better wording
+  A->>C: New clauses
+  C-->>Y: Only clauses that pass the checks
+  Y->>Y: Edit, approve and send it yourself
+```
+
+### Design choices that matter
+
+- **AI reads and writes. Code decides the numbers.** A wrong date or amount is worse than none, so no date, sum or
+  comparison is left to a language model.
+- **No proof, no fact.** A term counts as proven only if its quote is in the contract, word for word, and the value is
+  inside that quote.
+- **Missing is never safe.** A term that is absent or unproven is shown as not settled.
+- **The agent cannot skip a check.** If it stops early or the AI is down, code runs the checks that are left.
+- **You send everything.** ClauseChain prepares emails. It has no way to send them.
+
+Full detail: **[docs/how-it-works.md](docs/how-it-works.md)**.
 
 ## How accurate is it?
 
-Measured on 50 real commercial contracts that companies filed with the US SEC. They come from
-[CUAD v1](https://github.com/TheAtticusProject/cuad) by The Atticus Project (CC BY 4.0), where lawyers
-marked the sentences that hold each answer.
+Tested on 50 real commercial contracts from [CUAD v1](https://github.com/TheAtticusProject/cuad) (The Atticus Project,
+CC BY 4.0), where lawyers marked the sentences that hold each answer.
 
-**Precision:** of the 192 facts shown as proven, 180 matched the lawyers (94%).
+| | Result |
+|---|---:|
+| Facts shown as proven that matched the lawyers | **180 of 192 (94%)** |
+| Answers found and proven | 122 of 182 |
+| Shown to a person as unsure | 39 of 182 |
+| Missed | 21 of 182 |
 
-**Coverage:** the lawyers had marked 182 answers.
-
-| Question | Marked by lawyers | Answered | Shown to a person as unsure | Missed |
-|---|---|---|---|---|
-| Who signed it | 50 | 48 | 0 | 2 |
-| When it starts | 35 | 24 | 7 | 4 |
-| When it ends | 38 | 22 | 11 | 5 |
-| How it renews | 15 | 10 | 1 | 4 |
-| Liability limit | 22 | 0 | 17 | 5 |
-| Notice to stop renewal | 9 | 9 | 0 | 0 |
-| Notice to leave early | 13 | 9 | 3 | 1 |
-| **Total** | **182** | **122** | **39** | **21** |
-
-"Matched" means the fact came from a sentence the lawyers marked for that question, and the value is
-written there. 3 of the 276 facts the AI returned had a quote that was not in the contract. The checks
-caught them and sent them to a person.
-
-How the test was kept fair:
-
-- The reader was improved on 15 other contracts (`practice`). The rules were committed before the
-  50 test contracts were read, and were not changed after the score was known.
-- Contracts were picked at random with a fixed seed, from those of about 1 to 20 pages.
-- The AI's answers are saved in `evaluation/answers`, so anyone can score them again.
-
-What it does not show: the contracts are American and mostly from 1996 to 2020. CUAD does not mark
-fees, uptime or service credits, so those are not measured here. Most liability limits have no fixed
-amount, which is why they go to a person.
-
-```bash
-python evaluation/accuracy.py score test --details
-```
-
-## How a term is checked
-
-1. Gemini reads the contract and returns each term with a quote. Groq is the backup.
-2. Plain code looks for that quote in the contract, word for word.
-3. Plain code checks that the number, date, currency or name appears inside the quote.
-4. If either check fails, or the contract gives two different values, a person must check it.
-
-If no AI service can be reached, a basic reader finds common wording and the screen says so. Each
-file's AI answer is saved, so the same contract is never sent twice.
-
-If the AI does not mention when the contract ends, how to leave early or the liability limit, plain
-search looks for that sentence and hands it to you. It never reads a value from it.
-
-## What the agent does
-
-1. The AI reads what you promise and suggests which vendors that service depends on.
-2. It stops. You confirm or change the list.
-3. The AI chooses which comparisons to run. If a term is missing, it reads that contract again.
-4. Plain code does every comparison and every rupee amount, using only proven terms.
-5. The AI writes a short summary. If it contains a number the checks did not produce, a plain one
-   replaces it.
-
-The agent cannot finish early: if it stops or cannot be reached, code runs the checks that are left.
-A missing or unproven term is shown as not settled, never as safe.
-
-## How a gap gets fixed
-
-1. Plain code works out the value that would close the gap.
-2. The AI chooses which company to ask, says why, and rewrites the clause. It may only give that company
-   a true reason, and may not name your other company.
-3. Plain code checks the new clause the way it checks a contract: it must state the new value, must not
-   state the old one and may not add any other number. Wording that fails goes back to the AI once, and
-   is then replaced by a standard clause.
-4. You switch company, edit or approve. Your own edits go through the same check.
-5. Approved clauses become one email per company. ClauseChain never sends it. You do.
-6. The gap closes only when you record that they agreed.
-
-## How versions and questions are checked
-
-- **Versions:** plain code splits both files into sentences and finds every one that differs, so a
-  quiet change cannot hide. Code also decides which values changed and whether that is better or worse
-  for you. The AI only says in plain words what other changed wording means.
-- **Questions:** the AI must copy a full sentence from a contract for what it says. Code looks up each
-  sentence, and compares every number and date in the answer with them. If a number does not match, the
-  answer is not shown. Deadlines, credits and gaps are worked out by code and given to the AI as facts.
-- **Advice:** ClauseChain does not say whether to sign. It shows what the contracts say.
-
-## How an outage becomes a claim
-
-1. Paste the vendor's message. The AI finds when the outage started and ended, and code accepts a date
-   or a time only if it is written in that message. You can also type the times.
-2. Code adds up the outages of that calendar month, without counting any minute twice, and compares them
-   with the uptime the vendor promised.
-3. If the promise was broken, code works out the credit and the last day to claim it. That day joins
-   your other deadlines. The email quotes the vendor's own clauses.
-4. You approve the email, then send it yourself. ClauseChain never sends anything.
-
-The same page shows which of your own customers had a running contract that month and what you owe them.
-
-## How the audit log is sealed
-
-Each entry stores a fingerprint of its own content and of the entry before it. If an entry is edited, or
-removed from the middle, the fingerprints no longer match and the log shows where. Removing the newest
-entries cannot be seen this way, and someone with full access to the database could seal it again.
-
-## How the contract map works
-
-The AI suggests which vendors each service stops without, and a person confirms. Plain code then works
-out how many minutes of downtime each uptime promise allows in a 30-day month, and the credits due once
-an outage passes each limit. Amounts in different currencies are listed and never converted.
+The rules were committed before the 50 contracts were read, and were not changed after the score was known. Results
+for each question, how the test was kept fair, and what it does not show: **[docs/accuracy.md](docs/accuracy.md)**.
 
 ## Run it locally
 
 Needs Python 3.13 and Node 22.
 
 ```bash
-cd backend
+git clone https://github.com/AnanditaThakut07/clausechain.git && cd clausechain/backend
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload      # API on http://localhost:8000
 ```
 
 In a second terminal:
 
 ```bash
-cd frontend
+cd clausechain/frontend
 npm install
-npm run dev
+npm run dev                        # app on http://localhost:5173
 ```
 
-Open http://localhost:5173. Without `DATABASE_URL`, data is stored in a local SQLite file. Set
-`GEMINI_API_KEY` or `GROQ_API_KEY` to read with AI. See `.env.example` for every setting.
+It works without any key, using a basic reader that the screen labels as such. Set `GEMINI_API_KEY` or `GROQ_API_KEY`
+to read with AI. Data goes to a local SQLite file unless `DATABASE_URL` is set. Every setting is in
+[.env.example](.env.example).
 
-Run the tests with `pytest` inside `backend`.
+```bash
+cd backend && pytest                                   # 217 tests, no network
+python evaluation/accuracy.py score test --details     # from the main folder: score the saved answers again
+```
 
-## Limits
+## API
 
-- It supports decisions and does not give legal advice.
-- There are no user accounts. Each browser gets a random private workspace id, so this is a demo and
-  not a place for confidential contracts.
-- Scanned PDFs without a text layer are not supported.
-- With AI on, contract text is sent to Google or Groq. Do not use real confidential contracts on a
-  free AI plan.
-- AI replies are kept in the database for a week and reused for the exact same request, so a free AI
-  plan lasts longer. Set `KEEP_AI_REPLIES=no` to turn this off.
-- A matching quote proves that the words are in the contract, not that they were understood correctly.
-- All sample companies and contracts are fictional.
+Interactive docs: **<https://clausechain-api.onrender.com/docs>**. Every path below starts with
+`/api/workspaces/{workspace}`, a random id that each browser makes for itself.
+
+| Method | Path | What it does |
+|---|---|---|
+| `POST` | `/documents` | Add a contract |
+| `POST` | `/documents/{id}/read` | Read it and check every fact |
+| `POST` | `/documents/{id}/check` | Start "Can I keep it?" and suggest vendors |
+| `POST` | `/checks/{id}/run` | Run the checks with the vendors you confirmed |
+| `POST` | `/checks/{id}/fixes` | Write safer wording for each gap |
+| `GET` | `/map` | Who depends on whom, and what an outage costs |
+| `POST` | `/documents/{id}/notice` | Find the times in a vendor's outage message |
+| `POST` | `/documents/{id}/claims` | Work out the credit and the last day to ask |
+| `POST` | `/documents/{id}/version` | Compare the version they sent back |
+| `POST` | `/questions` | Ask across all your contracts |
+| `GET` | `/timeline`, `/timeline.ics` | Every date, and a calendar file |
+| `GET` | `/review`, `/approvals` | What waits for a person |
+| `GET` | `/audit`, `/audit.csv` | The sealed log |
+
+## Repository layout
+
+```
+clausechain/
+├── backend/
+│   ├── app/
+│   │   ├── main.py             the HTTP API
+│   │   ├── parsing.py          PDF and Word to text and page images
+│   │   ├── ai.py, reading.py   ask the AI to read, then check every answer
+│   │   ├── quotes.py           is the quote really there, and does it hold the value?
+│   │   ├── second_look.py      search for subjects the AI skipped
+│   │   ├── agent.py            the agent that plans and runs the checks
+│   │   ├── compare.py          the five comparisons, in plain code
+│   │   ├── redraft.py          safer wording and the email that asks for it
+│   │   ├── network.py          the outage map
+│   │   ├── claims.py           credit claims
+│   │   ├── versions.py         what changed between two versions
+│   │   ├── questions.py        answers with proof
+│   │   ├── timeline.py         dates, alerts and the calendar file
+│   │   └── audit.py            the sealed log
+│   └── tests/                  217 tests, no network
+├── frontend/src/               React app: one file per screen, plus the rope, the strings and Kadi
+├── evaluation/                 the accuracy test and the AI's saved answers
+├── samples/                    five fictional contracts, and the script that makes them
+├── docs/                       how it works, accuracy, screenshots
+├── .github/workflows/          tests on every push, and the ping that keeps the demo awake
+├── Dockerfile, render.yaml     the hosted API
+└── .env.example                every setting, explained
+```
+
+## Tech stack
+
+| Layer | Tools |
+|---|---|
+| App | React 19, TypeScript, Vite. Every rope, string and graph is hand-written on canvas and SVG |
+| API | Python 3.13, FastAPI, Pydantic, SQLAlchemy |
+| AI | Gemini Flash-Lite for reading, writing and planning. GPT-OSS 120B on Groq as backup for reading and writing |
+| Files | pypdfium2, python-docx, Pillow |
+| Data | Postgres when hosted, SQLite locally |
+| Hosting | Vercel (app), Render (API and database), GitHub Actions (tests and keep-awake) |
+| Tests | pytest, Ruff |
+
+## Honest notes
+
+- **It is not legal advice.** ClauseChain shows what the contracts say. It never tells you to sign or not.
+- **It is a demo, not a place for confidential contracts.** There are no user accounts, and contract text is sent to
+  Google or Groq. Use the samples or public contracts.
+- **It cannot read scanned PDFs** that have no text layer.
+- **A matching quote proves the words are there**, not that they were understood correctly.
+- **The test contracts are American and mostly from 1996 to 2020.** Fees, uptime and credits were not marked by the
+  lawyers, so those are not measured.
+- **The seal shows edits, not everything.** Removing the newest entries cannot be seen, and someone with full access
+  to the database could seal it again.
+- **AI replies are kept for a week** and reused for the exact same request, so the free plan lasts longer. Set
+  `KEEP_AI_REPLIES=no` to turn this off.
+
+---
+
+<div align="center">
+Built by Anandita Thakur for the Product Space Agentic AI Hackathon '27 · Problem Statement 4
+</div>
